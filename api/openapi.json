@@ -292,6 +292,16 @@
       "Apply-bulk-book-recipesRequest": {
         "additionalProperties": false,
         "properties": {
+          "add_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "add_tags": {
             "items": {
               "type": "string"
@@ -323,6 +333,87 @@
           },
           "member": {
             "type": "boolean"
+          },
+          "remove_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "remove_tags": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "Apply-bulk-facets-recipesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "add_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "add_tags": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "book_id": {
+            "type": "string"
+          },
+          "book_revision": {
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Target"
+            },
+            "maxItems": 10000,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "member": {
+            "type": "boolean"
+          },
+          "remove_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
           },
           "remove_tags": {
             "items": {
@@ -343,6 +434,16 @@
       "Apply-bulk-read-recipesRequest": {
         "additionalProperties": false,
         "properties": {
+          "add_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "add_tags": {
             "items": {
               "type": "string"
@@ -374,6 +475,16 @@
           },
           "member": {
             "type": "boolean"
+          },
+          "remove_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
           },
           "remove_tags": {
             "items": {
@@ -394,6 +505,16 @@
       "Apply-bulk-restore-recipesRequest": {
         "additionalProperties": false,
         "properties": {
+          "add_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "add_tags": {
             "items": {
               "type": "string"
@@ -425,6 +546,16 @@
           },
           "member": {
             "type": "boolean"
+          },
+          "remove_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
           },
           "remove_tags": {
             "items": {
@@ -445,6 +576,16 @@
       "Apply-bulk-tags-recipesRequest": {
         "additionalProperties": false,
         "properties": {
+          "add_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "add_tags": {
             "items": {
               "type": "string"
@@ -476,6 +617,16 @@
           },
           "member": {
             "type": "boolean"
+          },
+          "remove_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
           },
           "remove_tags": {
             "items": {
@@ -496,6 +647,16 @@
       "Apply-bulk-trash-recipesRequest": {
         "additionalProperties": false,
         "properties": {
+          "add_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "add_tags": {
             "items": {
               "type": "string"
@@ -527,6 +688,16 @@
           },
           "member": {
             "type": "boolean"
+          },
+          "remove_facets": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": [
+              "array",
+              "null"
+            ]
           },
           "remove_tags": {
             "items": {
@@ -1788,6 +1959,16 @@
           "links": {
             "$ref": "#/components/schemas/CapabilityLinks"
           },
+          "ocr_languages": {
+            "description": "OCR languages available on this host for PDF and image import",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "product": {
             "type": "string"
           },
@@ -2270,9 +2451,14 @@
           "kind": {
             "enum": [
               "url",
+              "urls",
               "file",
               "text"
             ],
+            "type": "string"
+          },
+          "ocr_language": {
+            "maxLength": 64,
             "type": "string"
           },
           "on_duplicate": {
@@ -2299,6 +2485,16 @@
           "url": {
             "maxLength": 8192,
             "type": "string"
+          },
+          "urls": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "type": [
+              "array",
+              "null"
+            ]
           }
         },
         "required": [
@@ -7155,6 +7351,28 @@
         ],
         "type": "object"
       },
+      "PreviewURLInput": {
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "description": "Single public recipe page URL to preview",
+            "format": "uri",
+            "type": "string"
+          },
+          "urls": {
+            "description": "Multiple public recipe page URLs to preview together in one review session",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 25,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "PrintDimensions": {
         "additionalProperties": true,
         "properties": {
@@ -7285,6 +7503,30 @@
         ],
         "type": "object"
       },
+      "PrintMealPlanScope": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "description": "Inclusive start date (YYYY-MM-DD)",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string"
+          },
+          "include_unscheduled": {
+            "description": "Also include unscheduled meals",
+            "type": "boolean"
+          },
+          "to": {
+            "description": "Inclusive end date (YYYY-MM-DD)",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
       "PrintOptions": {
         "additionalProperties": false,
         "properties": {
@@ -7299,6 +7541,10 @@
           },
           "description": {
             "description": "Print the recipe's headnote",
+            "type": "boolean"
+          },
+          "front_matter": {
+            "description": "Include a title page, table of contents, and section headings when printing a full-page book; on by default",
             "type": "boolean"
           },
           "image": {
@@ -7392,6 +7638,14 @@
             "description": "Book to print instead of a recipe selection",
             "type": "string"
           },
+          "include_bought": {
+            "description": "Include already-bought items when printing a shopping list",
+            "type": "boolean"
+          },
+          "meal_plan": {
+            "$ref": "#/components/schemas/PrintMealPlanScope",
+            "description": "Meal plan date range to print"
+          },
           "options": {
             "$ref": "#/components/schemas/PrintOptions"
           },
@@ -7404,6 +7658,10 @@
               "array",
               "null"
             ]
+          },
+          "shopping_list": {
+            "description": "Shopping list ID to print as a checklist",
+            "type": "string"
           }
         },
         "type": "object"
@@ -10698,6 +10956,16 @@
             },
             "description": "Operation completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -10806,6 +11074,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -11019,6 +11297,16 @@
             },
             "description": "Operation completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -11214,6 +11502,16 @@
             },
             "description": "Completed"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -11318,6 +11616,16 @@
             },
             "description": "Completed"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -11369,6 +11677,16 @@
               }
             },
             "description": "Completed"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -11432,6 +11750,16 @@
               }
             },
             "description": "Completed"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -11549,6 +11877,16 @@
             },
             "description": "Operation completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -11600,6 +11938,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -11918,6 +12266,16 @@
             },
             "description": "Completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -12053,6 +12411,16 @@
               }
             },
             "description": "Completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -12193,6 +12561,16 @@
             },
             "description": "Completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -12255,6 +12633,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -12475,6 +12863,16 @@
               }
             },
             "description": "Completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -12732,6 +13130,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -16650,6 +17058,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -16750,6 +17168,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -18191,7 +18619,7 @@
     },
     "/api/v1/bulk/recipes/book": {
       "post": {
-        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags/book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
+        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags, facets, and book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
         "operationId": "apply-bulk-book-recipes",
         "parameters": [
           {
@@ -18247,6 +18675,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -18315,9 +18753,145 @@
         ]
       }
     },
+    "/api/v1/bulk/recipes/facets": {
+      "post": {
+        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags, facets, and book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
+        "operationId": "apply-bulk-facets-recipes",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Apply-bulk-facets-recipesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkOutputBody"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkOutputBody"
+                }
+              }
+            },
+            "description": "Persistent job accepted; poll the returned Location",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountProblem"
+                }
+              }
+            },
+            "description": "No valid session or API token (`authentication-required`), or the credential sent is invalid (`invalid-credentials`)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Bulk facets recipes",
+        "tags": [
+          "Bulk"
+        ]
+      }
+    },
     "/api/v1/bulk/recipes/read": {
       "post": {
-        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags/book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
+        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags, facets, and book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
         "operationId": "apply-bulk-read-recipes",
         "parameters": [
           {
@@ -18373,6 +18947,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -18443,7 +19027,7 @@
     },
     "/api/v1/bulk/recipes/restore": {
       "post": {
-        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags/book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
+        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags, facets, and book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
         "operationId": "apply-bulk-restore-recipes",
         "parameters": [
           {
@@ -18499,6 +19083,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -18569,7 +19163,7 @@
     },
     "/api/v1/bulk/recipes/tags": {
       "post": {
-        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags/book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
+        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags, facets, and book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
         "operationId": "apply-bulk-tags-recipes",
         "parameters": [
           {
@@ -18625,6 +19219,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -18695,7 +19299,7 @@
     },
     "/api/v1/bulk/recipes/trash": {
       "post": {
-        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags/book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
+        "description": "Partial success: each item uses normal resource authorization and its own revision. Tags, facets, and book use the organization's revision; trash/restore use the recipe revision. Book membership also requires the initial book revision, advanced only by this batch's successful items. Work above the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary operation names are accepted.",
         "operationId": "apply-bulk-trash-recipes",
         "parameters": [
           {
@@ -18751,6 +19355,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -18894,6 +19508,16 @@
               }
             },
             "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -19310,6 +19934,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -19623,6 +20257,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -20278,7 +20922,7 @@
         ]
       },
       "post": {
-        "description": "kind=url uses the same SSRF-protected URL importer as the UI. kind=file accepts base64 file_content; kind=text accepts text. filename is a display basename, never a local path. Default policy is preview-only; automatic commit requires require-no-warnings or allow-warnings. Read /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for state. Idempotency-Key is retained atomically for 24 hours.",
+        "description": "kind=url and kind=urls use the same SSRF-protected URL importer as the UI. kind=file accepts base64 file_content and optional ocr_language; kind=text accepts text. filename is a display basename, never a local path. Default policy is preview-only; automatic commit requires require-no-warnings or allow-warnings. Read /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for state. Idempotency-Key is retained atomically for 24 hours.",
         "operationId": "create-import-job",
         "parameters": [
           {
@@ -20322,6 +20966,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -20774,6 +21428,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -20889,6 +21553,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -21109,6 +21783,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -21946,6 +22630,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -22417,6 +23111,16 @@
             },
             "description": "Operation completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -22487,6 +23191,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -22599,6 +23313,16 @@
               }
             },
             "description": "Completed"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -22798,6 +23522,16 @@
             },
             "description": "Operation completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -22868,6 +23602,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -22976,6 +23720,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -23143,6 +23897,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -23682,6 +24446,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -24054,7 +24828,7 @@
     },
     "/api/v1/print/documents": {
       "post": {
-        "description": "Freezes the revision of every named recipe, resolves the batch and measures asked for, and typesets the result. The document is generated on demand and is not stored as part of any recipe.",
+        "description": "Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the batch and measures asked for, and typesets the result. The document is generated on demand and is not stored as part of any recipe.",
         "operationId": "create-print-document",
         "requestBody": {
           "content": {
@@ -24103,6 +24877,16 @@
               }
             },
             "description": "No valid session or API token (`authentication-required`), or the credential sent is invalid (`invalid-credentials`)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Forbidden"
           },
           "404": {
             "content": {
@@ -24552,12 +25336,12 @@
             }
           },
           {
-            "description": "Recipe text with bounded title/author typo matching and structured filters. author: requires full author-name membership with Unicode case, NFC, and whitespace normalization; accents and punctuation are preserved. ingredient: requires literal word-prefix matches within one ingredient name, including optional and alternative names, with original-line fallback only when that name is absent",
+            "description": "Recipe text with bounded title/author typo matching, unspaced-script search, and structured filters: tag:, course:, cuisine:, method:, dietary:, book:, source:, author:, ingredient:, favorite:, rating:, made: (never, yes, ever, \u003e=N, \u003eN, \u003c=N, \u003cN, before:YYYY-MM-DD, after:YYYY-MM-DD), time: and active: (e.g. \u003c=30m, \u003c1h), lang:/language:, review:, import:, stated:, free:, and -qualifier: negation. author: requires full author-name membership with Unicode case, NFC, and whitespace normalization; accents and punctuation are preserved. ingredient: requires literal word-prefix matches within one ingredient name (or substring matching for unspaced scripts), including optional and alternative names, with original-line fallback only when that name is absent",
             "explode": false,
             "in": "query",
             "name": "q",
             "schema": {
-              "description": "Recipe text with bounded title/author typo matching and structured filters. author: requires full author-name membership with Unicode case, NFC, and whitespace normalization; accents and punctuation are preserved. ingredient: requires literal word-prefix matches within one ingredient name, including optional and alternative names, with original-line fallback only when that name is absent",
+              "description": "Recipe text with bounded title/author typo matching, unspaced-script search, and structured filters: tag:, course:, cuisine:, method:, dietary:, book:, source:, author:, ingredient:, favorite:, rating:, made: (never, yes, ever, \u003e=N, \u003eN, \u003c=N, \u003cN, before:YYYY-MM-DD, after:YYYY-MM-DD), time: and active: (e.g. \u003c=30m, \u003c1h), lang:/language:, review:, import:, stated:, free:, and -qualifier: negation. author: requires full author-name membership with Unicode case, NFC, and whitespace normalization; accents and punctuation are preserved. ingredient: requires literal word-prefix matches within one ingredient name (or substring matching for unspaced scripts), including optional and alternative names, with original-line fallback only when that name is absent",
               "maxLength": 200,
               "type": "string"
             }
@@ -24731,6 +25515,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -24832,6 +25626,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -25972,6 +26776,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -26602,6 +27416,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -26671,13 +27495,13 @@
     },
     "/api/v1/recipes/import-url/preview": {
       "post": {
-        "description": "Fetches and interprets a public recipe page without changing the library. The response uses the same candidate and diagnostic model as uploaded JSON-LD and SREF files.",
+        "description": "Fetches and interprets one or more public recipe pages without changing the library. The response uses the same candidate and diagnostic model as uploaded JSON-LD and SREF files.",
         "operationId": "preview-recipe-url",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ImportURLInput"
+                "$ref": "#/components/schemas/PreviewURLInput"
               }
             }
           },
@@ -26693,6 +27517,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -26765,7 +27599,7 @@
             "description": "Gateway Timeout"
           }
         },
-        "summary": "Preview a web page",
+        "summary": "Preview one or more web pages",
         "tags": [
           "Import"
         ]
@@ -26794,6 +27628,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -26852,6 +27696,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -26943,6 +27797,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -27567,6 +28431,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -27762,6 +28636,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -28997,6 +29881,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -29098,6 +29992,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -29198,6 +30102,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -29385,6 +30299,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -29478,6 +30402,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -29583,6 +30517,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -30561,6 +31505,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -31085,6 +32039,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -31248,6 +32212,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -31886,6 +32860,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -32138,6 +33122,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -32316,6 +33310,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -32401,6 +33405,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -32488,6 +33502,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -32596,6 +33620,16 @@
               }
             },
             "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -32769,6 +33803,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -33509,6 +34553,16 @@
           "204": {
             "description": "No Content"
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -33845,6 +34899,16 @@
             },
             "description": "Operation completed."
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -33915,6 +34979,16 @@
               }
             },
             "description": "Operation completed."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {
@@ -34144,6 +35218,16 @@
               }
             }
           },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
+          },
           "401": {
             "content": {
               "application/problem+json": {
@@ -34363,6 +35447,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "The request body is not JSON or repeats an object key (`request-invalid`)."
           },
           "401": {
             "content": {

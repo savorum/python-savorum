@@ -63,6 +63,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_201
 
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
+
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
 

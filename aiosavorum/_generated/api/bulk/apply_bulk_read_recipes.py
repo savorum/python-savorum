@@ -62,6 +62,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_202
 
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
+
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
 
@@ -128,11 +135,11 @@ def sync_detailed(
 ) -> Response[AccountProblem | BulkOutputBody | ErrorModel]:
     """ Bulk read recipes
 
-     Partial success: each item uses normal resource authorization and its own revision. Tags/book use
-    the organization's revision; trash/restore use the recipe revision. Book membership also requires
-    the initial book revision, advanced only by this batch's successful items. Work above the advertised
-    synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary
-    operation names are accepted.
+     Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
+    and book use the organization's revision; trash/restore use the recipe revision. Book membership
+    also requires the initial book revision, advanced only by this batch's successful items. Work above
+    the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No
+    arbitrary operation names are accepted.
 
     Args:
         idempotency_key (str | Unset):
@@ -168,11 +175,11 @@ def sync(
 ) -> AccountProblem | BulkOutputBody | ErrorModel | None:
     """ Bulk read recipes
 
-     Partial success: each item uses normal resource authorization and its own revision. Tags/book use
-    the organization's revision; trash/restore use the recipe revision. Book membership also requires
-    the initial book revision, advanced only by this batch's successful items. Work above the advertised
-    synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary
-    operation names are accepted.
+     Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
+    and book use the organization's revision; trash/restore use the recipe revision. Book membership
+    also requires the initial book revision, advanced only by this batch's successful items. Work above
+    the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No
+    arbitrary operation names are accepted.
 
     Args:
         idempotency_key (str | Unset):
@@ -203,11 +210,11 @@ async def asyncio_detailed(
 ) -> Response[AccountProblem | BulkOutputBody | ErrorModel]:
     """ Bulk read recipes
 
-     Partial success: each item uses normal resource authorization and its own revision. Tags/book use
-    the organization's revision; trash/restore use the recipe revision. Book membership also requires
-    the initial book revision, advanced only by this batch's successful items. Work above the advertised
-    synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary
-    operation names are accepted.
+     Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
+    and book use the organization's revision; trash/restore use the recipe revision. Book membership
+    also requires the initial book revision, advanced only by this batch's successful items. Work above
+    the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No
+    arbitrary operation names are accepted.
 
     Args:
         idempotency_key (str | Unset):
@@ -243,11 +250,11 @@ async def asyncio(
 ) -> AccountProblem | BulkOutputBody | ErrorModel | None:
     """ Bulk read recipes
 
-     Partial success: each item uses normal resource authorization and its own revision. Tags/book use
-    the organization's revision; trash/restore use the recipe revision. Book membership also requires
-    the initial book revision, advanced only by this batch's successful items. Work above the advertised
-    synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No arbitrary
-    operation names are accepted.
+     Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
+    and book use the organization's revision; trash/restore use the recipe revision. Book membership
+    also requires the initial book revision, advanced only by this batch's successful items. Work above
+    the advertised synchronous limit, or with an Idempotency-Key, returns 202 with a persistent job. No
+    arbitrary operation names are accepted.
 
     Args:
         idempotency_key (str | Unset):

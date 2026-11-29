@@ -137,11 +137,15 @@ def sync_detailed(
     Args:
         limit (int | Unset): Maximum number of entries to return Default: 50.
         offset (int | Unset): Number of entries to skip Default: 0.
-        q (str | Unset): Recipe text with bounded title/author typo matching and structured
-            filters. author: requires full author-name membership with Unicode case, NFC, and
-            whitespace normalization; accents and punctuation are preserved. ingredient: requires
-            literal word-prefix matches within one ingredient name, including optional and alternative
-            names, with original-line fallback only when that name is absent
+        q (str | Unset): Recipe text with bounded title/author typo matching, unspaced-script
+            search, and structured filters: tag:, course:, cuisine:, method:, dietary:, book:,
+            source:, author:, ingredient:, favorite:, rating:, made: (never, yes, ever, >=N, >N, <=N,
+            <N, before:YYYY-MM-DD, after:YYYY-MM-DD), time: and active: (e.g. <=30m, <1h),
+            lang:/language:, review:, import:, stated:, free:, and -qualifier: negation. author:
+            requires full author-name membership with Unicode case, NFC, and whitespace normalization;
+            accents and punctuation are preserved. ingredient: requires literal word-prefix matches
+            within one ingredient name (or substring matching for unspaced scripts), including
+            optional and alternative names, with original-line fallback only when that name is absent
         state (ListRecipesState | Unset): Library state to list Default: ListRecipesState.ACTIVE.
         sort (ListRecipesSort | Unset): Recipe list ordering Default: ListRecipesSort.RELEVANCE.
         seed (int | Unset): Shuffle seed for random ordering. Reuse it across pages; change it to
@@ -196,11 +200,15 @@ def sync(
     Args:
         limit (int | Unset): Maximum number of entries to return Default: 50.
         offset (int | Unset): Number of entries to skip Default: 0.
-        q (str | Unset): Recipe text with bounded title/author typo matching and structured
-            filters. author: requires full author-name membership with Unicode case, NFC, and
-            whitespace normalization; accents and punctuation are preserved. ingredient: requires
-            literal word-prefix matches within one ingredient name, including optional and alternative
-            names, with original-line fallback only when that name is absent
+        q (str | Unset): Recipe text with bounded title/author typo matching, unspaced-script
+            search, and structured filters: tag:, course:, cuisine:, method:, dietary:, book:,
+            source:, author:, ingredient:, favorite:, rating:, made: (never, yes, ever, >=N, >N, <=N,
+            <N, before:YYYY-MM-DD, after:YYYY-MM-DD), time: and active: (e.g. <=30m, <1h),
+            lang:/language:, review:, import:, stated:, free:, and -qualifier: negation. author:
+            requires full author-name membership with Unicode case, NFC, and whitespace normalization;
+            accents and punctuation are preserved. ingredient: requires literal word-prefix matches
+            within one ingredient name (or substring matching for unspaced scripts), including
+            optional and alternative names, with original-line fallback only when that name is absent
         state (ListRecipesState | Unset): Library state to list Default: ListRecipesState.ACTIVE.
         sort (ListRecipesSort | Unset): Recipe list ordering Default: ListRecipesSort.RELEVANCE.
         seed (int | Unset): Shuffle seed for random ordering. Reuse it across pages; change it to
@@ -250,11 +258,15 @@ async def asyncio_detailed(
     Args:
         limit (int | Unset): Maximum number of entries to return Default: 50.
         offset (int | Unset): Number of entries to skip Default: 0.
-        q (str | Unset): Recipe text with bounded title/author typo matching and structured
-            filters. author: requires full author-name membership with Unicode case, NFC, and
-            whitespace normalization; accents and punctuation are preserved. ingredient: requires
-            literal word-prefix matches within one ingredient name, including optional and alternative
-            names, with original-line fallback only when that name is absent
+        q (str | Unset): Recipe text with bounded title/author typo matching, unspaced-script
+            search, and structured filters: tag:, course:, cuisine:, method:, dietary:, book:,
+            source:, author:, ingredient:, favorite:, rating:, made: (never, yes, ever, >=N, >N, <=N,
+            <N, before:YYYY-MM-DD, after:YYYY-MM-DD), time: and active: (e.g. <=30m, <1h),
+            lang:/language:, review:, import:, stated:, free:, and -qualifier: negation. author:
+            requires full author-name membership with Unicode case, NFC, and whitespace normalization;
+            accents and punctuation are preserved. ingredient: requires literal word-prefix matches
+            within one ingredient name (or substring matching for unspaced scripts), including
+            optional and alternative names, with original-line fallback only when that name is absent
         state (ListRecipesState | Unset): Library state to list Default: ListRecipesState.ACTIVE.
         sort (ListRecipesSort | Unset): Recipe list ordering Default: ListRecipesSort.RELEVANCE.
         seed (int | Unset): Shuffle seed for random ordering. Reuse it across pages; change it to
@@ -309,11 +321,15 @@ async def asyncio(
     Args:
         limit (int | Unset): Maximum number of entries to return Default: 50.
         offset (int | Unset): Number of entries to skip Default: 0.
-        q (str | Unset): Recipe text with bounded title/author typo matching and structured
-            filters. author: requires full author-name membership with Unicode case, NFC, and
-            whitespace normalization; accents and punctuation are preserved. ingredient: requires
-            literal word-prefix matches within one ingredient name, including optional and alternative
-            names, with original-line fallback only when that name is absent
+        q (str | Unset): Recipe text with bounded title/author typo matching, unspaced-script
+            search, and structured filters: tag:, course:, cuisine:, method:, dietary:, book:,
+            source:, author:, ingredient:, favorite:, rating:, made: (never, yes, ever, >=N, >N, <=N,
+            <N, before:YYYY-MM-DD, after:YYYY-MM-DD), time: and active: (e.g. <=30m, <1h),
+            lang:/language:, review:, import:, stated:, free:, and -qualifier: negation. author:
+            requires full author-name membership with Unicode case, NFC, and whitespace normalization;
+            accents and punctuation are preserved. ingredient: requires literal word-prefix matches
+            within one ingredient name (or substring matching for unspaced scripts), including
+            optional and alternative names, with original-line fallback only when that name is absent
         state (ListRecipesState | Unset): Library state to list Default: ListRecipesState.ACTIVE.
         sort (ListRecipesSort | Unset): Recipe list ordering Default: ListRecipesSort.RELEVANCE.
         seed (int | Unset): Shuffle seed for random ordering. Reuse it across pages; change it to

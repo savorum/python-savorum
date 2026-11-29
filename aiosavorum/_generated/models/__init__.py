@@ -13,6 +13,7 @@ from .alternative_option import AlternativeOption
 from .alternative_option_kind import AlternativeOptionKind
 from .amount import Amount
 from .apply_bulk_book_recipes_request import ApplyBulkBookRecipesRequest
+from .apply_bulk_facets_recipes_request import ApplyBulkFacetsRecipesRequest
 from .apply_bulk_read_recipes_request import ApplyBulkReadRecipesRequest
 from .apply_bulk_restore_recipes_request import ApplyBulkRestoreRecipesRequest
 from .apply_bulk_tags_recipes_request import ApplyBulkTagsRecipesRequest
@@ -401,11 +402,13 @@ from .preference_values_recipe_view import PreferenceValuesRecipeView
 from .preference_values_reduced_motion import PreferenceValuesReducedMotion
 from .preference_values_temperature import PreferenceValuesTemperature
 from .preferences_input_body import PreferencesInputBody
+from .preview_url_input import PreviewURLInput
 from .print_dimensions import PrintDimensions
 from .print_document_info import PrintDocumentInfo
 from .print_format import PrintFormat
 from .print_length import PrintLength
 from .print_length_unit import PrintLengthUnit
+from .print_meal_plan_scope import PrintMealPlanScope
 from .print_options import PrintOptions
 from .print_options_image import PrintOptionsImage
 from .print_options_layout import PrintOptionsLayout
@@ -557,6 +560,7 @@ __all__ = (
     "AlternativeOptionKind",
     "Amount",
     "ApplyBulkBookRecipesRequest",
+    "ApplyBulkFacetsRecipesRequest",
     "ApplyBulkReadRecipesRequest",
     "ApplyBulkRestoreRecipesRequest",
     "ApplyBulkTagsRecipesRequest",
@@ -945,12 +949,14 @@ __all__ = (
     "PreferenceValuesRecipeView",
     "PreferenceValuesReducedMotion",
     "PreferenceValuesTemperature",
+    "PreviewURLInput",
     "PrintDimensions",
     "PrintDocumentInfo",
     "PrintedRecipe",
     "PrintFormat",
     "PrintLength",
     "PrintLengthUnit",
+    "PrintMealPlanScope",
     "PrintOptions",
     "PrintOptionsImage",
     "PrintOptionsLayout",

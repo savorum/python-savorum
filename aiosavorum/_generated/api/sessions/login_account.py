@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.login_request import LoginRequest
 from ...models.login_response import LoginResponse
 from typing import cast
@@ -41,13 +42,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | LoginResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | LoginResponse:
     if response.status_code == 200:
         response_200 = LoginResponse.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -64,7 +72,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | LoginResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | LoginResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: LoginRequest,
 
-) -> Response[AccountProblem | LoginResponse]:
+) -> Response[AccountProblem | ErrorModel | LoginResponse]:
     """ Sign in
 
      Authenticates a local account and rotates the browser session. Uses the persisted local-mode user
@@ -94,7 +102,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | LoginResponse]
+        Response[AccountProblem | ErrorModel | LoginResponse]
      """
 
 
@@ -114,7 +122,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: LoginRequest,
 
-) -> AccountProblem | LoginResponse | None:
+) -> AccountProblem | ErrorModel | LoginResponse | None:
     """ Sign in
 
      Authenticates a local account and rotates the browser session. Uses the persisted local-mode user
@@ -130,7 +138,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | LoginResponse
+        AccountProblem | ErrorModel | LoginResponse
      """
 
 
@@ -145,7 +153,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: LoginRequest,
 
-) -> Response[AccountProblem | LoginResponse]:
+) -> Response[AccountProblem | ErrorModel | LoginResponse]:
     """ Sign in
 
      Authenticates a local account and rotates the browser session. Uses the persisted local-mode user
@@ -161,7 +169,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | LoginResponse]
+        Response[AccountProblem | ErrorModel | LoginResponse]
      """
 
 
@@ -181,7 +189,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: LoginRequest,
 
-) -> AccountProblem | LoginResponse | None:
+) -> AccountProblem | ErrorModel | LoginResponse | None:
     """ Sign in
 
      Authenticates a local account and rotates the browser session. Uses the persisted local-mode user
@@ -197,7 +205,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | LoginResponse
+        AccountProblem | ErrorModel | LoginResponse
      """
 
 

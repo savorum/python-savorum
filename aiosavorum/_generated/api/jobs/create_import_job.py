@@ -55,6 +55,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_202
 
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
+
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
 
@@ -128,11 +135,11 @@ def sync_detailed(
 ) -> Response[AccountProblem | ErrorModel | JobResource]:
     """ Queue an import preview
 
-     kind=url uses the same SSRF-protected URL importer as the UI. kind=file accepts base64 file_content;
-    kind=text accepts text. filename is a display basename, never a local path. Default policy is
-    preview-only; automatic commit requires require-no-warnings or allow-warnings. Read
-    /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for state. Idempotency-Key is
-    retained atomically for 24 hours.
+     kind=url and kind=urls use the same SSRF-protected URL importer as the UI. kind=file accepts base64
+    file_content and optional ocr_language; kind=text accepts text. filename is a display basename,
+    never a local path. Default policy is preview-only; automatic commit requires require-no-warnings or
+    allow-warnings. Read /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for
+    state. Idempotency-Key is retained atomically for 24 hours.
 
     Args:
         idempotency_key (str | Unset):
@@ -168,11 +175,11 @@ def sync(
 ) -> AccountProblem | ErrorModel | JobResource | None:
     """ Queue an import preview
 
-     kind=url uses the same SSRF-protected URL importer as the UI. kind=file accepts base64 file_content;
-    kind=text accepts text. filename is a display basename, never a local path. Default policy is
-    preview-only; automatic commit requires require-no-warnings or allow-warnings. Read
-    /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for state. Idempotency-Key is
-    retained atomically for 24 hours.
+     kind=url and kind=urls use the same SSRF-protected URL importer as the UI. kind=file accepts base64
+    file_content and optional ocr_language; kind=text accepts text. filename is a display basename,
+    never a local path. Default policy is preview-only; automatic commit requires require-no-warnings or
+    allow-warnings. Read /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for
+    state. Idempotency-Key is retained atomically for 24 hours.
 
     Args:
         idempotency_key (str | Unset):
@@ -203,11 +210,11 @@ async def asyncio_detailed(
 ) -> Response[AccountProblem | ErrorModel | JobResource]:
     """ Queue an import preview
 
-     kind=url uses the same SSRF-protected URL importer as the UI. kind=file accepts base64 file_content;
-    kind=text accepts text. filename is a display basename, never a local path. Default policy is
-    preview-only; automatic commit requires require-no-warnings or allow-warnings. Read
-    /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for state. Idempotency-Key is
-    retained atomically for 24 hours.
+     kind=url and kind=urls use the same SSRF-protected URL importer as the UI. kind=file accepts base64
+    file_content and optional ocr_language; kind=text accepts text. filename is a display basename,
+    never a local path. Default policy is preview-only; automatic commit requires require-no-warnings or
+    allow-warnings. Read /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for
+    state. Idempotency-Key is retained atomically for 24 hours.
 
     Args:
         idempotency_key (str | Unset):
@@ -243,11 +250,11 @@ async def asyncio(
 ) -> AccountProblem | ErrorModel | JobResource | None:
     """ Queue an import preview
 
-     kind=url uses the same SSRF-protected URL importer as the UI. kind=file accepts base64 file_content;
-    kind=text accepts text. filename is a display basename, never a local path. Default policy is
-    preview-only; automatic commit requires require-no-warnings or allow-warnings. Read
-    /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for state. Idempotency-Key is
-    retained atomically for 24 hours.
+     kind=url and kind=urls use the same SSRF-protected URL importer as the UI. kind=file accepts base64
+    file_content and optional ocr_language; kind=text accepts text. filename is a display basename,
+    never a local path. Default policy is preview-only; automatic commit requires require-no-warnings or
+    allow-warnings. Read /jobs/{id}/preview for structured fidelity diagnostics and /jobs/{id} for
+    state. Idempotency-Key is retained atomically for 24 hours.
 
     Args:
         idempotency_key (str | Unset):

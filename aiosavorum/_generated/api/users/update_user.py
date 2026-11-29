@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.update_user_request import UpdateUserRequest
 from ...models.update_user_response_200 import UpdateUserResponse200
 from ...types import UNSET, Unset
@@ -47,13 +48,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | UpdateUserResponse200:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | UpdateUserResponse200:
     if response.status_code == 200:
         response_200 = UpdateUserResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -70,7 +78,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | UpdateUserResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | UpdateUserResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +94,7 @@ def sync_detailed(
     body: UpdateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | UpdateUserResponse200]:
+) -> Response[AccountProblem | ErrorModel | UpdateUserResponse200]:
     """ Update a user
 
      Disables an account or resets its password. Instance administration. Uses the persisted local-mode
@@ -104,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | UpdateUserResponse200]
+        Response[AccountProblem | ErrorModel | UpdateUserResponse200]
      """
 
 
@@ -128,7 +136,7 @@ def sync(
     body: UpdateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | UpdateUserResponse200 | None:
+) -> AccountProblem | ErrorModel | UpdateUserResponse200 | None:
     """ Update a user
 
      Disables an account or resets its password. Instance administration. Uses the persisted local-mode
@@ -146,7 +154,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | UpdateUserResponse200
+        AccountProblem | ErrorModel | UpdateUserResponse200
      """
 
 
@@ -165,7 +173,7 @@ async def asyncio_detailed(
     body: UpdateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | UpdateUserResponse200]:
+) -> Response[AccountProblem | ErrorModel | UpdateUserResponse200]:
     """ Update a user
 
      Disables an account or resets its password. Instance administration. Uses the persisted local-mode
@@ -183,7 +191,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | UpdateUserResponse200]
+        Response[AccountProblem | ErrorModel | UpdateUserResponse200]
      """
 
 
@@ -207,7 +215,7 @@ async def asyncio(
     body: UpdateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | UpdateUserResponse200 | None:
+) -> AccountProblem | ErrorModel | UpdateUserResponse200 | None:
     """ Update a user
 
      Disables an account or resets its password. Instance administration. Uses the persisted local-mode
@@ -225,7 +233,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | UpdateUserResponse200
+        AccountProblem | ErrorModel | UpdateUserResponse200
      """
 
 

@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.account_problem import AccountProblem
 from ...models.change_account_password_response_200 import ChangeAccountPasswordResponse200
+from ...models.error_model import ErrorModel
 from ...models.password_request import PasswordRequest
 from ...types import UNSET, Unset
 from typing import cast
@@ -46,13 +47,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ChangeAccountPasswordResponse200:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel:
     if response.status_code == 200:
         response_200 = ChangeAccountPasswordResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -69,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ChangeAccountPasswordResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +92,7 @@ def sync_detailed(
     body: PasswordRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ChangeAccountPasswordResponse200]:
+) -> Response[AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel]:
     """ Change the password
 
      Requires the current password. Revokes every session of the account, including the one that made the
@@ -102,7 +110,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ChangeAccountPasswordResponse200]
+        Response[AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel]
      """
 
 
@@ -124,7 +132,7 @@ def sync(
     body: PasswordRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | ChangeAccountPasswordResponse200 | None:
+) -> AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel | None:
     """ Change the password
 
      Requires the current password. Revokes every session of the account, including the one that made the
@@ -142,7 +150,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ChangeAccountPasswordResponse200
+        AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel
      """
 
 
@@ -159,7 +167,7 @@ async def asyncio_detailed(
     body: PasswordRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ChangeAccountPasswordResponse200]:
+) -> Response[AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel]:
     """ Change the password
 
      Requires the current password. Revokes every session of the account, including the one that made the
@@ -177,7 +185,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ChangeAccountPasswordResponse200]
+        Response[AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel]
      """
 
 
@@ -199,7 +207,7 @@ async def asyncio(
     body: PasswordRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | ChangeAccountPasswordResponse200 | None:
+) -> AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel | None:
     """ Change the password
 
      Requires the current password. Revokes every session of the account, including the one that made the
@@ -217,7 +225,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ChangeAccountPasswordResponse200
+        AccountProblem | ChangeAccountPasswordResponse200 | ErrorModel
      """
 
 

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.account_problem import AccountProblem
 from ...models.assistant_approval_request import AssistantApprovalRequest
 from ...models.assistant_approval_response import AssistantApprovalResponse
+from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -46,13 +47,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AssistantApprovalResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AssistantApprovalResponse | ErrorModel:
     if response.status_code == 200:
         response_200 = AssistantApprovalResponse.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -69,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AssistantApprovalResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AssistantApprovalResponse | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +92,7 @@ def sync_detailed(
     body: AssistantApprovalRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AssistantApprovalResponse]:
+) -> Response[AccountProblem | AssistantApprovalResponse | ErrorModel]:
     """ Approve or deny a connection
 
      Requires browser sign-in within five minutes and CSRF. Access is limited to the selected library and
@@ -103,7 +111,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AssistantApprovalResponse]
+        Response[AccountProblem | AssistantApprovalResponse | ErrorModel]
      """
 
 
@@ -125,7 +133,7 @@ def sync(
     body: AssistantApprovalRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | AssistantApprovalResponse | None:
+) -> AccountProblem | AssistantApprovalResponse | ErrorModel | None:
     """ Approve or deny a connection
 
      Requires browser sign-in within five minutes and CSRF. Access is limited to the selected library and
@@ -144,7 +152,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AssistantApprovalResponse
+        AccountProblem | AssistantApprovalResponse | ErrorModel
      """
 
 
@@ -161,7 +169,7 @@ async def asyncio_detailed(
     body: AssistantApprovalRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AssistantApprovalResponse]:
+) -> Response[AccountProblem | AssistantApprovalResponse | ErrorModel]:
     """ Approve or deny a connection
 
      Requires browser sign-in within five minutes and CSRF. Access is limited to the selected library and
@@ -180,7 +188,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AssistantApprovalResponse]
+        Response[AccountProblem | AssistantApprovalResponse | ErrorModel]
      """
 
 
@@ -202,7 +210,7 @@ async def asyncio(
     body: AssistantApprovalRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | AssistantApprovalResponse | None:
+) -> AccountProblem | AssistantApprovalResponse | ErrorModel | None:
     """ Approve or deny a connection
 
      Requires browser sign-in within five minutes and CSRF. Access is limited to the selected library and
@@ -221,7 +229,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AssistantApprovalResponse
+        AccountProblem | AssistantApprovalResponse | ErrorModel
      """
 
 

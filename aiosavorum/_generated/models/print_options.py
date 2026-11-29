@@ -32,6 +32,8 @@ class PrintOptions:
             claims (bool | Unset): Print the dietary and allergen statements the recipe's source makes
             custom_scale (str | Unset): Exact batch factor, required when scale is custom
             description (bool | Unset): Print the recipe's headnote
+            front_matter (bool | Unset): Include a title page, table of contents, and section headings when printing a full-
+                page book; on by default
             image (PrintOptionsImage | Unset): Whether the recipe photograph is printed
             layout (PrintOptionsLayout | Unset): Full-page composition
             locale (str | Unset): Language tag the document is presented in
@@ -50,6 +52,7 @@ class PrintOptions:
     claims: bool | Unset = UNSET
     custom_scale: str | Unset = UNSET
     description: bool | Unset = UNSET
+    front_matter: bool | Unset = UNSET
     image: PrintOptionsImage | Unset = UNSET
     layout: PrintOptionsLayout | Unset = UNSET
     locale: str | Unset = UNSET
@@ -72,6 +75,8 @@ class PrintOptions:
         custom_scale = self.custom_scale
 
         description = self.description
+
+        front_matter = self.front_matter
 
         image: str | Unset = UNSET
         if not isinstance(self.image, Unset):
@@ -124,6 +129,8 @@ class PrintOptions:
             field_dict["custom_scale"] = custom_scale
         if description is not UNSET:
             field_dict["description"] = description
+        if front_matter is not UNSET:
+            field_dict["front_matter"] = front_matter
         if image is not UNSET:
             field_dict["image"] = image
         if layout is not UNSET:
@@ -159,6 +166,8 @@ class PrintOptions:
         custom_scale = d.pop("custom_scale", UNSET)
 
         description = d.pop("description", UNSET)
+
+        front_matter = d.pop("front_matter", UNSET)
 
         _image = d.pop("image", UNSET)
         image: PrintOptionsImage | Unset
@@ -234,6 +243,7 @@ class PrintOptions:
             claims=claims,
             custom_scale=custom_scale,
             description=description,
+            front_matter=front_matter,
             image=image,
             layout=layout,
             locale=locale,
