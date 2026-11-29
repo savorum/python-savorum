@@ -108,7 +108,9 @@ async def test_subscription_reconnects_with_last_event_id() -> None:
             library_id="library-1",
             client=http,
         )
+        connections: list[bool] = []
         subscription = client.events(
+            on_connection=connections.append,
             after="seed",
             initial_backoff=0.001,
             max_backoff=0.001,
@@ -121,6 +123,7 @@ async def test_subscription_reconnects_with_last_event_id() -> None:
                 break
         await subscription.aclose()
 
+    assert connections == [True, False, True, False]
     assert [event.kind for event in received] == [
         EventKind.CURSOR,
         EventKind.CHANGE,

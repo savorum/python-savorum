@@ -516,3 +516,57 @@ async def test_meal_calendar_and_shopping_edits(seen_requests: list[httpx2.Reque
     changed = await client.change_groceries(added.id, change)
     assert changed.id == added.id
     assert seen_requests[2].url.path.endswith("/shopping/lists/list-1/changes")
+
+
+async def test_typed_household_endpoints(seen_requests: list[httpx2.Request]) -> None:
+    identity = "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+    now = datetime.now(UTC)
+    meal = models.Meal(
+        created_at=now,
+        updated_at=now,
+        id="meal",
+        dishes=[],
+        display_title="Lunch",
+        skipped=False,
+        revision=1,
+    )
+    review = models.ShoppingReview(removed=[], requirements=[], revision=1, token="review")
+    cooking = models.CookingRecord(cooked_on=now.date(), created_at=now, id="record")
+    responses = [
+        httpx2.Response(200, json={"instanceId": identity, "apiVersion": "1"}),
+        httpx2.Response(201, json=meal.to_dict()),
+        httpx2.Response(200, json=meal.to_dict()),
+        httpx2.Response(200, json=meal.to_dict()),
+        httpx2.Response(201, json=cooking.to_dict()),
+        httpx2.Response(200, json=review.to_dict()),
+        httpx2.Response(200, json=shopping_list().to_dict()),
+    ]
+    client = make_client(sequence(seen_requests, responses))
+    assert await client.get_instance_id() == identity
+    body = models.MealInput(dishes=[])
+    assert await client.create_meal(body) == meal
+    assert await client.get_meal(meal.id) == meal
+    assert await client.replace_meal(meal.id, body, if_match=1) == meal
+    assert seen_requests[-1].headers["if-match"] == '"1"'
+    assert (
+        await client.create_recipe_cooking("tea", models.CookingInput(), idempotency_key="cook")
+        == cooking
+    )
+    assert seen_requests[-1].headers["idempotency-key"] == "cook"
+    source = models.ShoppingReviewInput(meal_ids=[meal.id])
+    assert await client.create_grocery_review("list-1", source) == review
+    apply = models.ShoppingApplyInput(id="apply", input_=source, token=review.token, selections=[])
+    assert (
+        await client.apply_grocery_review("list-1", apply, idempotency_key="apply")
+        == shopping_list()
+    )
+    assert seen_requests[-1].headers["idempotency-key"] == "apply"
+
+
+@pytest.mark.parametrize(
+    "content", [b"not JSON", b"[]", b'{"apiVersion":"1","instanceId":"wrong"}']
+)
+async def test_invalid_instance_document(content: bytes) -> None:
+    client = make_client(lambda _: httpx2.Response(200, content=content))
+    with pytest.raises(ResponseDecodeError):
+        await client.get_instance_id()
