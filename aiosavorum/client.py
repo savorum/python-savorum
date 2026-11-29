@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Protocol, TypeVar, cast
 
 import httpx2
@@ -10,10 +11,14 @@ from ._generated.api.account import get_current_account as _get_current_account_
 from ._generated.api.api_tokens import list_account_tokens as _list_account_tokens_endpoint
 from ._generated.api.books import get_book as _get_book_endpoint
 from ._generated.api.books import list_books as _list_books_endpoint
+from ._generated.api.cooking_history import create_recipe_cooking as _create_recipe_cooking_endpoint
 from ._generated.api.instance import get_capabilities as _get_capabilities_endpoint
 from ._generated.api.instance import get_health as _get_health_endpoint
 from ._generated.api.libraries import list_libraries as _list_libraries_endpoint
+from ._generated.api.plan import create_meal as _create_meal_endpoint
+from ._generated.api.plan import get_meal as _get_meal_endpoint
 from ._generated.api.plan import list_meals as _list_meals_endpoint
+from ._generated.api.plan import replace_meal as _replace_meal_endpoint
 from ._generated.api.recipes import create_recipe as _create_recipe_endpoint
 from ._generated.api.recipes import get_recipe as _get_recipe_endpoint
 from ._generated.api.recipes import get_recipe_revision as _get_recipe_revision_endpoint
@@ -22,8 +27,10 @@ from ._generated.api.recipes import list_recipes as _list_recipes_endpoint
 from ._generated.api.recipes import replace_recipe as _replace_recipe_endpoint
 from ._generated.api.recipes import restore_recipe as _restore_recipe_endpoint
 from ._generated.api.recipes import trash_recipe as _trash_recipe_endpoint
+from ._generated.api.shopping import apply_grocery_review as _apply_grocery_review_endpoint
 from ._generated.api.shopping import change_groceries as _change_groceries_endpoint
 from ._generated.api.shopping import create_grocery_items as _create_grocery_items_endpoint
+from ._generated.api.shopping import create_grocery_review as _create_grocery_review_endpoint
 from ._generated.api.shopping import create_shopping_list as _create_shopping_list_endpoint
 from ._generated.api.shopping import get_groceries as _get_groceries_endpoint
 from ._generated.api.shopping import list_shopping_lists as _list_shopping_lists_endpoint
@@ -38,7 +45,7 @@ from .events import subscribe_events
 from .pagination import Page, iter_page_items
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, AsyncIterator, Mapping, Sequence
+    from collections.abc import AsyncGenerator, AsyncIterator, Callable, Mapping, Sequence
 
     from ._generated.types import Unset
     from .events import StreamEvent
@@ -48,6 +55,8 @@ if TYPE_CHECKING:
         BooksOutputBody,
         BookSummary,
         Capabilities,
+        CookingInput,
+        CookingRecord,
         CreateGroceryItemsRequest,
         HealthOutputBody,
         LibrariesResponse,
@@ -59,22 +68,26 @@ if TYPE_CHECKING:
         ListRecipesState,
         ListRevisionsOutputBody,
         Meal,
+        MealInput,
         MealsOutputBody,
         RecipeDocument,
         RecipeRevision,
         RecipeRevisionSummary,
         RecipeSummary,
+        ShoppingApplyInput,
         ShoppingChange,
         ShoppingList,
         ShoppingListInput,
         ShoppingListSummary,
+        ShoppingReview,
+        ShoppingReviewInput,
         TokenListResponse,
     )
 
 T = TypeVar("T")
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080"
-DEFAULT_USER_AGENT = "aiosavorum/0.1.0"
+DEFAULT_USER_AGENT = "aiosavorum/0.2.0"
 
 _LIST_MEALS = cast("_EndpointModule", _list_meals_endpoint)
 _CREATE_GROCERY_ITEMS = cast("_EndpointModule", _create_grocery_items_endpoint)
@@ -239,6 +252,7 @@ class SavorumClient:
         *,
         after: str | None = None,
         reconnect: bool = True,
+        on_connection: Callable[[bool], None] | None = None,
         initial_backoff: float = 0.5,
         max_backoff: float = 30.0,
         jitter: float = 0.1,
@@ -250,10 +264,29 @@ class SavorumClient:
             self._headers,
             after=after,
             reconnect=reconnect,
+            on_connection=on_connection,
             initial_backoff=initial_backoff,
             max_backoff=max_backoff,
             jitter=jitter,
         )
+
+    async def get_instance_id(self) -> str:
+        """Read the stable identifier advertised by a v1 instance."""
+        response = await self.request("GET", "/.well-known/savorum")
+        try:
+            document = response.json()
+        except ValueError as err:
+            message = "Invalid discovery document"
+            raise ResponseDecodeError(message) from err
+        identity = document.get("instanceId") if isinstance(document, dict) else None
+        if (
+            not isinstance(identity, str)
+            or document.get("apiVersion") != "1"
+            or not re.fullmatch(r"[0-9A-HJKMNP-TV-Z]{26}", identity)
+        ):
+            message = "Unsupported Savorum discovery document"
+            raise ResponseDecodeError(message)
+        return identity
 
     async def get_health(self) -> HealthOutputBody | None:
         return cast("HealthOutputBody | None", await self._executor.call_endpoint(_HEALTH))
@@ -467,6 +500,57 @@ class SavorumClient:
     async def get_book(self, book_id: str) -> Book | None:
         result = await self._executor.call_endpoint(_GET_BOOK, id=book_id)
         return cast("Book | None", result)
+
+    async def get_meal(self, meal_id: str) -> Meal:
+        result = await self._executor.call_endpoint(
+            cast("_EndpointModule", _get_meal_endpoint), id=meal_id
+        )
+        return cast("Meal", _require(result, "Meal response was empty"))
+
+    async def create_meal(self, body: MealInput) -> Meal:
+        result = await self._executor.call_endpoint(
+            cast("_EndpointModule", _create_meal_endpoint), body=body
+        )
+        return cast("Meal", _require(result, "Meal response was empty"))
+
+    async def replace_meal(self, meal_id: str, body: MealInput, *, if_match: str | int) -> Meal:
+        result = await self._executor.call_endpoint(
+            cast("_EndpointModule", _replace_meal_endpoint),
+            id=meal_id,
+            body=body,
+            if_match=_if_match(if_match),
+        )
+        return cast("Meal", _require(result, "Meal response was empty"))
+
+    async def create_recipe_cooking(
+        self, recipe_id: str, body: CookingInput, *, idempotency_key: str
+    ) -> CookingRecord:
+        result = await self._executor.call_endpoint(
+            cast("_EndpointModule", _create_recipe_cooking_endpoint),
+            id=recipe_id,
+            body=body,
+            idempotency_key=idempotency_key,
+        )
+        return cast("CookingRecord", _require(result, "CookingRecord response was empty"))
+
+    async def create_grocery_review(
+        self, list_id: str, body: ShoppingReviewInput
+    ) -> ShoppingReview:
+        result = await self._executor.call_endpoint(
+            cast("_EndpointModule", _create_grocery_review_endpoint), list_id=list_id, body=body
+        )
+        return cast("ShoppingReview", _require(result, "ShoppingReview response was empty"))
+
+    async def apply_grocery_review(
+        self, list_id: str, body: ShoppingApplyInput, *, idempotency_key: str
+    ) -> ShoppingList:
+        result = await self._executor.call_endpoint(
+            cast("_EndpointModule", _apply_grocery_review_endpoint),
+            list_id=list_id,
+            body=body,
+            idempotency_key=idempotency_key,
+        )
+        return cast("ShoppingList", _require(result, "ShoppingList response was empty"))
 
     async def list_meals_page(
         self,

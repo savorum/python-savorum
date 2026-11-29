@@ -19,6 +19,8 @@ Book = generated_models.Book
 BookSummary = generated_models.BookSummary
 BooksOutputBody = generated_models.BooksOutputBody
 Capabilities = generated_models.Capabilities
+CookingInput = generated_models.CookingInput
+CookingRecord = generated_models.CookingRecord
 CreateGroceryItemsRequest = generated_models.CreateGroceryItemsRequest
 HealthOutputBody = generated_models.HealthOutputBody
 LibrariesResponse = generated_models.LibrariesResponse
@@ -30,11 +32,14 @@ ListRecipesSort = generated_models.ListRecipesSort
 ListRecipesState = generated_models.ListRecipesState
 ListRevisionsOutputBody = generated_models.ListRevisionsOutputBody
 Meal = generated_models.Meal
+MealDish = generated_models.MealDish
+MealInput = generated_models.MealInput
 MealsOutputBody = generated_models.MealsOutputBody
 RecipeDocument = generated_models.RecipeDocument
 RecipeRevision = generated_models.RecipeRevision
 RecipeRevisionSummary = generated_models.RecipeRevisionSummary
 RecipeSummary = generated_models.RecipeSummary
+ShoppingApplyInput = generated_models.ShoppingApplyInput
 ShoppingChange = generated_models.ShoppingChange
 ShoppingChangeKind = generated_models.ShoppingChangeKind
 ShoppingList = generated_models.ShoppingList
@@ -42,6 +47,9 @@ ShoppingListInput = generated_models.ShoppingListInput
 ShoppingListRequirements = generated_models.ShoppingListRequirements
 ShoppingListSelections = generated_models.ShoppingListSelections
 ShoppingListSummary = generated_models.ShoppingListSummary
+ShoppingReview = generated_models.ShoppingReview
+ShoppingReviewInput = generated_models.ShoppingReviewInput
+ShoppingSelection = generated_models.ShoppingSelection
 TimeSummary = generated_models.TimeSummary
 TokenListResponse = generated_models.TokenListResponse
 
@@ -55,6 +63,8 @@ __all__ = [
     "BooksOutputBody",
     "Capabilities",
     "ChangeEvent",
+    "CookingInput",
+    "CookingRecord",
     "CreateGroceryItemsRequest",
     "CursorEvent",
     "EventKind",
@@ -68,12 +78,15 @@ __all__ = [
     "ListRecipesState",
     "ListRevisionsOutputBody",
     "Meal",
+    "MealDish",
+    "MealInput",
     "MealsOutputBody",
     "RecipeDocument",
     "RecipeRevision",
     "RecipeRevisionSummary",
     "RecipeSummary",
     "ResyncEvent",
+    "ShoppingApplyInput",
     "ShoppingChange",
     "ShoppingChangeKind",
     "ShoppingList",
@@ -81,6 +94,9 @@ __all__ = [
     "ShoppingListRequirements",
     "ShoppingListSelections",
     "ShoppingListSummary",
+    "ShoppingReview",
+    "ShoppingReviewInput",
+    "ShoppingSelection",
     "StreamEvent",
     "TimeSummary",
     "TokenListResponse",

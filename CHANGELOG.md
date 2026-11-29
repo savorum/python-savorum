@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- Add typed instance discovery, meal, cooking, and grocery review operations.
+- Report event-stream connections and disconnections to subscribers.
 - Add the Savorum Core 0.7.0 operations, including bulk facet assignment, multi-URL preview, and shopping list and meal plan print sources. The generated `preview_recipe_url` takes `PreviewURLInput`.
 
 ## 0.1.0

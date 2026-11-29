@@ -16,7 +16,7 @@ from ._transport import raise_response_error
 from .errors import RateLimitError, ResponseDecodeError, ServerError, TransportError
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, Mapping
+    from collections.abc import AsyncGenerator, Callable, Mapping
 
 __all__ = [
     "ChangeEvent",
@@ -165,6 +165,7 @@ async def subscribe_events(
     *,
     after: str | None = None,
     reconnect: bool = True,
+    on_connection: Callable[[bool], None] | None = None,
     initial_backoff: float = 0.5,
     max_backoff: float = 30.0,
     jitter: float = 0.1,
@@ -201,6 +202,8 @@ async def subscribe_events(
                 if source.response.has_redirect_location or source.response.status_code >= 400:
                     await source.response.aread()
                     raise_response_error(source.response)
+                if on_connection is not None:
+                    on_connection(True)  # noqa: FBT003
                 async for raw in source:
                     received = True
                     event = parse_event(raw)
@@ -220,6 +223,9 @@ async def subscribe_events(
         else:
             if not reconnect:
                 return
+        finally:
+            if on_connection is not None:
+                on_connection(False)  # noqa: FBT003
         if received:
             backoff = initial_backoff
         delay = backoff
