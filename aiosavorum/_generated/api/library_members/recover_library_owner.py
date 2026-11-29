@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.recover_library_owner_response_200 import RecoverLibraryOwnerResponse200
 from ...models.recover_library_request import RecoverLibraryRequest
 from ...types import UNSET, Unset
@@ -47,13 +48,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | RecoverLibraryOwnerResponse200:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200:
     if response.status_code == 200:
         response_200 = RecoverLibraryOwnerResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -70,7 +78,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | RecoverLibraryOwnerResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +94,7 @@ def sync_detailed(
     body: RecoverLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | RecoverLibraryOwnerResponse200]:
+) -> Response[AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200]:
     """ Recover library ownership
 
      Assigns an owner through audited administrator recovery. Uses the persisted local-mode user when
@@ -104,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | RecoverLibraryOwnerResponse200]
+        Response[AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200]
      """
 
 
@@ -128,7 +136,7 @@ def sync(
     body: RecoverLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | RecoverLibraryOwnerResponse200 | None:
+) -> AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200 | None:
     """ Recover library ownership
 
      Assigns an owner through audited administrator recovery. Uses the persisted local-mode user when
@@ -146,7 +154,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | RecoverLibraryOwnerResponse200
+        AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200
      """
 
 
@@ -165,7 +173,7 @@ async def asyncio_detailed(
     body: RecoverLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | RecoverLibraryOwnerResponse200]:
+) -> Response[AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200]:
     """ Recover library ownership
 
      Assigns an owner through audited administrator recovery. Uses the persisted local-mode user when
@@ -183,7 +191,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | RecoverLibraryOwnerResponse200]
+        Response[AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200]
      """
 
 
@@ -207,7 +215,7 @@ async def asyncio(
     body: RecoverLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | RecoverLibraryOwnerResponse200 | None:
+) -> AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200 | None:
     """ Recover library ownership
 
      Assigns an owner through audited administrator recovery. Uses the persisted local-mode user when
@@ -225,7 +233,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | RecoverLibraryOwnerResponse200
+        AccountProblem | ErrorModel | RecoverLibraryOwnerResponse200
      """
 
 

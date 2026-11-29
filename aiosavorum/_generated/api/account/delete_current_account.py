@@ -11,6 +11,7 @@ from ... import errors
 from ...models.account_problem import AccountProblem
 from ...models.delete_account_request import DeleteAccountRequest
 from ...models.delete_current_account_response_200 import DeleteCurrentAccountResponse200
+from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -46,13 +47,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | DeleteCurrentAccountResponse200:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel:
     if response.status_code == 200:
         response_200 = DeleteCurrentAccountResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -69,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | DeleteCurrentAccountResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +92,7 @@ def sync_detailed(
     body: DeleteAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | DeleteCurrentAccountResponse200]:
+) -> Response[AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel]:
     """ Delete the current account
 
      Requires explicit confirmation. Shared libraries survive. Uses the persisted local-mode user when
@@ -101,7 +109,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | DeleteCurrentAccountResponse200]
+        Response[AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel]
      """
 
 
@@ -123,7 +131,7 @@ def sync(
     body: DeleteAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | DeleteCurrentAccountResponse200 | None:
+) -> AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel | None:
     """ Delete the current account
 
      Requires explicit confirmation. Shared libraries survive. Uses the persisted local-mode user when
@@ -140,7 +148,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | DeleteCurrentAccountResponse200
+        AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel
      """
 
 
@@ -157,7 +165,7 @@ async def asyncio_detailed(
     body: DeleteAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | DeleteCurrentAccountResponse200]:
+) -> Response[AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel]:
     """ Delete the current account
 
      Requires explicit confirmation. Shared libraries survive. Uses the persisted local-mode user when
@@ -174,7 +182,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | DeleteCurrentAccountResponse200]
+        Response[AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel]
      """
 
 
@@ -196,7 +204,7 @@ async def asyncio(
     body: DeleteAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | DeleteCurrentAccountResponse200 | None:
+) -> AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel | None:
     """ Delete the current account
 
      Requires explicit confirmation. Shared libraries survive. Uses the persisted local-mode user when
@@ -213,7 +221,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | DeleteCurrentAccountResponse200
+        AccountProblem | DeleteCurrentAccountResponse200 | ErrorModel
      """
 
 

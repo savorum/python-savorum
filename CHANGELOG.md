@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Add the Savorum Core 0.7.0 operations, including bulk facet assignment, multi-URL preview, and shopping list and meal plan print sources. The generated `preview_recipe_url` takes `PreviewURLInput`.
+
 ## 0.1.0
 
 - Provide an async HTTPX2 client for local, self-hosted, and Savorum Cloud instances.

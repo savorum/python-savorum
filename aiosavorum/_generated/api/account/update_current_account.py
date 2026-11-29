@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.account_problem import AccountProblem
 from ...models.account_user import AccountUser
+from ...models.error_model import ErrorModel
 from ...models.update_account_request import UpdateAccountRequest
 from ...types import UNSET, Unset
 from typing import cast
@@ -46,13 +47,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AccountUser:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AccountUser | ErrorModel:
     if response.status_code == 200:
         response_200 = AccountUser.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -69,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AccountUser]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AccountUser | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +92,7 @@ def sync_detailed(
     body: UpdateAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AccountUser]:
+) -> Response[AccountProblem | AccountUser | ErrorModel]:
     """ Update the current account
 
      Changes only the fields sent. display_name is trimmed to 1 to 128 Unicode characters. Uses the
@@ -101,7 +109,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AccountUser]
+        Response[AccountProblem | AccountUser | ErrorModel]
      """
 
 
@@ -123,7 +131,7 @@ def sync(
     body: UpdateAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | AccountUser | None:
+) -> AccountProblem | AccountUser | ErrorModel | None:
     """ Update the current account
 
      Changes only the fields sent. display_name is trimmed to 1 to 128 Unicode characters. Uses the
@@ -140,7 +148,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AccountUser
+        AccountProblem | AccountUser | ErrorModel
      """
 
 
@@ -157,7 +165,7 @@ async def asyncio_detailed(
     body: UpdateAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AccountUser]:
+) -> Response[AccountProblem | AccountUser | ErrorModel]:
     """ Update the current account
 
      Changes only the fields sent. display_name is trimmed to 1 to 128 Unicode characters. Uses the
@@ -174,7 +182,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AccountUser]
+        Response[AccountProblem | AccountUser | ErrorModel]
      """
 
 
@@ -196,7 +204,7 @@ async def asyncio(
     body: UpdateAccountRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | AccountUser | None:
+) -> AccountProblem | AccountUser | ErrorModel | None:
     """ Update the current account
 
      Changes only the fields sent. display_name is trimmed to 1 to 128 Unicode characters. Uses the
@@ -213,7 +221,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AccountUser
+        AccountProblem | AccountUser | ErrorModel
      """
 
 

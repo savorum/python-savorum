@@ -11,14 +11,14 @@ from ... import errors
 from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_preview_response import ImportPreviewResponse
-from ...models.import_url_input import ImportURLInput
+from ...models.preview_url_input import PreviewURLInput
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: ImportURLInput,
+    body: PreviewURLInput,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -49,6 +49,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -117,16 +124,16 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: ImportURLInput,
+    body: PreviewURLInput,
 
 ) -> Response[AccountProblem | ErrorModel | ImportPreviewResponse]:
-    """ Preview a web page
+    """ Preview one or more web pages
 
-     Fetches and interprets a public recipe page without changing the library. The response uses the same
-    candidate and diagnostic model as uploaded JSON-LD and SREF files.
+     Fetches and interprets one or more public recipe pages without changing the library. The response
+    uses the same candidate and diagnostic model as uploaded JSON-LD and SREF files.
 
     Args:
-        body (ImportURLInput):
+        body (PreviewURLInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,16 +158,16 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: ImportURLInput,
+    body: PreviewURLInput,
 
 ) -> AccountProblem | ErrorModel | ImportPreviewResponse | None:
-    """ Preview a web page
+    """ Preview one or more web pages
 
-     Fetches and interprets a public recipe page without changing the library. The response uses the same
-    candidate and diagnostic model as uploaded JSON-LD and SREF files.
+     Fetches and interprets one or more public recipe pages without changing the library. The response
+    uses the same candidate and diagnostic model as uploaded JSON-LD and SREF files.
 
     Args:
-        body (ImportURLInput):
+        body (PreviewURLInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,16 +187,16 @@ body=body,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: ImportURLInput,
+    body: PreviewURLInput,
 
 ) -> Response[AccountProblem | ErrorModel | ImportPreviewResponse]:
-    """ Preview a web page
+    """ Preview one or more web pages
 
-     Fetches and interprets a public recipe page without changing the library. The response uses the same
-    candidate and diagnostic model as uploaded JSON-LD and SREF files.
+     Fetches and interprets one or more public recipe pages without changing the library. The response
+    uses the same candidate and diagnostic model as uploaded JSON-LD and SREF files.
 
     Args:
-        body (ImportURLInput):
+        body (PreviewURLInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -214,16 +221,16 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: ImportURLInput,
+    body: PreviewURLInput,
 
 ) -> AccountProblem | ErrorModel | ImportPreviewResponse | None:
-    """ Preview a web page
+    """ Preview one or more web pages
 
-     Fetches and interprets a public recipe page without changing the library. The response uses the same
-    candidate and diagnostic model as uploaded JSON-LD and SREF files.
+     Fetches and interprets one or more public recipe pages without changing the library. The response
+    uses the same candidate and diagnostic model as uploaded JSON-LD and SREF files.
 
     Args:
-        body (ImportURLInput):
+        body (PreviewURLInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -64,6 +64,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = ErrorModel.from_dict(response.json())
 
@@ -122,8 +129,9 @@ def sync_detailed(
 ) -> Response[AccountProblem | ErrorModel | PrintDocumentInfo]:
     """ Create a print document
 
-     Freezes the revision of every named recipe, resolves the batch and measures asked for, and typesets
-    the result. The document is generated on demand and is not stored as part of any recipe.
+     Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
+    batch and measures asked for, and typesets the result. The document is generated on demand and is
+    not stored as part of any recipe.
 
     Args:
         body (PrintRequestBody):
@@ -156,8 +164,9 @@ def sync(
 ) -> AccountProblem | ErrorModel | PrintDocumentInfo | None:
     """ Create a print document
 
-     Freezes the revision of every named recipe, resolves the batch and measures asked for, and typesets
-    the result. The document is generated on demand and is not stored as part of any recipe.
+     Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
+    batch and measures asked for, and typesets the result. The document is generated on demand and is
+    not stored as part of any recipe.
 
     Args:
         body (PrintRequestBody):
@@ -185,8 +194,9 @@ async def asyncio_detailed(
 ) -> Response[AccountProblem | ErrorModel | PrintDocumentInfo]:
     """ Create a print document
 
-     Freezes the revision of every named recipe, resolves the batch and measures asked for, and typesets
-    the result. The document is generated on demand and is not stored as part of any recipe.
+     Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
+    batch and measures asked for, and typesets the result. The document is generated on demand and is
+    not stored as part of any recipe.
 
     Args:
         body (PrintRequestBody):
@@ -219,8 +229,9 @@ async def asyncio(
 ) -> AccountProblem | ErrorModel | PrintDocumentInfo | None:
     """ Create a print document
 
-     Freezes the revision of every named recipe, resolves the batch and measures asked for, and typesets
-    the result. The document is generated on demand and is not stored as part of any recipe.
+     Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
+    batch and measures asked for, and typesets the result. The document is generated on demand and is
+    not stored as part of any recipe.
 
     Args:
         body (PrintRequestBody):

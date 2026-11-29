@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.accepted_response import AcceptedResponse
 from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.invitation_accept_request import InvitationAcceptRequest
 from typing import cast
 
@@ -41,13 +42,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AcceptedResponse | AccountProblem:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AcceptedResponse | AccountProblem | ErrorModel:
     if response.status_code == 200:
         response_200 = AcceptedResponse.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorModel.from_dict(response.json())
+
+
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = AccountProblem.from_dict(response.json())
@@ -64,7 +72,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AcceptedResponse | AccountProblem]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AcceptedResponse | AccountProblem | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> Response[AcceptedResponse | AccountProblem]:
+) -> Response[AcceptedResponse | AccountProblem | ErrorModel]:
     """ Accept an invitation
 
      Grants only the invited library role, never instance administration. Browser session and CSRF
@@ -93,7 +101,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AcceptedResponse | AccountProblem]
+        Response[AcceptedResponse | AccountProblem | ErrorModel]
      """
 
 
@@ -113,7 +121,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> AcceptedResponse | AccountProblem | None:
+) -> AcceptedResponse | AccountProblem | ErrorModel | None:
     """ Accept an invitation
 
      Grants only the invited library role, never instance administration. Browser session and CSRF
@@ -128,7 +136,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AcceptedResponse | AccountProblem
+        AcceptedResponse | AccountProblem | ErrorModel
      """
 
 
@@ -143,7 +151,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> Response[AcceptedResponse | AccountProblem]:
+) -> Response[AcceptedResponse | AccountProblem | ErrorModel]:
     """ Accept an invitation
 
      Grants only the invited library role, never instance administration. Browser session and CSRF
@@ -158,7 +166,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AcceptedResponse | AccountProblem]
+        Response[AcceptedResponse | AccountProblem | ErrorModel]
      """
 
 
@@ -178,7 +186,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> AcceptedResponse | AccountProblem | None:
+) -> AcceptedResponse | AccountProblem | ErrorModel | None:
     """ Accept an invitation
 
      Grants only the invited library role, never instance administration. Browser session and CSRF
@@ -193,7 +201,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AcceptedResponse | AccountProblem
+        AcceptedResponse | AccountProblem | ErrorModel
      """
 
 

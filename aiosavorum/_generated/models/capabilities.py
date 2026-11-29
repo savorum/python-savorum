@@ -43,6 +43,7 @@ class Capabilities:
             features (list[str] | None | Unset):
             importers (list[CapabilityAdapter] | None | Unset):
             limits (CapabilityLimits | Unset):
+            ocr_languages (list[str] | None | Unset): OCR languages available on this host for PDF and image import
             sref_read (list[str] | None | Unset):
             sref_write (list[str] | None | Unset):
             token (CapabilityToken | Unset):
@@ -61,6 +62,7 @@ class Capabilities:
     features: list[str] | None | Unset = UNSET
     importers: list[CapabilityAdapter] | None | Unset = UNSET
     limits: CapabilityLimits | Unset = UNSET
+    ocr_languages: list[str] | None | Unset = UNSET
     sref_read: list[str] | None | Unset = UNSET
     sref_write: list[str] | None | Unset = UNSET
     token: CapabilityToken | Unset = UNSET
@@ -159,6 +161,16 @@ class Capabilities:
         if not isinstance(self.limits, Unset):
             limits = self.limits.to_dict()
 
+        ocr_languages: list[str] | None | Unset
+        if isinstance(self.ocr_languages, Unset):
+            ocr_languages = UNSET
+        elif isinstance(self.ocr_languages, list):
+            ocr_languages = self.ocr_languages
+
+
+        else:
+            ocr_languages = self.ocr_languages
+
         sref_read: list[str] | None | Unset
         if isinstance(self.sref_read, Unset):
             sref_read = UNSET
@@ -207,6 +219,8 @@ class Capabilities:
             field_dict["importers"] = importers
         if limits is not UNSET:
             field_dict["limits"] = limits
+        if ocr_languages is not UNSET:
+            field_dict["ocr_languages"] = ocr_languages
         if sref_read is not UNSET:
             field_dict["sref_read"] = sref_read
         if sref_write is not UNSET:
@@ -378,6 +392,24 @@ class Capabilities:
 
 
 
+        def _parse_ocr_languages(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                ocr_languages_type_0 = cast(list[str], data)
+
+                return ocr_languages_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        ocr_languages = _parse_ocr_languages(d.pop("ocr_languages", UNSET))
+
+
         def _parse_sref_read(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
@@ -438,6 +470,7 @@ class Capabilities:
             features=features,
             importers=importers,
             limits=limits,
+            ocr_languages=ocr_languages,
             sref_read=sref_read,
             sref_write=sref_write,
             token=token,
