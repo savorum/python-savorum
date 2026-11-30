@@ -195,6 +195,8 @@ async def subscribe_events(
             connection_headers["Last-Event-Id"] = cursor
 
         received = False
+        # Errors raised by the caller's callback are not stream failures.
+        callback_error: Exception | None = None
         try:
             async with http_client.sse(
                 str(url), headers=connection_headers, timeout=timeout, follow_redirects=False
@@ -203,7 +205,11 @@ async def subscribe_events(
                     await source.response.aread()
                     raise_response_error(source.response)
                 if on_connection is not None:
-                    on_connection(True)  # noqa: FBT003
+                    try:
+                        on_connection(True)  # noqa: FBT003
+                    except Exception as exc:
+                        callback_error = exc
+                        raise
                 async for raw in source:
                     received = True
                     event = parse_event(raw)
@@ -213,10 +219,12 @@ async def subscribe_events(
                         yield event
         except asyncio.CancelledError:
             raise
-        except (RateLimitError, ServerError):
-            if not reconnect:
+        except (RateLimitError, ServerError) as exc:
+            if not reconnect or exc is callback_error:
                 raise
         except httpx2.HTTPError as exc:
+            if exc is callback_error:
+                raise
             if not reconnect:
                 message = "event stream failed"
                 raise TransportError(message) from exc

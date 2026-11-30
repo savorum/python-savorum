@@ -228,6 +228,33 @@ async def test_cancellation_is_not_swallowed(
         await subscription.aclose()
 
 
+@pytest.mark.parametrize(
+    "error",
+    [httpx2.ConnectError("callback failed"), ServerError("callback failed", status_code=503)],
+)
+async def test_connection_callback_error_is_not_retried(error: Exception) -> None:
+    requests: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        requests.append(request)
+        return sse_response("event: cursor\nid: 1\ndata: {}\n\n")
+
+    def on_connection(connected: bool) -> None:  # noqa: FBT001
+        if connected:
+            raise error
+
+    async with httpx2.AsyncClient(transport=httpx2.MockTransport(handler)) as http:
+        client = SavorumClient(base_url=BASE_URL, client=http)
+        subscription = client.events(on_connection=on_connection, initial_backoff=0.001)
+
+        with pytest.raises(type(error)) as raised:
+            await anext(subscription)
+        await subscription.aclose()
+
+    assert raised.value is error
+    assert len(requests) == 1
+
+
 async def test_retriable_error_propagates_when_reconnect_disabled() -> None:
     response = httpx2.Response(500, json={"detail": "server failed"})
 
