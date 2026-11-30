@@ -26,6 +26,9 @@ before the first public release, run:
 tools/check-home-assistant.sh "$dist_dir"/*.whl
 ```
 
+The script reads the Core release files through the GitHub API. Set
+`GITHUB_TOKEN` to authenticate those requests.
+
 ## Generated client
 
 `api/upstream.json` records the Savorum Core commit and SHA-256 digest of
