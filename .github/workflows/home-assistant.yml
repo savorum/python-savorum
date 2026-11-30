@@ -19,3 +19,5 @@ jobs:
       - run: tools/setup-ci.sh
       - run: uv build --out-dir "$RUNNER_TEMP/dist"
       - run: tools/check-home-assistant.sh "$RUNNER_TEMP"/dist/*.whl
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
