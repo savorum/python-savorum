@@ -44,7 +44,13 @@ from that commit. An unchanged schema needs no update. A changed schema is
 regenerated and tested with read-only permissions. A separate job applies the
 schema, pin, and generated files to a single update branch and opens or updates
 its pull request. Regenerate locally with `python tools/regenerate.py` after
-changing the generator or its configuration. Run `tools/drift.sh ../savorum`
+changing the generator or its configuration.
+
+Generation fails when the generator cannot model part of the contract. It may
+omit only request and response bodies that are not JSON, which the client
+reaches through raw requests. A model field it types as `Any` or a plain
+dictionary must be listed in `UNTYPED_FIELDS` in `tools/regenerate.py`, which
+holds the fields the contract leaves untyped. Run `tools/drift.sh ../savorum`
 to inspect other upstream API changes against a local checkout.
 
 ## Installed distribution

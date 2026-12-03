@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Give clients a finite default timeout, `DEFAULT_TIMEOUT`: 30 seconds, with 10 seconds to connect. Pass `timeout` to change it.
+- Fix revision parsing in API errors and event streams, connection callbacks, and `Retry-After` handling.
+
 ## 0.2.0
 
 - Add typed instance discovery, meal, cooking, and grocery review operations.

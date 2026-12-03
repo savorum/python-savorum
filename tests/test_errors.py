@@ -113,3 +113,39 @@ def test_rate_limit_ignores_invalid_retry_after() -> None:
 
     assert isinstance(error, RateLimitError)
     assert error.retry_after is None
+
+
+def test_conflict_error_reads_top_level_revision_without_params_and_ignores_bool() -> None:
+    error = map_api_error(412, {"detail": "stale", "revision": True, "current_revision": 12})
+
+    assert isinstance(error, PreconditionFailedError)
+    assert error.revision == 12
+
+
+def test_rate_limit_handles_http_date_and_rejects_nonfinite_or_negative() -> None:
+    from datetime import UTC, datetime, timedelta
+    from email.utils import format_datetime
+
+    future = format_datetime(datetime.now(UTC) + timedelta(seconds=60), usegmt=True)
+    dated = map_api_error(
+        429, {"detail": "slow down"}, response=httpx2.Response(429, headers={"retry-after": future})
+    )
+    assert isinstance(dated, RateLimitError)
+    assert dated.retry_after is not None and dated.retry_after > 0
+
+    naive = map_api_error(
+        429,
+        {"detail": "slow down"},
+        response=httpx2.Response(429, headers={"retry-after": "Wed, 21 Oct 2015 07:28:00 -0000"}),
+    )
+    assert isinstance(naive, RateLimitError)
+    assert naive.retry_after == 0.0
+
+    for bad in ("nan", "inf", "-5"):
+        rejected = map_api_error(
+            429,
+            {"detail": "slow down"},
+            response=httpx2.Response(429, headers={"retry-after": bad}),
+        )
+        assert isinstance(rejected, RateLimitError)
+        assert rejected.retry_after is None

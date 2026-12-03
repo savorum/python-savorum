@@ -80,10 +80,6 @@ warn_unreachable = true
 packages = ["aiosavorum", "tests"]
 exclude = ["^aiosavorum/_generated/"]
 
-[[tool.mypy.overrides]]
-module = "aiosavorum._generated.*"
-follow_imports = "silent"
-
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

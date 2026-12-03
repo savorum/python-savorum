@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Mapping
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -137,16 +140,15 @@ def _response_message(body: dict[str, Any], status_code: int) -> str:
 def _revision_from(body: dict[str, Any], response: httpx2.Response | None) -> int | None:
     candidates: list[object] = []
     params = body.get("params")
-    if isinstance(params, Mapping):
-        for key in ("revision", "current_revision", "expected_revision"):
-            if key in params:
-                candidates.append(params[key])
-            if key in body:
-                candidates.append(body[key])
+    for key in ("revision", "current_revision", "expected_revision"):
+        if isinstance(params, Mapping) and key in params:
+            candidates.append(params[key])
+        if key in body:
+            candidates.append(body[key])
     for candidate in candidates:
-        if isinstance(candidate, int):
+        if isinstance(candidate, int) and not isinstance(candidate, bool):
             return candidate
-        if isinstance(candidate, str) and candidate.isdigit():
+        if isinstance(candidate, str) and candidate.isascii() and candidate.isdigit():
             return int(candidate)
 
     if response is not None:
@@ -164,9 +166,16 @@ def _retry_after(response: httpx2.Response | None) -> float | None:
     if value is None:
         return None
     try:
-        return float(value)
+        seconds = float(value)
     except ValueError:
-        return None
+        try:
+            retry_at = parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            return None
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=UTC)
+        return max(0.0, (retry_at - datetime.now(UTC)).total_seconds())
+    return seconds if math.isfinite(seconds) and seconds >= 0 else None
 
 
 def map_api_error(
