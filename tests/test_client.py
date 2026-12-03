@@ -9,6 +9,7 @@ import pytest
 
 from aiosavorum import (
     DEFAULT_BASE_URL,
+    DEFAULT_TIMEOUT,
     AuthenticationError,
     DeserializationError,
     NotFoundError,
@@ -93,6 +94,11 @@ async def test_internal_client_is_owned_and_closed() -> None:
     assert client._http_client.is_closed is True
 
     await client.aclose()
+
+
+async def test_explicit_none_disables_the_owned_clients_timeout() -> None:
+    async with SavorumClient(timeout=None) as client:
+        assert client._http_client.timeout == httpx2.Timeout(None)
 
 
 async def test_for_library_shares_client_and_overrides_library_header(
@@ -249,6 +255,13 @@ async def test_deserialization_failure_is_wrapped(seen_requests: list[httpx2.Req
         await client.get_health()
 
     await client.aclose()
+
+
+async def test_an_owned_client_has_a_finite_timeout() -> None:
+    async with SavorumClient(base_url=BASE_URL) as client:
+        timeout = client._http_client.timeout
+        assert timeout == DEFAULT_TIMEOUT
+        assert None not in (timeout.connect, timeout.read, timeout.write, timeout.pool)
 
 
 async def test_timeout_is_wrapped() -> None:

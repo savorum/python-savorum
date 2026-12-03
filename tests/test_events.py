@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 from typing import TYPE_CHECKING
+from unittest.mock import AsyncMock
 
 import httpx2
 import pytest
@@ -63,6 +64,18 @@ def test_change_event_parses_wire_shape() -> None:
     assert event.state == "active"
     assert event.list_id == "list-1"
     assert event.occurred_at.year == 2026
+
+
+@pytest.mark.parametrize("value", [True, False])
+def test_booleans_are_not_event_counters(value: bool) -> None:  # noqa: FBT001
+    raw = httpx2.ServerSentEvent(event="change", data=json.dumps(dict(CHANGE_DATA, version=value)))
+    with pytest.raises(ResponseDecodeError, match="version"):
+        parse_event(raw)
+
+    data = dict(CHANGE_DATA, payload={"revision": value})
+    event = parse_event(httpx2.ServerSentEvent(event="change", data=json.dumps(data)))
+    assert isinstance(event, ChangeEvent)
+    assert event.revision is None
 
 
 def test_resync_and_cursor_events_parse() -> None:
@@ -149,11 +162,13 @@ async def test_non_retriable_event_error_propagates() -> None:
         transport=httpx2.MockTransport(lambda _request: response)
     ) as http:
         client = SavorumClient(base_url=BASE_URL, client=http)
-        subscription = client.events()
+        connections: list[bool] = []
+        subscription = client.events(on_connection=connections.append)
 
         with pytest.raises(AuthenticationError):
             await anext(subscription)
         await subscription.aclose()
+    assert connections == []
 
 
 async def test_transport_error_reconnects_without_losing_events() -> None:
@@ -234,12 +249,14 @@ async def test_cancellation_is_not_swallowed(
 )
 async def test_connection_callback_error_is_not_retried(error: Exception) -> None:
     requests: list[httpx2.Request] = []
+    connections: list[bool] = []
 
     def handler(request: httpx2.Request) -> httpx2.Response:
         requests.append(request)
         return sse_response("event: cursor\nid: 1\ndata: {}\n\n")
 
     def on_connection(connected: bool) -> None:  # noqa: FBT001
+        connections.append(connected)
         if connected:
             raise error
 
@@ -253,6 +270,7 @@ async def test_connection_callback_error_is_not_retried(error: Exception) -> Non
 
     assert raised.value is error
     assert len(requests) == 1
+    assert connections == [True]
 
 
 async def test_retriable_error_propagates_when_reconnect_disabled() -> None:
@@ -310,6 +328,26 @@ async def test_streamed_service_error_reconnects() -> None:
         subscription = SavorumClient(client=http).events(initial_backoff=0.001)
         assert (await anext(subscription)).id == "8"
         await subscription.aclose()
+
+
+async def test_retry_after_sets_the_minimum_reconnect_delay(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    responses = iter(
+        [
+            httpx2.Response(429, headers={"Retry-After": "12"}),
+            sse_response("event: cursor\nid: 8\ndata: {}\n\n"),
+        ]
+    )
+    sleep = AsyncMock()
+    monkeypatch.setattr("aiosavorum.events.asyncio.sleep", sleep)
+    async with httpx2.AsyncClient(
+        transport=httpx2.MockTransport(lambda _request: next(responses))
+    ) as http:
+        subscription = SavorumClient(client=http).events(initial_backoff=0.1, max_backoff=1)
+        assert (await anext(subscription)).id == "8"
+        await subscription.aclose()
+    sleep.assert_awaited_once_with(12.0)
 
 
 @given(st.one_of(st.none(), st.dictionaries(st.text(), st.integers()), st.lists(st.integers())))

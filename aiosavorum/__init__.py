@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from . import _generated as generated
 from . import models
-from .client import DEFAULT_BASE_URL, SavorumClient, if_match_for
+from .client import DEFAULT_BASE_URL, DEFAULT_TIMEOUT, SavorumClient, if_match_for
 from .errors import (
     AuthenticationError,
     AuthorizationError,
@@ -34,6 +34,7 @@ __version__ = "0.2.0"
 
 __all__ = [
     "DEFAULT_BASE_URL",
+    "DEFAULT_TIMEOUT",
     "AuthenticationError",
     "AuthorizationError",
     "ChangeEvent",

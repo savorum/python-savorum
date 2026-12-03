@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -21,6 +22,22 @@ GENERATED_PATH = ROOT / "aiosavorum" / "_generated"
 
 PIN_PATH = ROOT / "api" / "upstream.json"
 UPSTREAM_REPOSITORY = "https://github.com/savorum/savorum.git"
+
+#: Model fields the contract itself leaves untyped. The generator types any
+#: schema it cannot model as `Any` or a plain dictionary and only warns, so
+#: every other untyped field fails generation.
+UNTYPED_FIELDS = {
+    ("ErrorDetail", "value"),
+    ("ImportInput", "recipes"),
+}
+
+_MEDIA_TYPE = r"[^\s,/()]+/[^\s,/()]+"
+_UNSUPPORTED_MEDIA = rf"Unsupported content[_ ]type ({_MEDIA_TYPE}(?:,\s*{_MEDIA_TYPE})*)"
+_OMITTED_BODY = re.compile(_UNSUPPORTED_MEDIA)
+_OMITTED_RESPONSE = re.compile(
+    rf"Cannot parse response for status code .+ \({_UNSUPPORTED_MEDIA}\), "
+    r"response will be omitted from generated client"
+)
 
 
 def _sha256(data: bytes) -> str:
@@ -82,7 +99,79 @@ def _run_generator(spec: Path, destination: Path) -> None:
         "--output-path",
         str(destination),
     ]
-    subprocess.run(command, cwd=ROOT, check=True)  # noqa: S603
+    result = subprocess.run(  # noqa: S603
+        command, cwd=ROOT, capture_output=True, text=True, check=False
+    )
+    print(result.stdout, end="")
+    print(result.stderr, end="", file=sys.stderr)
+    if result.returncode != 0:
+        raise SystemExit(result.returncode)
+    problems = _unexpected_warnings(result.stdout) + _unexpected_warnings(result.stderr)
+    problems += _untyped_fields(destination / "models")
+    if problems:
+        message = "the generator could not model the contract:\n" + "\n".join(problems)
+        raise SystemExit(message)
+
+
+def _unexpected_warnings(output: str) -> list[str]:
+    """Each warning must omit only a body that is not JSON.
+
+    The client reaches binary endpoints through raw requests, so omitting them
+    loses nothing. Any other warning is a part of the contract the generated
+    client misrepresents.
+    """
+    problems = []
+    warnings = output.partition("\nIf you believe this was a mistake")[0]
+    decoder = json.JSONDecoder()
+    for block in re.split(r"(?m)^WARNING parsing ", warnings)[1:]:
+        header, _, details = block.partition("\n")
+        operation = header.partition(" within ")[0]
+        saw_diagnostic = False
+        while details := details.lstrip():
+            # The generator prints the response schema as JSON after the diagnostic.
+            if details.startswith(("{", "[")):
+                try:
+                    _, end = decoder.raw_decode(details)
+                except json.JSONDecodeError:
+                    pass
+                else:
+                    details = details[end:]
+                    continue
+            line, _, details = details.partition("\n")
+            if line.startswith("WARNING "):
+                continue
+            saw_diagnostic = True
+            line = line.strip()
+            omitted = _OMITTED_BODY.fullmatch(line) or _OMITTED_RESPONSE.fullmatch(line)
+            if omitted is None or "json" in omitted[1].lower():
+                problems.append(f"{operation}: {line}")
+        if not saw_diagnostic or header.endswith("Endpoint will not be generated."):
+            problems.append(header)
+    for line in output.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("WARNING ") and not stripped.startswith("WARNING parsing "):
+            problems.append(stripped)
+    return problems
+
+
+def _untyped_fields(models: Path) -> list[str]:
+    problems = []
+    for path in sorted(models.glob("*.py")):
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            if not isinstance(node, ast.ClassDef):
+                continue
+            for item in node.body:
+                if not (isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name)):
+                    continue
+                field = item.target.id
+                if field == "additional_properties" or (node.name, field) in UNTYPED_FIELDS:
+                    continue
+                if any(
+                    (isinstance(part, ast.Name) and part.id in {"Any", "dict"})
+                    for part in ast.walk(item.annotation)
+                ):
+                    problems.append(f"{node.name}.{field}: {ast.unparse(item.annotation)}")
+    return problems
 
 
 def _snapshot(root: Path) -> dict[str, bytes]:

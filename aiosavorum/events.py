@@ -134,8 +134,12 @@ def parse_event(raw: httpx2.ServerSentEvent) -> StreamEvent | None:
     resource = resource if isinstance(resource, dict) else {}
     payload = payload if isinstance(payload, dict) else {}
 
+    raw_version = data.get("version", 0)
+    if isinstance(raw_version, bool):
+        message = "event version is invalid"
+        raise ResponseDecodeError(message)
     try:
-        version = int(data.get("version", 0))
+        version = int(raw_version)
     except (TypeError, ValueError, OverflowError) as exc:
         message = "event version is invalid"
         raise ResponseDecodeError(message) from exc
@@ -151,7 +155,7 @@ def parse_event(raw: httpx2.ServerSentEvent) -> StreamEvent | None:
         actor_id=_optional_string(data, "actor_id"),
         library_id=_optional_string(data, "library_id"),
         correlation_id=_optional_string(data, "correlation_id"),
-        revision=revision if isinstance(revision, int) else None,
+        revision=revision if type(revision) is int else None,
         state=_optional_string(payload, "state"),
         list_id=_optional_string(payload, "list_id"),
         test=payload.get("test") is True,
@@ -195,6 +199,8 @@ async def subscribe_events(
             connection_headers["Last-Event-Id"] = cursor
 
         received = False
+        connected = False
+        retry_after = None
         # Errors raised by the caller's callback are not stream failures.
         callback_error: Exception | None = None
         try:
@@ -210,6 +216,7 @@ async def subscribe_events(
                     except Exception as exc:
                         callback_error = exc
                         raise
+                    connected = True
                 async for raw in source:
                     received = True
                     event = parse_event(raw)
@@ -222,6 +229,8 @@ async def subscribe_events(
         except (RateLimitError, ServerError) as exc:
             if not reconnect or exc is callback_error:
                 raise
+            if isinstance(exc, RateLimitError):
+                retry_after = exc.retry_after
         except httpx2.HTTPError as exc:
             if exc is callback_error:
                 raise
@@ -232,12 +241,12 @@ async def subscribe_events(
             if not reconnect:
                 return
         finally:
-            if on_connection is not None:
+            if connected and on_connection is not None:
                 on_connection(False)  # noqa: FBT003
         if received:
             backoff = initial_backoff
         delay = backoff
         if jitter:
             delay += backoff * random.uniform(-jitter, jitter)  # noqa: S311
-        await asyncio.sleep(max(0.0, delay))
+        await asyncio.sleep(max(retry_after or 0.0, delay))
         backoff = min(backoff * 2, max_backoff)

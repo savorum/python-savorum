@@ -88,6 +88,8 @@ T = TypeVar("T")
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080"
 DEFAULT_USER_AGENT = "aiosavorum/0.2.0"
+#: The server ends a response it cannot write within 30 seconds.
+DEFAULT_TIMEOUT = httpx2.Timeout(30.0, connect=10.0)
 
 _LIST_MEALS = cast("_EndpointModule", _list_meals_endpoint)
 _CREATE_GROCERY_ITEMS = cast("_EndpointModule", _create_grocery_items_endpoint)
@@ -139,7 +141,8 @@ class SavorumClient:
 
     Supply a personal API token for authenticated instances. Local instances in
     local mode need no token. An injected ``httpx2.AsyncClient`` remains owned
-    by the caller; this client never closes it.
+    by the caller; this client never closes it and does not apply ``timeout``
+    to it.
     """
 
     def __init__(
@@ -149,7 +152,7 @@ class SavorumClient:
         token: str | None = None,
         library_id: str | None = None,
         client: httpx2.AsyncClient | None = None,
-        timeout: float | httpx2.Timeout | None = None,
+        timeout: float | httpx2.Timeout | None = DEFAULT_TIMEOUT,
         user_agent: str = DEFAULT_USER_AGENT,
     ) -> None:
         self._base_url = base_url.rstrip("/")
