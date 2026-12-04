@@ -221,9 +221,11 @@ def main() -> int:
         pin = None
         if args.fetch:
             commit, data = _fetch_upstream()
+            current = json.loads(PIN_PATH.read_text())["commit"]
             if data != before:
                 spec = Path(temp_dir) / "openapi.json"
                 spec.write_bytes(data)
+            if data != before or current is None:
                 pin = {"commit": commit, "sha256": _sha256(data)}
             elif not args.check:
                 print("upstream OpenAPI contract is unchanged")

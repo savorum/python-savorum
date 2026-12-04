@@ -4,7 +4,11 @@ set -euo pipefail
 
 root="${1:-../savorum}"
 pin="$(dirname "$0")/../api/upstream.json"
-declared="${SAVORUM_COMMIT:-$(jq -er .commit "$pin")}"
+declared="${SAVORUM_COMMIT:-$(jq -r '.commit // empty' "$pin")}"
+if [ -z "$declared" ]; then
+    echo "the contract snapshot comes from a working tree without a pinned revision" >&2
+    exit 2
+fi
 
 upstream="$(git -C "$root" rev-parse origin/main)"
 echo "declared: $declared"

@@ -32,7 +32,10 @@ The script reads the Core release files through the GitHub API. Set
 ## Generated client
 
 `api/upstream.json` records the Savorum Core commit and SHA-256 digest of
-`api/openapi.json`. The generator and its dependencies are locked in `uv.lock`.
+`api/openapi.json`. `commit` is null for a snapshot of an uncommitted Core
+working tree: `tools/drift.sh` refuses such a snapshot, and
+`python tools/regenerate.py --fetch` pins it to the fetched commit. The
+generator and its dependencies are locked in `uv.lock`.
 
 ```sh
 python tools/regenerate.py --fetch
