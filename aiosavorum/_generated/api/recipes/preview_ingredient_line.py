@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.parse_ingredient_line_input_body import ParseIngredientLineInputBody
 from ...models.parse_ingredient_line_output_body import ParseIngredientLineOutputBody
@@ -42,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ParseIngredientLineOutputBody:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ParseIngredientLineOutputBody:
     if response.status_code == 200:
         response_200 = ParseIngredientLineOutputBody.from_dict(response.json())
 
@@ -58,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -72,7 +71,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ParseIngredientLineOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ParseIngredientLineOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ParseIngredientLineInputBody,
 
-) -> Response[AccountProblem | ErrorModel | ParseIngredientLineOutputBody]:
+) -> Response[ErrorModel | ParseIngredientLineOutputBody]:
     """ Read an ingredient line
 
      Reads one typed ingredient line into an amount, unit, name, and note using the unit words of the
@@ -101,7 +100,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ParseIngredientLineOutputBody]
+        Response[ErrorModel | ParseIngredientLineOutputBody]
      """
 
 
@@ -121,7 +120,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ParseIngredientLineInputBody,
 
-) -> AccountProblem | ErrorModel | ParseIngredientLineOutputBody | None:
+) -> ErrorModel | ParseIngredientLineOutputBody | None:
     """ Read an ingredient line
 
      Reads one typed ingredient line into an amount, unit, name, and note using the unit words of the
@@ -136,7 +135,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ParseIngredientLineOutputBody
+        ErrorModel | ParseIngredientLineOutputBody
      """
 
 
@@ -151,7 +150,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ParseIngredientLineInputBody,
 
-) -> Response[AccountProblem | ErrorModel | ParseIngredientLineOutputBody]:
+) -> Response[ErrorModel | ParseIngredientLineOutputBody]:
     """ Read an ingredient line
 
      Reads one typed ingredient line into an amount, unit, name, and note using the unit words of the
@@ -166,7 +165,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ParseIngredientLineOutputBody]
+        Response[ErrorModel | ParseIngredientLineOutputBody]
      """
 
 
@@ -186,7 +185,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ParseIngredientLineInputBody,
 
-) -> AccountProblem | ErrorModel | ParseIngredientLineOutputBody | None:
+) -> ErrorModel | ParseIngredientLineOutputBody | None:
     """ Read an ingredient line
 
      Reads one typed ingredient line into an amount, unit, name, and note using the unit words of the
@@ -201,7 +200,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ParseIngredientLineOutputBody
+        ErrorModel | ParseIngredientLineOutputBody
      """
 
 

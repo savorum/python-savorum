@@ -27,12 +27,12 @@ class IngredientSection:
     """ 
         Attributes:
             id (str):
-            ingredients (list[Ingredient] | None):
+            ingredients (list[Ingredient]):
             title (str | Unset):
      """
 
     id: str
-    ingredients: list[Ingredient] | None
+    ingredients: list[Ingredient]
     title: str | Unset = UNSET
 
 
@@ -43,16 +43,12 @@ class IngredientSection:
         from ..models.ingredient import Ingredient # noqa: PLC0415
         id = self.id
 
-        ingredients: list[dict[str, Any]] | None
-        if isinstance(self.ingredients, list):
-            ingredients = []
-            for ingredients_type_0_item_data in self.ingredients:
-                ingredients_type_0_item = ingredients_type_0_item_data.to_dict()
-                ingredients.append(ingredients_type_0_item)
+        ingredients = []
+        for ingredients_item_data in self.ingredients:
+            ingredients_item = ingredients_item_data.to_dict()
+            ingredients.append(ingredients_item)
 
 
-        else:
-            ingredients = self.ingredients
 
         title = self.title
 
@@ -76,27 +72,14 @@ class IngredientSection:
         d = dict(src_dict)
         id = d.pop("id")
 
-        def _parse_ingredients(data: object) -> list[Ingredient] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                ingredients_type_0 = []
-                _ingredients_type_0 = data
-                for ingredients_type_0_item_data in (_ingredients_type_0):
-                    ingredients_type_0_item = Ingredient.from_dict(ingredients_type_0_item_data)
+        ingredients = []
+        _ingredients = d.pop("ingredients")
+        for ingredients_item_data in (_ingredients):
+            ingredients_item = Ingredient.from_dict(ingredients_item_data)
 
 
 
-                    ingredients_type_0.append(ingredients_type_0_item)
-
-                return ingredients_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Ingredient] | None, data)
-
-        ingredients = _parse_ingredients(d.pop("ingredients"))
+            ingredients.append(ingredients_item)
 
 
         title = d.pop("title", UNSET)

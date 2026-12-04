@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
-from ...models.grant import Grant
+from ...models.webhook_grant import WebhookGrant
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -43,16 +42,16 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | Grant:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | WebhookGrant:
     if response.status_code == 200:
-        response_200 = Grant.from_dict(response.json())
+        response_200 = WebhookGrant.from_dict(response.json())
 
 
 
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -66,7 +65,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | Grant]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | WebhookGrant]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -81,7 +80,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Grant]:
+) -> Response[ErrorModel | WebhookGrant]:
     """ Rotate instance key
 
      The old secret is retired as soon as rotation completes. All future attempts, including retries of
@@ -97,7 +96,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Grant]
+        Response[ErrorModel | WebhookGrant]
      """
 
 
@@ -119,7 +118,7 @@ def sync(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Grant | None:
+) -> ErrorModel | WebhookGrant | None:
     """ Rotate instance key
 
      The old secret is retired as soon as rotation completes. All future attempts, including retries of
@@ -135,7 +134,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Grant
+        ErrorModel | WebhookGrant
      """
 
 
@@ -152,7 +151,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Grant]:
+) -> Response[ErrorModel | WebhookGrant]:
     """ Rotate instance key
 
      The old secret is retired as soon as rotation completes. All future attempts, including retries of
@@ -168,7 +167,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Grant]
+        Response[ErrorModel | WebhookGrant]
      """
 
 
@@ -190,7 +189,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Grant | None:
+) -> ErrorModel | WebhookGrant | None:
     """ Rotate instance key
 
      The old secret is retired as soon as rotation completes. All future attempts, including retries of
@@ -206,7 +205,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Grant
+        ErrorModel | WebhookGrant
      """
 
 

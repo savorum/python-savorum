@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.invitation_create_request import InvitationCreateRequest
 from ...models.invitation_create_response import InvitationCreateResponse
@@ -43,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | InvitationCreateResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | InvitationCreateResponse:
     if response.status_code == 200:
         response_200 = InvitationCreateResponse.from_dict(response.json())
 
@@ -59,13 +58,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -73,7 +72,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | InvitationCreateResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | InvitationCreateResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -88,7 +87,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: InvitationCreateRequest,
 
-) -> Response[AccountProblem | ErrorModel | InvitationCreateResponse]:
+) -> Response[ErrorModel | InvitationCreateResponse]:
     """ Create an invitation
 
      Returns the link secret once. Library ownership or instance administration required. Browser session
@@ -104,7 +103,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | InvitationCreateResponse]
+        Response[ErrorModel | InvitationCreateResponse]
      """
 
 
@@ -126,7 +125,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: InvitationCreateRequest,
 
-) -> AccountProblem | ErrorModel | InvitationCreateResponse | None:
+) -> ErrorModel | InvitationCreateResponse | None:
     """ Create an invitation
 
      Returns the link secret once. Library ownership or instance administration required. Browser session
@@ -142,7 +141,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | InvitationCreateResponse
+        ErrorModel | InvitationCreateResponse
      """
 
 
@@ -159,7 +158,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: InvitationCreateRequest,
 
-) -> Response[AccountProblem | ErrorModel | InvitationCreateResponse]:
+) -> Response[ErrorModel | InvitationCreateResponse]:
     """ Create an invitation
 
      Returns the link secret once. Library ownership or instance administration required. Browser session
@@ -175,7 +174,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | InvitationCreateResponse]
+        Response[ErrorModel | InvitationCreateResponse]
      """
 
 
@@ -197,7 +196,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: InvitationCreateRequest,
 
-) -> AccountProblem | ErrorModel | InvitationCreateResponse | None:
+) -> ErrorModel | InvitationCreateResponse | None:
     """ Create an invitation
 
      Returns the link secret once. Library ownership or instance administration required. Browser session
@@ -213,7 +212,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | InvitationCreateResponse
+        ErrorModel | InvitationCreateResponse
      """
 
 

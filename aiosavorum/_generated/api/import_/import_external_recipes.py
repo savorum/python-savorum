@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_external_recipes_body import ImportExternalRecipesBody
 from ...models.import_external_recipes_on_duplicate import ImportExternalRecipesOnDuplicate
@@ -55,7 +54,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportExternalRecipesResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportExternalRecipesResponse200 | None:
     if response.status_code == 200:
         response_200 = ImportExternalRecipesResponse200.from_dict(response.json())
 
@@ -71,7 +70,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -139,7 +138,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportExternalRecipesResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportExternalRecipesResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -154,7 +153,7 @@ def sync_detailed(
     body: ImportExternalRecipesBody,
     on_duplicate: ImportExternalRecipesOnDuplicate | Unset = ImportExternalRecipesOnDuplicate.SKIP,
 
-) -> Response[AccountProblem | ErrorModel | ImportExternalRecipesResponse200]:
+) -> Response[ErrorModel | ImportExternalRecipesResponse200]:
     """ Import third-party exports
 
      A multipart upload of exports from other applications. Every file part is read; the field names
@@ -170,7 +169,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportExternalRecipesResponse200]
+        Response[ErrorModel | ImportExternalRecipesResponse200]
      """
 
 
@@ -192,7 +191,7 @@ def sync(
     body: ImportExternalRecipesBody,
     on_duplicate: ImportExternalRecipesOnDuplicate | Unset = ImportExternalRecipesOnDuplicate.SKIP,
 
-) -> AccountProblem | ErrorModel | ImportExternalRecipesResponse200 | None:
+) -> ErrorModel | ImportExternalRecipesResponse200 | None:
     """ Import third-party exports
 
      A multipart upload of exports from other applications. Every file part is read; the field names
@@ -208,7 +207,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportExternalRecipesResponse200
+        ErrorModel | ImportExternalRecipesResponse200
      """
 
 
@@ -225,7 +224,7 @@ async def asyncio_detailed(
     body: ImportExternalRecipesBody,
     on_duplicate: ImportExternalRecipesOnDuplicate | Unset = ImportExternalRecipesOnDuplicate.SKIP,
 
-) -> Response[AccountProblem | ErrorModel | ImportExternalRecipesResponse200]:
+) -> Response[ErrorModel | ImportExternalRecipesResponse200]:
     """ Import third-party exports
 
      A multipart upload of exports from other applications. Every file part is read; the field names
@@ -241,7 +240,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportExternalRecipesResponse200]
+        Response[ErrorModel | ImportExternalRecipesResponse200]
      """
 
 
@@ -263,7 +262,7 @@ async def asyncio(
     body: ImportExternalRecipesBody,
     on_duplicate: ImportExternalRecipesOnDuplicate | Unset = ImportExternalRecipesOnDuplicate.SKIP,
 
-) -> AccountProblem | ErrorModel | ImportExternalRecipesResponse200 | None:
+) -> ErrorModel | ImportExternalRecipesResponse200 | None:
     """ Import third-party exports
 
      A multipart upload of exports from other applications. Every file part is read; the field names
@@ -279,7 +278,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportExternalRecipesResponse200
+        ErrorModel | ImportExternalRecipesResponse200
      """
 
 

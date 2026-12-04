@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.import_diagnostic_class import ImportDiagnosticClass
 from ..types import UNSET, Unset
 
 
@@ -23,14 +24,14 @@ T = TypeVar("T", bound="ImportDiagnostic")
 class ImportDiagnostic:
     """ 
         Attributes:
-            class_ (str):
+            class_ (ImportDiagnosticClass):
             code (str):
             count (int):
             message (str):
             area (str | Unset):
      """
 
-    class_: str
+    class_: ImportDiagnosticClass
     code: str
     count: int
     message: str
@@ -42,7 +43,7 @@ class ImportDiagnostic:
 
 
     def to_dict(self) -> dict[str, Any]:
-        class_ = self.class_
+        class_ = self.class_.value
 
         code = self.code
 
@@ -71,7 +72,10 @@ class ImportDiagnostic:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        class_ = d.pop("class")
+        class_ = ImportDiagnosticClass(d.pop("class"))
+
+
+
 
         code = d.pop("code")
 

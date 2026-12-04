@@ -10,12 +10,7 @@ from ... import errors
 
 from ...models.create_native_link_ticket_body import CreateNativeLinkTicketBody
 from ...models.create_native_link_ticket_response_200 import CreateNativeLinkTicketResponse200
-from ...models.create_native_link_ticket_response_400 import CreateNativeLinkTicketResponse400
-from ...models.create_native_link_ticket_response_401 import CreateNativeLinkTicketResponse401
-from ...models.create_native_link_ticket_response_403 import CreateNativeLinkTicketResponse403
-from ...models.create_native_link_ticket_response_404 import CreateNativeLinkTicketResponse404
-from ...models.create_native_link_ticket_response_429 import CreateNativeLinkTicketResponse429
-from ...models.create_native_link_ticket_response_500 import CreateNativeLinkTicketResponse500
+from ...models.error_model import ErrorModel
 from typing import cast
 
 
@@ -53,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateNativeLinkTicketResponse200 | ErrorModel | None:
     if response.status_code == 200:
         response_200 = CreateNativeLinkTicketResponse200.from_dict(response.json())
 
@@ -62,42 +57,42 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 400:
-        response_400 = CreateNativeLinkTicketResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = CreateNativeLinkTicketResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = CreateNativeLinkTicketResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = CreateNativeLinkTicketResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = CreateNativeLinkTicketResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = CreateNativeLinkTicketResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -109,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateNativeLinkTicketResponse200 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -126,7 +121,7 @@ def sync_detailed(
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500]:
+) -> Response[CreateNativeLinkTicketResponse200 | ErrorModel]:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -143,7 +138,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500]
+        Response[CreateNativeLinkTicketResponse200 | ErrorModel]
      """
 
 
@@ -169,7 +164,7 @@ def sync(
     origin: str,
     x_csrf_token: str,
 
-) -> CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500 | None:
+) -> CreateNativeLinkTicketResponse200 | ErrorModel | None:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -186,7 +181,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500
+        CreateNativeLinkTicketResponse200 | ErrorModel
      """
 
 
@@ -207,7 +202,7 @@ async def asyncio_detailed(
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500]:
+) -> Response[CreateNativeLinkTicketResponse200 | ErrorModel]:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -224,7 +219,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500]
+        Response[CreateNativeLinkTicketResponse200 | ErrorModel]
      """
 
 
@@ -250,7 +245,7 @@ async def asyncio(
     origin: str,
     x_csrf_token: str,
 
-) -> CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500 | None:
+) -> CreateNativeLinkTicketResponse200 | ErrorModel | None:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -267,7 +262,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateNativeLinkTicketResponse200 | CreateNativeLinkTicketResponse400 | CreateNativeLinkTicketResponse401 | CreateNativeLinkTicketResponse403 | CreateNativeLinkTicketResponse404 | CreateNativeLinkTicketResponse429 | CreateNativeLinkTicketResponse500
+        CreateNativeLinkTicketResponse200 | ErrorModel
      """
 
 

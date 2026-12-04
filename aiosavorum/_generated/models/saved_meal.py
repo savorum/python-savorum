@@ -28,7 +28,7 @@ class SavedMeal:
     """ 
         Attributes:
             created_at (datetime.datetime):
-            dishes (list[MealDish] | None):
+            dishes (list[MealDish]):
             id (str):
             name (str):
             revision (int):
@@ -37,7 +37,7 @@ class SavedMeal:
      """
 
     created_at: datetime.datetime
-    dishes: list[MealDish] | None
+    dishes: list[MealDish]
     id: str
     name: str
     revision: int
@@ -53,16 +53,12 @@ class SavedMeal:
         from ..models.meal_dish import MealDish # noqa: PLC0415
         created_at = self.created_at.isoformat()
 
-        dishes: list[dict[str, Any]] | None
-        if isinstance(self.dishes, list):
-            dishes = []
-            for dishes_type_0_item_data in self.dishes:
-                dishes_type_0_item = dishes_type_0_item_data.to_dict()
-                dishes.append(dishes_type_0_item)
+        dishes = []
+        for dishes_item_data in self.dishes:
+            dishes_item = dishes_item_data.to_dict()
+            dishes.append(dishes_item)
 
 
-        else:
-            dishes = self.dishes
 
         id = self.id
 
@@ -101,27 +97,14 @@ class SavedMeal:
 
 
 
-        def _parse_dishes(data: object) -> list[MealDish] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                dishes_type_0 = []
-                _dishes_type_0 = data
-                for dishes_type_0_item_data in (_dishes_type_0):
-                    dishes_type_0_item = MealDish.from_dict(dishes_type_0_item_data)
+        dishes = []
+        _dishes = d.pop("dishes")
+        for dishes_item_data in (_dishes):
+            dishes_item = MealDish.from_dict(dishes_item_data)
 
 
 
-                    dishes_type_0.append(dishes_type_0_item)
-
-                return dishes_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[MealDish] | None, data)
-
-        dishes = _parse_dishes(d.pop("dishes"))
+            dishes.append(dishes_item)
 
 
         id = d.pop("id")

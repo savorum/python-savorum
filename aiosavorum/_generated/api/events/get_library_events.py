@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
@@ -49,13 +48,13 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | str:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | str:
     if response.status_code == 200:
         response_200 = response.text
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -69,7 +68,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | str]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | str]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +83,7 @@ def sync_detailed(
     after: str | Unset = UNSET,
     last_event_id: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | str]:
+) -> Response[ErrorModel | str]:
     """ Follow library changes
 
      Authorized server-sent events use the versioned domain envelope. Send Last-Event-ID (or after) to
@@ -103,7 +102,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | str]
+        Response[ErrorModel | str]
      """
 
 
@@ -125,7 +124,7 @@ def sync(
     after: str | Unset = UNSET,
     last_event_id: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | str | None:
+) -> ErrorModel | str | None:
     """ Follow library changes
 
      Authorized server-sent events use the versioned domain envelope. Send Last-Event-ID (or after) to
@@ -144,7 +143,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | str
+        ErrorModel | str
      """
 
 
@@ -161,7 +160,7 @@ async def asyncio_detailed(
     after: str | Unset = UNSET,
     last_event_id: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | str]:
+) -> Response[ErrorModel | str]:
     """ Follow library changes
 
      Authorized server-sent events use the versioned domain envelope. Send Last-Event-ID (or after) to
@@ -180,7 +179,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | str]
+        Response[ErrorModel | str]
      """
 
 
@@ -202,7 +201,7 @@ async def asyncio(
     after: str | Unset = UNSET,
     last_event_id: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | str | None:
+) -> ErrorModel | str | None:
     """ Follow library changes
 
      Authorized server-sent events use the versioned domain envelope. Send Last-Event-ID (or after) to
@@ -221,7 +220,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | str
+        ErrorModel | str
      """
 
 

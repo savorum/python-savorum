@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error_model import ErrorModel
-from ...models.status import Status
+from ...models.relay_status import RelayStatus
 from typing import cast
 
 
@@ -33,9 +33,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | Status | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | RelayStatus | None:
     if response.status_code == 200:
-        response_200 = Status.from_dict(response.json())
+        response_200 = RelayStatus.from_dict(response.json())
 
 
 
@@ -75,7 +75,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | Status]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | RelayStatus]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -88,7 +88,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 
-) -> Response[ErrorModel | Status]:
+) -> Response[ErrorModel | RelayStatus]:
     """ Get Connect status
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
@@ -99,7 +99,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | Status]
+        Response[ErrorModel | RelayStatus]
      """
 
 
@@ -117,7 +117,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 
-) -> ErrorModel | Status | None:
+) -> ErrorModel | RelayStatus | None:
     """ Get Connect status
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
@@ -128,7 +128,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | Status
+        ErrorModel | RelayStatus
      """
 
 
@@ -141,7 +141,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 
-) -> Response[ErrorModel | Status]:
+) -> Response[ErrorModel | RelayStatus]:
     """ Get Connect status
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
@@ -152,7 +152,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | Status]
+        Response[ErrorModel | RelayStatus]
      """
 
 
@@ -170,7 +170,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 
-) -> ErrorModel | Status | None:
+) -> ErrorModel | RelayStatus | None:
     """ Get Connect status
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
@@ -181,7 +181,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | Status
+        ErrorModel | RelayStatus
      """
 
 

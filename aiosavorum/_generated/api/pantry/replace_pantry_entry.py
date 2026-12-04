@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
-from ...models.entry import Entry
 from ...models.error_model import ErrorModel
+from ...models.pantry_entry import PantryEntry
 from ...models.pantry_entry_input import PantryEntryInput
 from ...types import UNSET, Unset
 from typing import cast
@@ -52,9 +51,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | Entry | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | PantryEntry | None:
     if response.status_code == 200:
-        response_200 = Entry.from_dict(response.json())
+        response_200 = PantryEntry.from_dict(response.json())
 
 
 
@@ -68,7 +67,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -115,7 +114,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | Entry | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | PantryEntry]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -132,7 +131,7 @@ def sync_detailed(
     if_match: str | Unset = UNSET,
     if_none_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | Entry | ErrorModel]:
+) -> Response[ErrorModel | PantryEntry]:
     """ Save pantry presence
 
      Use a stable client-generated ID. If-None-Match: * creates an entry; If-Match updates an observed
@@ -149,7 +148,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Entry | ErrorModel]
+        Response[ErrorModel | PantryEntry]
      """
 
 
@@ -175,7 +174,7 @@ def sync(
     if_match: str | Unset = UNSET,
     if_none_match: str | Unset = UNSET,
 
-) -> AccountProblem | Entry | ErrorModel | None:
+) -> ErrorModel | PantryEntry | None:
     """ Save pantry presence
 
      Use a stable client-generated ID. If-None-Match: * creates an entry; If-Match updates an observed
@@ -192,7 +191,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Entry | ErrorModel
+        ErrorModel | PantryEntry
      """
 
 
@@ -213,7 +212,7 @@ async def asyncio_detailed(
     if_match: str | Unset = UNSET,
     if_none_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | Entry | ErrorModel]:
+) -> Response[ErrorModel | PantryEntry]:
     """ Save pantry presence
 
      Use a stable client-generated ID. If-None-Match: * creates an entry; If-Match updates an observed
@@ -230,7 +229,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Entry | ErrorModel]
+        Response[ErrorModel | PantryEntry]
      """
 
 
@@ -256,7 +255,7 @@ async def asyncio(
     if_match: str | Unset = UNSET,
     if_none_match: str | Unset = UNSET,
 
-) -> AccountProblem | Entry | ErrorModel | None:
+) -> ErrorModel | PantryEntry | None:
     """ Save pantry presence
 
      Use a stable client-generated ID. If-None-Match: * creates an entry; If-Match updates an observed
@@ -273,7 +272,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Entry | ErrorModel
+        ErrorModel | PantryEntry
      """
 
 

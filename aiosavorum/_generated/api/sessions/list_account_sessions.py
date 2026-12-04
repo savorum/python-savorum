@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.sessions_response import SessionsResponse
 from typing import cast
 
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | SessionsResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | SessionsResponse:
     if response.status_code == 200:
         response_200 = SessionsResponse.from_dict(response.json())
 
@@ -42,13 +42,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -56,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | SessionsResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | SessionsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | SessionsResponse]:
+) -> Response[ErrorModel | SessionsResponse]:
     """ List sessions
 
      Active browser sessions owned by this account. Uses the persisted local-mode user when
@@ -82,7 +82,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | SessionsResponse]
+        Response[ErrorModel | SessionsResponse]
      """
 
 
@@ -100,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | SessionsResponse | None:
+) -> ErrorModel | SessionsResponse | None:
     """ List sessions
 
      Active browser sessions owned by this account. Uses the persisted local-mode user when
@@ -113,7 +113,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | SessionsResponse
+        ErrorModel | SessionsResponse
      """
 
 
@@ -126,7 +126,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | SessionsResponse]:
+) -> Response[ErrorModel | SessionsResponse]:
     """ List sessions
 
      Active browser sessions owned by this account. Uses the persisted local-mode user when
@@ -139,7 +139,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | SessionsResponse]
+        Response[ErrorModel | SessionsResponse]
      """
 
 
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | SessionsResponse | None:
+) -> ErrorModel | SessionsResponse | None:
     """ List sessions
 
      Active browser sessions owned by this account. Uses the persisted local-mode user when
@@ -170,7 +170,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | SessionsResponse
+        ErrorModel | SessionsResponse
      """
 
 

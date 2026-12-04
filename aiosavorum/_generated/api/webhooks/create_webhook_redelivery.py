@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
-from ...models.create_webhook_redelivery_response import CreateWebhookRedeliveryResponse
 from ...models.error_model import ErrorModel
+from ...models.queued_response import QueuedResponse
 from typing import cast
 
 
@@ -36,16 +35,16 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | QueuedResponse:
     if response.status_code == 202:
-        response_202 = CreateWebhookRedeliveryResponse.from_dict(response.json())
+        response_202 = QueuedResponse.from_dict(response.json())
 
 
 
         return response_202
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | QueuedResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +73,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel]:
+) -> Response[ErrorModel | QueuedResponse]:
     """ Retry library delivery
 
     Args:
@@ -86,7 +85,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel]
+        Response[ErrorModel | QueuedResponse]
      """
 
 
@@ -108,7 +107,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel | None:
+) -> ErrorModel | QueuedResponse | None:
     """ Retry library delivery
 
     Args:
@@ -120,7 +119,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel
+        ErrorModel | QueuedResponse
      """
 
 
@@ -137,7 +136,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel]:
+) -> Response[ErrorModel | QueuedResponse]:
     """ Retry library delivery
 
     Args:
@@ -149,7 +148,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel]
+        Response[ErrorModel | QueuedResponse]
      """
 
 
@@ -171,7 +170,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel | None:
+) -> ErrorModel | QueuedResponse | None:
     """ Retry library delivery
 
     Args:
@@ -183,7 +182,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CreateWebhookRedeliveryResponse | ErrorModel
+        ErrorModel | QueuedResponse
      """
 
 

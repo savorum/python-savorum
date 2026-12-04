@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.meal import Meal
 from ...models.meal_input import MealInput
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | Meal | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | Meal | None:
     if response.status_code == 201:
         response_201 = Meal.from_dict(response.json())
 
@@ -63,7 +62,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -124,7 +123,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | Meal]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | Meal]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -139,7 +138,7 @@ def sync_detailed(
     body: MealInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Meal]:
+) -> Response[ErrorModel | Meal]:
     """ Plan a meal
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -154,7 +153,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Meal]
+        Response[ErrorModel | Meal]
      """
 
 
@@ -176,7 +175,7 @@ def sync(
     body: MealInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Meal | None:
+) -> ErrorModel | Meal | None:
     """ Plan a meal
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -191,7 +190,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Meal
+        ErrorModel | Meal
      """
 
 
@@ -208,7 +207,7 @@ async def asyncio_detailed(
     body: MealInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Meal]:
+) -> Response[ErrorModel | Meal]:
     """ Plan a meal
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -223,7 +222,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Meal]
+        Response[ErrorModel | Meal]
      """
 
 
@@ -245,7 +244,7 @@ async def asyncio(
     body: MealInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Meal | None:
+) -> ErrorModel | Meal | None:
     """ Plan a meal
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -260,7 +259,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Meal
+        ErrorModel | Meal
      """
 
 

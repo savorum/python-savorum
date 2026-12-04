@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.books_output_body import BooksOutputBody
 from ...models.error_model import ErrorModel
 from ...models.list_books_state import ListBooksState
@@ -58,7 +57,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | BooksOutputBody | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BooksOutputBody | ErrorModel:
     if response.status_code == 200:
         response_200 = BooksOutputBody.from_dict(response.json())
 
@@ -67,7 +66,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -81,7 +80,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | BooksOutputBody | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BooksOutputBody | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,7 +97,7 @@ def sync_detailed(
     entry_id: str | Unset = UNSET,
     state: ListBooksState | Unset = ListBooksState.ACTIVE,
 
-) -> Response[AccountProblem | BooksOutputBody | ErrorModel]:
+) -> Response[BooksOutputBody | ErrorModel]:
     """ List books
 
     Args:
@@ -113,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | BooksOutputBody | ErrorModel]
+        Response[BooksOutputBody | ErrorModel]
      """
 
 
@@ -139,7 +138,7 @@ def sync(
     entry_id: str | Unset = UNSET,
     state: ListBooksState | Unset = ListBooksState.ACTIVE,
 
-) -> AccountProblem | BooksOutputBody | ErrorModel | None:
+) -> BooksOutputBody | ErrorModel | None:
     """ List books
 
     Args:
@@ -154,7 +153,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | BooksOutputBody | ErrorModel
+        BooksOutputBody | ErrorModel
      """
 
 
@@ -175,7 +174,7 @@ async def asyncio_detailed(
     entry_id: str | Unset = UNSET,
     state: ListBooksState | Unset = ListBooksState.ACTIVE,
 
-) -> Response[AccountProblem | BooksOutputBody | ErrorModel]:
+) -> Response[BooksOutputBody | ErrorModel]:
     """ List books
 
     Args:
@@ -190,7 +189,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | BooksOutputBody | ErrorModel]
+        Response[BooksOutputBody | ErrorModel]
      """
 
 
@@ -216,7 +215,7 @@ async def asyncio(
     entry_id: str | Unset = UNSET,
     state: ListBooksState | Unset = ListBooksState.ACTIVE,
 
-) -> AccountProblem | BooksOutputBody | ErrorModel | None:
+) -> BooksOutputBody | ErrorModel | None:
     """ List books
 
     Args:
@@ -231,7 +230,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | BooksOutputBody | ErrorModel
+        BooksOutputBody | ErrorModel
      """
 
 

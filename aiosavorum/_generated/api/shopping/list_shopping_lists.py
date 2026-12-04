@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.shopping_list_summary import ShoppingListSummary
 from ...types import UNSET, Unset
@@ -46,7 +45,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | list[ShoppingListSummary] | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | list[ShoppingListSummary] | None:
     if response.status_code == 200:
         def _parse_response_200(data: object) -> list[ShoppingListSummary] | None:
             if data is None:
@@ -73,7 +72,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -87,7 +86,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | list[ShoppingListSummary] | None]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | list[ShoppingListSummary] | None]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -102,7 +101,7 @@ def sync_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | list[ShoppingListSummary] | None]:
+) -> Response[ErrorModel | list[ShoppingListSummary] | None]:
     """ List household shopping lists
 
     Args:
@@ -114,7 +113,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | list[ShoppingListSummary] | None]
+        Response[ErrorModel | list[ShoppingListSummary] | None]
      """
 
 
@@ -136,7 +135,7 @@ def sync(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | list[ShoppingListSummary] | None | None:
+) -> ErrorModel | list[ShoppingListSummary] | None | None:
     """ List household shopping lists
 
     Args:
@@ -148,7 +147,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | list[ShoppingListSummary] | None
+        ErrorModel | list[ShoppingListSummary] | None
      """
 
 
@@ -165,7 +164,7 @@ async def asyncio_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | list[ShoppingListSummary] | None]:
+) -> Response[ErrorModel | list[ShoppingListSummary] | None]:
     """ List household shopping lists
 
     Args:
@@ -177,7 +176,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | list[ShoppingListSummary] | None]
+        Response[ErrorModel | list[ShoppingListSummary] | None]
      """
 
 
@@ -199,7 +198,7 @@ async def asyncio(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | list[ShoppingListSummary] | None | None:
+) -> ErrorModel | list[ShoppingListSummary] | None | None:
     """ List household shopping lists
 
     Args:
@@ -211,7 +210,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | list[ShoppingListSummary] | None
+        ErrorModel | list[ShoppingListSummary] | None
      """
 
 

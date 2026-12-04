@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.job_results_output_body import JobResultsOutputBody
 from ...types import UNSET, Unset
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | JobResultsOutputBody:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | JobResultsOutputBody:
     if response.status_code == 200:
         response_200 = JobResultsOutputBody.from_dict(response.json())
 
@@ -57,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -71,7 +70,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | JobResultsOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | JobResultsOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -87,7 +86,7 @@ def sync_detailed(
     offset: int | Unset = 0,
     limit: int | Unset = 100,
 
-) -> Response[AccountProblem | ErrorModel | JobResultsOutputBody]:
+) -> Response[ErrorModel | JobResultsOutputBody]:
     """ Read job item results
 
      A common per-item lifecycle. Import-specific fidelity and source details are carried in import. Bulk
@@ -105,7 +104,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | JobResultsOutputBody]
+        Response[ErrorModel | JobResultsOutputBody]
      """
 
 
@@ -129,7 +128,7 @@ def sync(
     offset: int | Unset = 0,
     limit: int | Unset = 100,
 
-) -> AccountProblem | ErrorModel | JobResultsOutputBody | None:
+) -> ErrorModel | JobResultsOutputBody | None:
     """ Read job item results
 
      A common per-item lifecycle. Import-specific fidelity and source details are carried in import. Bulk
@@ -147,7 +146,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | JobResultsOutputBody
+        ErrorModel | JobResultsOutputBody
      """
 
 
@@ -166,7 +165,7 @@ async def asyncio_detailed(
     offset: int | Unset = 0,
     limit: int | Unset = 100,
 
-) -> Response[AccountProblem | ErrorModel | JobResultsOutputBody]:
+) -> Response[ErrorModel | JobResultsOutputBody]:
     """ Read job item results
 
      A common per-item lifecycle. Import-specific fidelity and source details are carried in import. Bulk
@@ -184,7 +183,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | JobResultsOutputBody]
+        Response[ErrorModel | JobResultsOutputBody]
      """
 
 
@@ -208,7 +207,7 @@ async def asyncio(
     offset: int | Unset = 0,
     limit: int | Unset = 100,
 
-) -> AccountProblem | ErrorModel | JobResultsOutputBody | None:
+) -> ErrorModel | JobResultsOutputBody | None:
     """ Read job item results
 
      A common per-item lifecycle. Import-specific fidelity and source details are carried in import. Bulk
@@ -226,7 +225,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | JobResultsOutputBody
+        ErrorModel | JobResultsOutputBody
      """
 
 

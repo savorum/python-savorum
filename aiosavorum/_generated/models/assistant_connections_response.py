@@ -25,10 +25,10 @@ T = TypeVar("T", bound="AssistantConnectionsResponse")
 class AssistantConnectionsResponse:
     """ 
         Attributes:
-            connections (list[Connection] | None):
+            connections (list[Connection]):
      """
 
-    connections: list[Connection] | None
+    connections: list[Connection]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class AssistantConnectionsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.connection import Connection # noqa: PLC0415
-        connections: list[dict[str, Any]] | None
-        if isinstance(self.connections, list):
-            connections = []
-            for connections_type_0_item_data in self.connections:
-                connections_type_0_item = connections_type_0_item_data.to_dict()
-                connections.append(connections_type_0_item)
+        connections = []
+        for connections_item_data in self.connections:
+            connections_item = connections_item_data.to_dict()
+            connections.append(connections_item)
 
 
-        else:
-            connections = self.connections
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class AssistantConnectionsResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.connection import Connection # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_connections(data: object) -> list[Connection] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                connections_type_0 = []
-                _connections_type_0 = data
-                for connections_type_0_item_data in (_connections_type_0):
-                    connections_type_0_item = Connection.from_dict(connections_type_0_item_data)
+        connections = []
+        _connections = d.pop("connections")
+        for connections_item_data in (_connections):
+            connections_item = Connection.from_dict(connections_item_data)
 
 
 
-                    connections_type_0.append(connections_type_0_item)
-
-                return connections_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Connection] | None, data)
-
-        connections = _parse_connections(d.pop("connections"))
+            connections.append(connections_item)
 
 
         assistant_connections_response = cls(

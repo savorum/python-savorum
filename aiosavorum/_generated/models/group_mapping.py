@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.group_mapping_role import GroupMappingRole
 
 
 
@@ -26,14 +27,14 @@ class GroupMapping:
             id (str):
             library_id (str):
             provider_id (str):
-            role (str):
+            role (GroupMappingRole):
      """
 
     group: str
     id: str
     library_id: str
     provider_id: str
-    role: str
+    role: GroupMappingRole
 
 
 
@@ -48,7 +49,7 @@ class GroupMapping:
 
         provider_id = self.provider_id
 
-        role = self.role
+        role = self.role.value
 
 
         field_dict: dict[str, Any] = {}
@@ -76,7 +77,10 @@ class GroupMapping:
 
         provider_id = d.pop("provider_id")
 
-        role = d.pop("role")
+        role = GroupMappingRole(d.pop("role"))
+
+
+
 
         group_mapping = cls(
             group=group,

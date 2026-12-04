@@ -23,23 +23,19 @@ T = TypeVar("T", bound="ExportBundleInput")
 class ExportBundleInput:
     """ 
         Attributes:
-            recipes (list[str] | None): Library entries to export, in the order they should appear in the bundle
+            recipes (list[str]): Library entries to export, in the order they should appear in the bundle
      """
 
-    recipes: list[str] | None
+    recipes: list[str]
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        recipes: list[str] | None
-        if isinstance(self.recipes, list):
-            recipes = self.recipes
+        recipes = self.recipes
 
 
-        else:
-            recipes = self.recipes
 
 
         field_dict: dict[str, Any] = {}
@@ -55,20 +51,7 @@ class ExportBundleInput:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_recipes(data: object) -> list[str] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                recipes_type_0 = cast(list[str], data)
-
-                return recipes_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None, data)
-
-        recipes = _parse_recipes(d.pop("recipes"))
+        recipes = cast(list[str], d.pop("recipes"))
 
 
         export_bundle_input = cls(

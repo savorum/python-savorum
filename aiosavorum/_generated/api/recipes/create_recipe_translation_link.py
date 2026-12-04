@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.changed_entries_output_body import ChangedEntriesOutputBody
 from ...models.error_model import ErrorModel
 from ...models.link_translation_input_body import LinkTranslationInputBody
@@ -43,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ChangedEntriesOutputBody | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ChangedEntriesOutputBody | ErrorModel | None:
     if response.status_code == 200:
         response_200 = ChangedEntriesOutputBody.from_dict(response.json())
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -99,7 +98,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ChangedEntriesOutputBody | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ChangedEntriesOutputBody | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -114,7 +113,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: LinkTranslationInputBody,
 
-) -> Response[AccountProblem | ChangedEntriesOutputBody | ErrorModel]:
+) -> Response[ChangedEntriesOutputBody | ErrorModel]:
     """ Link a recipe as a translation
 
      Both recipes record the relationship in a new revision. Neither recipe's content changes.
@@ -128,7 +127,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ChangedEntriesOutputBody | ErrorModel]
+        Response[ChangedEntriesOutputBody | ErrorModel]
      """
 
 
@@ -150,7 +149,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: LinkTranslationInputBody,
 
-) -> AccountProblem | ChangedEntriesOutputBody | ErrorModel | None:
+) -> ChangedEntriesOutputBody | ErrorModel | None:
     """ Link a recipe as a translation
 
      Both recipes record the relationship in a new revision. Neither recipe's content changes.
@@ -164,7 +163,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ChangedEntriesOutputBody | ErrorModel
+        ChangedEntriesOutputBody | ErrorModel
      """
 
 
@@ -181,7 +180,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: LinkTranslationInputBody,
 
-) -> Response[AccountProblem | ChangedEntriesOutputBody | ErrorModel]:
+) -> Response[ChangedEntriesOutputBody | ErrorModel]:
     """ Link a recipe as a translation
 
      Both recipes record the relationship in a new revision. Neither recipe's content changes.
@@ -195,7 +194,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ChangedEntriesOutputBody | ErrorModel]
+        Response[ChangedEntriesOutputBody | ErrorModel]
      """
 
 
@@ -217,7 +216,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: LinkTranslationInputBody,
 
-) -> AccountProblem | ChangedEntriesOutputBody | ErrorModel | None:
+) -> ChangedEntriesOutputBody | ErrorModel | None:
     """ Link a recipe as a translation
 
      Both recipes record the relationship in a new revision. Neither recipe's content changes.
@@ -231,7 +230,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ChangedEntriesOutputBody | ErrorModel
+        ChangedEntriesOutputBody | ErrorModel
      """
 
 

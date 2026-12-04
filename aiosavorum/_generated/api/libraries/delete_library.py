@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.delete_library_request import DeleteLibraryRequest
 from ...models.delete_library_response_200 import DeleteLibraryResponse200
 from ...models.error_model import ErrorModel
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | DeleteLibraryResponse200 | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> DeleteLibraryResponse200 | ErrorModel:
     if response.status_code == 200:
         response_200 = DeleteLibraryResponse200.from_dict(response.json())
 
@@ -64,13 +63,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -78,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | DeleteLibraryResponse200 | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[DeleteLibraryResponse200 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +93,7 @@ def sync_detailed(
     body: DeleteLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | DeleteLibraryResponse200 | ErrorModel]:
+) -> Response[DeleteLibraryResponse200 | ErrorModel]:
     """ Delete a library
 
      Requires explicit confirmation and library ownership. Uses the persisted local-mode user when
@@ -112,7 +111,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | DeleteLibraryResponse200 | ErrorModel]
+        Response[DeleteLibraryResponse200 | ErrorModel]
      """
 
 
@@ -136,7 +135,7 @@ def sync(
     body: DeleteLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | DeleteLibraryResponse200 | ErrorModel | None:
+) -> DeleteLibraryResponse200 | ErrorModel | None:
     """ Delete a library
 
      Requires explicit confirmation and library ownership. Uses the persisted local-mode user when
@@ -154,7 +153,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | DeleteLibraryResponse200 | ErrorModel
+        DeleteLibraryResponse200 | ErrorModel
      """
 
 
@@ -173,7 +172,7 @@ async def asyncio_detailed(
     body: DeleteLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | DeleteLibraryResponse200 | ErrorModel]:
+) -> Response[DeleteLibraryResponse200 | ErrorModel]:
     """ Delete a library
 
      Requires explicit confirmation and library ownership. Uses the persisted local-mode user when
@@ -191,7 +190,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | DeleteLibraryResponse200 | ErrorModel]
+        Response[DeleteLibraryResponse200 | ErrorModel]
      """
 
 
@@ -215,7 +214,7 @@ async def asyncio(
     body: DeleteLibraryRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | DeleteLibraryResponse200 | ErrorModel | None:
+) -> DeleteLibraryResponse200 | ErrorModel | None:
     """ Delete a library
 
      Requires explicit confirmation and library ownership. Uses the persisted local-mode user when
@@ -233,7 +232,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | DeleteLibraryResponse200 | ErrorModel
+        DeleteLibraryResponse200 | ErrorModel
      """
 
 

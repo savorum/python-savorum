@@ -25,10 +25,10 @@ T = TypeVar("T", bound="ProviderDependenciesResponse")
 class ProviderDependenciesResponse:
     """ 
         Attributes:
-            users (list[User] | None):
+            users (list[User]):
      """
 
-    users: list[User] | None
+    users: list[User]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class ProviderDependenciesResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.user import User # noqa: PLC0415
-        users: list[dict[str, Any]] | None
-        if isinstance(self.users, list):
-            users = []
-            for users_type_0_item_data in self.users:
-                users_type_0_item = users_type_0_item_data.to_dict()
-                users.append(users_type_0_item)
+        users = []
+        for users_item_data in self.users:
+            users_item = users_item_data.to_dict()
+            users.append(users_item)
 
 
-        else:
-            users = self.users
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class ProviderDependenciesResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.user import User # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_users(data: object) -> list[User] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                users_type_0 = []
-                _users_type_0 = data
-                for users_type_0_item_data in (_users_type_0):
-                    users_type_0_item = User.from_dict(users_type_0_item_data)
+        users = []
+        _users = d.pop("users")
+        for users_item_data in (_users):
+            users_item = User.from_dict(users_item_data)
 
 
 
-                    users_type_0.append(users_type_0_item)
-
-                return users_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[User] | None, data)
-
-        users = _parse_users(d.pop("users"))
+            users.append(users_item)
 
 
         provider_dependencies_response = cls(

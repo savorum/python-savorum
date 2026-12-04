@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from typing import cast
 
@@ -45,13 +44,13 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | str | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | str | None:
     if response.status_code == 200:
         response_200 = response.text
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -77,7 +76,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | str]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | str]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,7 +91,7 @@ def sync_detailed(
     from_: str,
     to: str,
 
-) -> Response[AccountProblem | ErrorModel | str]:
+) -> Response[ErrorModel | str]:
     """ Download the plan as iCalendar
 
      Writes the dated meals in a range as all-day events that any calendar application can import. An
@@ -108,7 +107,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | str]
+        Response[ErrorModel | str]
      """
 
 
@@ -130,7 +129,7 @@ def sync(
     from_: str,
     to: str,
 
-) -> AccountProblem | ErrorModel | str | None:
+) -> ErrorModel | str | None:
     """ Download the plan as iCalendar
 
      Writes the dated meals in a range as all-day events that any calendar application can import. An
@@ -146,7 +145,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | str
+        ErrorModel | str
      """
 
 
@@ -163,7 +162,7 @@ async def asyncio_detailed(
     from_: str,
     to: str,
 
-) -> Response[AccountProblem | ErrorModel | str]:
+) -> Response[ErrorModel | str]:
     """ Download the plan as iCalendar
 
      Writes the dated meals in a range as all-day events that any calendar application can import. An
@@ -179,7 +178,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | str]
+        Response[ErrorModel | str]
      """
 
 
@@ -201,7 +200,7 @@ async def asyncio(
     from_: str,
     to: str,
 
-) -> AccountProblem | ErrorModel | str | None:
+) -> ErrorModel | str | None:
     """ Download the plan as iCalendar
 
      Writes the dated meals in a range as all-day events that any calendar application can import. An
@@ -217,7 +216,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | str
+        ErrorModel | str
      """
 
 

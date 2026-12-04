@@ -9,12 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.begin_native_browser_login_code_challenge_method import BeginNativeBrowserLoginCodeChallengeMethod
-from ...models.begin_native_browser_login_response_400 import BeginNativeBrowserLoginResponse400
-from ...models.begin_native_browser_login_response_401 import BeginNativeBrowserLoginResponse401
-from ...models.begin_native_browser_login_response_403 import BeginNativeBrowserLoginResponse403
-from ...models.begin_native_browser_login_response_404 import BeginNativeBrowserLoginResponse404
-from ...models.begin_native_browser_login_response_429 import BeginNativeBrowserLoginResponse429
-from ...models.begin_native_browser_login_response_500 import BeginNativeBrowserLoginResponse500
+from ...models.error_model import ErrorModel
 from typing import cast
 
 
@@ -57,48 +52,48 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorModel | None:
     if response.status_code == 303:
         response_303 = cast(Any, None)
         return response_303
 
     if response.status_code == 400:
-        response_400 = BeginNativeBrowserLoginResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = BeginNativeBrowserLoginResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = BeginNativeBrowserLoginResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = BeginNativeBrowserLoginResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = BeginNativeBrowserLoginResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = BeginNativeBrowserLoginResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -110,7 +105,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -127,7 +122,7 @@ def sync_detailed(
     code_challenge: str,
     code_challenge_method: BeginNativeBrowserLoginCodeChallengeMethod,
 
-) -> Response[Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500]:
+) -> Response[Any | ErrorModel]:
     """ Open browser sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -144,7 +139,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500]
+        Response[Any | ErrorModel]
      """
 
 
@@ -170,7 +165,7 @@ def sync(
     code_challenge: str,
     code_challenge_method: BeginNativeBrowserLoginCodeChallengeMethod,
 
-) -> Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500 | None:
+) -> Any | ErrorModel | None:
     """ Open browser sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -187,7 +182,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500
+        Any | ErrorModel
      """
 
 
@@ -208,7 +203,7 @@ async def asyncio_detailed(
     code_challenge: str,
     code_challenge_method: BeginNativeBrowserLoginCodeChallengeMethod,
 
-) -> Response[Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500]:
+) -> Response[Any | ErrorModel]:
     """ Open browser sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -225,7 +220,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500]
+        Response[Any | ErrorModel]
      """
 
 
@@ -251,7 +246,7 @@ async def asyncio(
     code_challenge: str,
     code_challenge_method: BeginNativeBrowserLoginCodeChallengeMethod,
 
-) -> Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500 | None:
+) -> Any | ErrorModel | None:
     """ Open browser sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -268,7 +263,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BeginNativeBrowserLoginResponse400 | BeginNativeBrowserLoginResponse401 | BeginNativeBrowserLoginResponse403 | BeginNativeBrowserLoginResponse404 | BeginNativeBrowserLoginResponse429 | BeginNativeBrowserLoginResponse500
+        Any | ErrorModel
      """
 
 

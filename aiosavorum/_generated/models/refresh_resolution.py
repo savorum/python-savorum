@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.refresh_resolution_choice import RefreshResolutionChoice
 
 
 
@@ -22,11 +23,11 @@ T = TypeVar("T", bound="RefreshResolution")
 class RefreshResolution:
     """ 
         Attributes:
-            choice (str):
+            choice (RefreshResolutionChoice):
             path (str):
      """
 
-    choice: str
+    choice: RefreshResolutionChoice
     path: str
 
 
@@ -34,7 +35,7 @@ class RefreshResolution:
 
 
     def to_dict(self) -> dict[str, Any]:
-        choice = self.choice
+        choice = self.choice.value
 
         path = self.path
 
@@ -53,7 +54,10 @@ class RefreshResolution:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        choice = d.pop("choice")
+        choice = RefreshResolutionChoice(d.pop("choice"))
+
+
+
 
         path = d.pop("path")
 

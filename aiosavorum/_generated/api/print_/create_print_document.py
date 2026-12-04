@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.print_document_info import PrintDocumentInfo
 from ...models.print_request_body import PrintRequestBody
@@ -42,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | PrintDocumentInfo | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | PrintDocumentInfo | None:
     if response.status_code == 201:
         response_201 = PrintDocumentInfo.from_dict(response.json())
 
@@ -58,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -112,7 +111,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | PrintDocumentInfo]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | PrintDocumentInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -126,7 +125,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: PrintRequestBody,
 
-) -> Response[AccountProblem | ErrorModel | PrintDocumentInfo]:
+) -> Response[ErrorModel | PrintDocumentInfo]:
     """ Create a print document
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
@@ -141,7 +140,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | PrintDocumentInfo]
+        Response[ErrorModel | PrintDocumentInfo]
      """
 
 
@@ -161,7 +160,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: PrintRequestBody,
 
-) -> AccountProblem | ErrorModel | PrintDocumentInfo | None:
+) -> ErrorModel | PrintDocumentInfo | None:
     """ Create a print document
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
@@ -176,7 +175,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | PrintDocumentInfo
+        ErrorModel | PrintDocumentInfo
      """
 
 
@@ -191,7 +190,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: PrintRequestBody,
 
-) -> Response[AccountProblem | ErrorModel | PrintDocumentInfo]:
+) -> Response[ErrorModel | PrintDocumentInfo]:
     """ Create a print document
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
@@ -206,7 +205,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | PrintDocumentInfo]
+        Response[ErrorModel | PrintDocumentInfo]
      """
 
 
@@ -226,7 +225,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: PrintRequestBody,
 
-) -> AccountProblem | ErrorModel | PrintDocumentInfo | None:
+) -> ErrorModel | PrintDocumentInfo | None:
     """ Create a print document
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
@@ -241,7 +240,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | PrintDocumentInfo
+        ErrorModel | PrintDocumentInfo
      """
 
 

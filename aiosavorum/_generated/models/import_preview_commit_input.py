@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.import_preview_commit_input_on_duplicate import ImportPreviewCommitInputOnDuplicate
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -27,14 +28,14 @@ class ImportPreviewCommitInput:
     """ 
         Attributes:
             item_ids (list[str] | None | Unset):
-            on_duplicate (str | Unset):
+            on_duplicate (ImportPreviewCommitInputOnDuplicate | Unset):
             resolutions (list[ImportPreviewResolutionInput] | None | Unset):
             retain_source_item_ids (list[str] | None | Unset): Uploaded preview item IDs whose original files should be
                 retained with the imported revision
      """
 
     item_ids: list[str] | None | Unset = UNSET
-    on_duplicate: str | Unset = UNSET
+    on_duplicate: ImportPreviewCommitInputOnDuplicate | Unset = UNSET
     resolutions: list[ImportPreviewResolutionInput] | None | Unset = UNSET
     retain_source_item_ids: list[str] | None | Unset = UNSET
 
@@ -54,7 +55,10 @@ class ImportPreviewCommitInput:
         else:
             item_ids = self.item_ids
 
-        on_duplicate = self.on_duplicate
+        on_duplicate: str | Unset = UNSET
+        if not isinstance(self.on_duplicate, Unset):
+            on_duplicate = self.on_duplicate.value
+
 
         resolutions: list[dict[str, Any]] | None | Unset
         if isinstance(self.resolutions, Unset):
@@ -119,7 +123,15 @@ class ImportPreviewCommitInput:
         item_ids = _parse_item_ids(d.pop("item_ids", UNSET))
 
 
-        on_duplicate = d.pop("on_duplicate", UNSET)
+        _on_duplicate = d.pop("on_duplicate", UNSET)
+        on_duplicate: ImportPreviewCommitInputOnDuplicate | Unset
+        if isinstance(_on_duplicate,  Unset):
+            on_duplicate = UNSET
+        else:
+            on_duplicate = ImportPreviewCommitInputOnDuplicate(_on_duplicate)
+
+
+
 
         def _parse_resolutions(data: object) -> list[ImportPreviewResolutionInput] | None | Unset:
             if data is None:

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.lookup_input_body import LookupInputBody
 from ...models.lookup_output_book_selection_summary_body import LookupOutputBookSelectionSummaryBody
@@ -42,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | LookupOutputBookSelectionSummaryBody:
     if response.status_code == 200:
         response_200 = LookupOutputBookSelectionSummaryBody.from_dict(response.json())
 
@@ -58,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -72,7 +71,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | LookupOutputBookSelectionSummaryBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: LookupInputBody,
 
-) -> Response[AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody]:
+) -> Response[ErrorModel | LookupOutputBookSelectionSummaryBody]:
     """ Resolve books selections
 
     Args:
@@ -97,7 +96,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody]
+        Response[ErrorModel | LookupOutputBookSelectionSummaryBody]
      """
 
 
@@ -117,7 +116,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: LookupInputBody,
 
-) -> AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody | None:
+) -> ErrorModel | LookupOutputBookSelectionSummaryBody | None:
     """ Resolve books selections
 
     Args:
@@ -128,7 +127,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody
+        ErrorModel | LookupOutputBookSelectionSummaryBody
      """
 
 
@@ -143,7 +142,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: LookupInputBody,
 
-) -> Response[AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody]:
+) -> Response[ErrorModel | LookupOutputBookSelectionSummaryBody]:
     """ Resolve books selections
 
     Args:
@@ -154,7 +153,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody]
+        Response[ErrorModel | LookupOutputBookSelectionSummaryBody]
      """
 
 
@@ -174,7 +173,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: LookupInputBody,
 
-) -> AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody | None:
+) -> ErrorModel | LookupOutputBookSelectionSummaryBody | None:
     """ Resolve books selections
 
     Args:
@@ -185,7 +184,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | LookupOutputBookSelectionSummaryBody
+        ErrorModel | LookupOutputBookSelectionSummaryBody
      """
 
 

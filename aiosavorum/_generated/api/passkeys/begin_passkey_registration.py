@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.begin_passkey_registration_response_200 import BeginPasskeyRegistrationResponse200
+from ...models.error_model import ErrorModel
 from typing import cast
 
 
@@ -39,7 +39,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | BeginPasskeyRegistrationResponse200:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BeginPasskeyRegistrationResponse200 | ErrorModel:
     if response.status_code == 200:
         response_200 = BeginPasskeyRegistrationResponse200.from_dict(response.json())
 
@@ -48,13 +48,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -62,7 +62,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | BeginPasskeyRegistrationResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BeginPasskeyRegistrationResponse200 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     x_csrf_token: str,
 
-) -> Response[AccountProblem | BeginPasskeyRegistrationResponse200]:
+) -> Response[BeginPasskeyRegistrationResponse200 | ErrorModel]:
     """ Begin passkey registration
 
      Requests a discoverable, user-verified credential. Requires recent authentication. Browser session
@@ -92,7 +92,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | BeginPasskeyRegistrationResponse200]
+        Response[BeginPasskeyRegistrationResponse200 | ErrorModel]
      """
 
 
@@ -112,7 +112,7 @@ def sync(
     client: AuthenticatedClient | Client,
     x_csrf_token: str,
 
-) -> AccountProblem | BeginPasskeyRegistrationResponse200 | None:
+) -> BeginPasskeyRegistrationResponse200 | ErrorModel | None:
     """ Begin passkey registration
 
      Requests a discoverable, user-verified credential. Requires recent authentication. Browser session
@@ -128,7 +128,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | BeginPasskeyRegistrationResponse200
+        BeginPasskeyRegistrationResponse200 | ErrorModel
      """
 
 
@@ -143,7 +143,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     x_csrf_token: str,
 
-) -> Response[AccountProblem | BeginPasskeyRegistrationResponse200]:
+) -> Response[BeginPasskeyRegistrationResponse200 | ErrorModel]:
     """ Begin passkey registration
 
      Requests a discoverable, user-verified credential. Requires recent authentication. Browser session
@@ -159,7 +159,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | BeginPasskeyRegistrationResponse200]
+        Response[BeginPasskeyRegistrationResponse200 | ErrorModel]
      """
 
 
@@ -179,7 +179,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     x_csrf_token: str,
 
-) -> AccountProblem | BeginPasskeyRegistrationResponse200 | None:
+) -> BeginPasskeyRegistrationResponse200 | ErrorModel | None:
     """ Begin passkey registration
 
      Requests a discoverable, user-verified credential. Requires recent authentication. Browser session
@@ -195,7 +195,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | BeginPasskeyRegistrationResponse200
+        BeginPasskeyRegistrationResponse200 | ErrorModel
      """
 
 

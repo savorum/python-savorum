@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.sign_in_methods_response import SignInMethodsResponse
 from typing import cast
 
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | SignInMethodsResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | SignInMethodsResponse:
     if response.status_code == 200:
         response_200 = SignInMethodsResponse.from_dict(response.json())
 
@@ -43,13 +43,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -57,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | SignInMethodsResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | SignInMethodsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,7 +71,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | SignInMethodsResponse]:
+) -> Response[ErrorModel | SignInMethodsResponse]:
     """ List a user's sign-in methods
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -86,7 +86,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | SignInMethodsResponse]
+        Response[ErrorModel | SignInMethodsResponse]
      """
 
 
@@ -106,7 +106,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | SignInMethodsResponse | None:
+) -> ErrorModel | SignInMethodsResponse | None:
     """ List a user's sign-in methods
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -121,7 +121,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | SignInMethodsResponse
+        ErrorModel | SignInMethodsResponse
      """
 
 
@@ -136,7 +136,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | SignInMethodsResponse]:
+) -> Response[ErrorModel | SignInMethodsResponse]:
     """ List a user's sign-in methods
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -151,7 +151,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | SignInMethodsResponse]
+        Response[ErrorModel | SignInMethodsResponse]
      """
 
 
@@ -171,7 +171,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | SignInMethodsResponse | None:
+) -> ErrorModel | SignInMethodsResponse | None:
     """ List a user's sign-in methods
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -186,7 +186,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | SignInMethodsResponse
+        ErrorModel | SignInMethodsResponse
      """
 
 

@@ -25,10 +25,10 @@ T = TypeVar("T", bound="SignInMethodsResponse")
 class SignInMethodsResponse:
     """ 
         Attributes:
-            methods (list[SignInMethod] | None):
+            methods (list[SignInMethod]):
      """
 
-    methods: list[SignInMethod] | None
+    methods: list[SignInMethod]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class SignInMethodsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.sign_in_method import SignInMethod # noqa: PLC0415
-        methods: list[dict[str, Any]] | None
-        if isinstance(self.methods, list):
-            methods = []
-            for methods_type_0_item_data in self.methods:
-                methods_type_0_item = methods_type_0_item_data.to_dict()
-                methods.append(methods_type_0_item)
+        methods = []
+        for methods_item_data in self.methods:
+            methods_item = methods_item_data.to_dict()
+            methods.append(methods_item)
 
 
-        else:
-            methods = self.methods
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class SignInMethodsResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.sign_in_method import SignInMethod # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_methods(data: object) -> list[SignInMethod] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                methods_type_0 = []
-                _methods_type_0 = data
-                for methods_type_0_item_data in (_methods_type_0):
-                    methods_type_0_item = SignInMethod.from_dict(methods_type_0_item_data)
+        methods = []
+        _methods = d.pop("methods")
+        for methods_item_data in (_methods):
+            methods_item = SignInMethod.from_dict(methods_item_data)
 
 
 
-                    methods_type_0.append(methods_type_0_item)
-
-                return methods_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[SignInMethod] | None, data)
-
-        methods = _parse_methods(d.pop("methods"))
+            methods.append(methods_item)
 
 
         sign_in_methods_response = cls(

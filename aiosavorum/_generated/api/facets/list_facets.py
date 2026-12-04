@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.facets_output_body import FacetsOutputBody
 from ...models.list_facets_kind import ListFacetsKind
@@ -49,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | FacetsOutputBody | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | FacetsOutputBody | None:
     if response.status_code == 200:
         response_200 = FacetsOutputBody.from_dict(response.json())
 
@@ -58,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -84,7 +83,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | FacetsOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | FacetsOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,7 +97,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     kind: ListFacetsKind | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | FacetsOutputBody]:
+) -> Response[ErrorModel | FacetsOutputBody]:
     """ List facets
 
     Args:
@@ -109,7 +108,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | FacetsOutputBody]
+        Response[ErrorModel | FacetsOutputBody]
      """
 
 
@@ -129,7 +128,7 @@ def sync(
     client: AuthenticatedClient | Client,
     kind: ListFacetsKind | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | FacetsOutputBody | None:
+) -> ErrorModel | FacetsOutputBody | None:
     """ List facets
 
     Args:
@@ -140,7 +139,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | FacetsOutputBody
+        ErrorModel | FacetsOutputBody
      """
 
 
@@ -155,7 +154,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     kind: ListFacetsKind | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | FacetsOutputBody]:
+) -> Response[ErrorModel | FacetsOutputBody]:
     """ List facets
 
     Args:
@@ -166,7 +165,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | FacetsOutputBody]
+        Response[ErrorModel | FacetsOutputBody]
      """
 
 
@@ -186,7 +185,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     kind: ListFacetsKind | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | FacetsOutputBody | None:
+) -> ErrorModel | FacetsOutputBody | None:
     """ List facets
 
     Args:
@@ -197,7 +196,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | FacetsOutputBody
+        ErrorModel | FacetsOutputBody
      """
 
 

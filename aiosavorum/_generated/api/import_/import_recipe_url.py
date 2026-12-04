@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_output_body import ImportOutputBody
 from ...models.import_url_input import ImportURLInput
@@ -42,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportOutputBody | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportOutputBody | None:
     if response.status_code == 200:
         response_200 = ImportOutputBody.from_dict(response.json())
 
@@ -58,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -105,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -119,7 +118,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ImportURLInput,
 
-) -> Response[AccountProblem | ErrorModel | ImportOutputBody]:
+) -> Response[ErrorModel | ImportOutputBody]:
     """ Import a web page
 
      Fetches a public recipe page under Savorum's outbound policy and extracts its recipe. Structured
@@ -135,7 +134,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportOutputBody]
+        Response[ErrorModel | ImportOutputBody]
      """
 
 
@@ -155,7 +154,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ImportURLInput,
 
-) -> AccountProblem | ErrorModel | ImportOutputBody | None:
+) -> ErrorModel | ImportOutputBody | None:
     """ Import a web page
 
      Fetches a public recipe page under Savorum's outbound policy and extracts its recipe. Structured
@@ -171,7 +170,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportOutputBody
+        ErrorModel | ImportOutputBody
      """
 
 
@@ -186,7 +185,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ImportURLInput,
 
-) -> Response[AccountProblem | ErrorModel | ImportOutputBody]:
+) -> Response[ErrorModel | ImportOutputBody]:
     """ Import a web page
 
      Fetches a public recipe page under Savorum's outbound policy and extracts its recipe. Structured
@@ -202,7 +201,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportOutputBody]
+        Response[ErrorModel | ImportOutputBody]
      """
 
 
@@ -222,7 +221,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ImportURLInput,
 
-) -> AccountProblem | ErrorModel | ImportOutputBody | None:
+) -> ErrorModel | ImportOutputBody | None:
     """ Import a web page
 
      Fetches a public recipe page under Savorum's outbound policy and extracts its recipe. Structured
@@ -238,7 +237,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportOutputBody
+        ErrorModel | ImportOutputBody
      """
 
 

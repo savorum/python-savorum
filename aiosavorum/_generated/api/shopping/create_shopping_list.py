@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.shopping_list import ShoppingList
 from ...models.shopping_list_input import ShoppingListInput
@@ -55,7 +54,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ShoppingList:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ShoppingList:
     if response.status_code == 201:
         response_201 = ShoppingList.from_dict(response.json())
 
@@ -71,7 +70,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -113,7 +112,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ShoppingList]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ShoppingList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -130,7 +129,7 @@ def sync_detailed(
     x_savorum_principal: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ShoppingList]:
+) -> Response[ErrorModel | ShoppingList]:
     """ Create a named shopping list
 
      The client chooses the list ID, so a retry with the same ID and name returns the same list. Creation
@@ -147,7 +146,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ShoppingList]
+        Response[ErrorModel | ShoppingList]
      """
 
 
@@ -173,7 +172,7 @@ def sync(
     x_savorum_principal: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ShoppingList | None:
+) -> ErrorModel | ShoppingList | None:
     """ Create a named shopping list
 
      The client chooses the list ID, so a retry with the same ID and name returns the same list. Creation
@@ -190,7 +189,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ShoppingList
+        ErrorModel | ShoppingList
      """
 
 
@@ -211,7 +210,7 @@ async def asyncio_detailed(
     x_savorum_principal: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ShoppingList]:
+) -> Response[ErrorModel | ShoppingList]:
     """ Create a named shopping list
 
      The client chooses the list ID, so a retry with the same ID and name returns the same list. Creation
@@ -228,7 +227,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ShoppingList]
+        Response[ErrorModel | ShoppingList]
      """
 
 
@@ -254,7 +253,7 @@ async def asyncio(
     x_savorum_principal: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ShoppingList | None:
+) -> ErrorModel | ShoppingList | None:
     """ Create a named shopping list
 
      The client chooses the list ID, so a retry with the same ID and name returns the same list. Creation
@@ -271,7 +270,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ShoppingList
+        ErrorModel | ShoppingList
      """
 
 

@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.member_role import MemberRole
 
 
 
@@ -23,12 +24,12 @@ class Member:
     """ 
         Attributes:
             display_name (str):
-            role (str):
+            role (MemberRole):
             user_id (str):
      """
 
     display_name: str
-    role: str
+    role: MemberRole
     user_id: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -39,7 +40,7 @@ class Member:
     def to_dict(self) -> dict[str, Any]:
         display_name = self.display_name
 
-        role = self.role
+        role = self.role.value
 
         user_id = self.user_id
 
@@ -61,7 +62,10 @@ class Member:
         d = dict(src_dict)
         display_name = d.pop("display_name")
 
-        role = d.pop("role")
+        role = MemberRole(d.pop("role"))
+
+
+
 
         user_id = d.pop("user_id")
 

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.shopping_activity_output_body import ShoppingActivityOutputBody
 from ...types import UNSET, Unset
@@ -58,7 +57,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ShoppingActivityOutputBody:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ShoppingActivityOutputBody:
     if response.status_code == 200:
         response_200 = ShoppingActivityOutputBody.from_dict(response.json())
 
@@ -67,7 +66,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -81,7 +80,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ShoppingActivityOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ShoppingActivityOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -99,7 +98,7 @@ def sync_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ShoppingActivityOutputBody]:
+) -> Response[ErrorModel | ShoppingActivityOutputBody]:
     """ List shopping list activity
 
     Args:
@@ -114,7 +113,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ShoppingActivityOutputBody]
+        Response[ErrorModel | ShoppingActivityOutputBody]
      """
 
 
@@ -142,7 +141,7 @@ def sync(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ShoppingActivityOutputBody | None:
+) -> ErrorModel | ShoppingActivityOutputBody | None:
     """ List shopping list activity
 
     Args:
@@ -157,7 +156,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ShoppingActivityOutputBody
+        ErrorModel | ShoppingActivityOutputBody
      """
 
 
@@ -180,7 +179,7 @@ async def asyncio_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ShoppingActivityOutputBody]:
+) -> Response[ErrorModel | ShoppingActivityOutputBody]:
     """ List shopping list activity
 
     Args:
@@ -195,7 +194,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ShoppingActivityOutputBody]
+        Response[ErrorModel | ShoppingActivityOutputBody]
      """
 
 
@@ -223,7 +222,7 @@ async def asyncio(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ShoppingActivityOutputBody | None:
+) -> ErrorModel | ShoppingActivityOutputBody | None:
     """ List shopping list activity
 
     Args:
@@ -238,7 +237,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ShoppingActivityOutputBody
+        ErrorModel | ShoppingActivityOutputBody
      """
 
 

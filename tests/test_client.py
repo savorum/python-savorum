@@ -517,7 +517,7 @@ async def test_meal_calendar_and_shopping_edits(seen_requests: list[httpx2.Reque
         "limit": "1",
         "offset": "0",
     }
-    items = models.CreateGroceryItemsRequest(items=[models.Addition(id="a", name="Milk")])
+    items = models.CreateGroceryItemsRequest(items=[models.GroceryAddition(id="a", name="Milk")])
     added = await client.create_grocery_items("list-1", items, idempotency_key="add-milk")
     assert seen_requests[1].headers["idempotency-key"] == "add-milk"
     change = models.ShoppingChange(

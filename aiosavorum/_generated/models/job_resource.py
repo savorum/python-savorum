@@ -9,6 +9,8 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
+from typing import cast
+import datetime
 
 
 
@@ -23,7 +25,7 @@ T = TypeVar("T", bound="JobResource")
 class JobResource:
     """ 
         Attributes:
-            created_at (str):
+            created_at (datetime.datetime):
             finished (int):
             id (str):
             kind (str):
@@ -32,11 +34,11 @@ class JobResource:
             total (int):
             code (str | Unset):
             download_url (str | Unset):
-            expires_at (str | Unset):
+            expires_at (datetime.datetime | Unset):
             import_job_id (str | Unset):
      """
 
-    created_at: str
+    created_at: datetime.datetime
     finished: int
     id: str
     kind: str
@@ -45,7 +47,7 @@ class JobResource:
     total: int
     code: str | Unset = UNSET
     download_url: str | Unset = UNSET
-    expires_at: str | Unset = UNSET
+    expires_at: datetime.datetime | Unset = UNSET
     import_job_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -54,7 +56,7 @@ class JobResource:
 
 
     def to_dict(self) -> dict[str, Any]:
-        created_at = self.created_at
+        created_at = self.created_at.isoformat()
 
         finished = self.finished
 
@@ -72,7 +74,9 @@ class JobResource:
 
         download_url = self.download_url
 
-        expires_at = self.expires_at
+        expires_at: str | Unset = UNSET
+        if not isinstance(self.expires_at, Unset):
+            expires_at = self.expires_at.isoformat()
 
         import_job_id = self.import_job_id
 
@@ -104,7 +108,10 @@ class JobResource:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        created_at = d.pop("created_at")
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+
+
+
 
         finished = d.pop("finished")
 
@@ -122,7 +129,15 @@ class JobResource:
 
         download_url = d.pop("download_url", UNSET)
 
-        expires_at = d.pop("expires_at", UNSET)
+        _expires_at = d.pop("expires_at", UNSET)
+        expires_at: datetime.datetime | Unset
+        if isinstance(_expires_at,  Unset):
+            expires_at = UNSET
+        else:
+            expires_at = datetime.datetime.fromisoformat(_expires_at)
+
+
+
 
         import_job_id = d.pop("import_job_id", UNSET)
 

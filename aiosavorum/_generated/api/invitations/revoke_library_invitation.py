@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.revoked_response import RevokedResponse
 from typing import cast
 
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | RevokedResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | RevokedResponse:
     if response.status_code == 200:
         response_200 = RevokedResponse.from_dict(response.json())
 
@@ -43,13 +43,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -57,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | RevokedResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | RevokedResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,7 +71,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | RevokedResponse]:
+) -> Response[ErrorModel | RevokedResponse]:
     """ Revoke an invitation
 
      A revoked link cannot be reused. Browser session and CSRF protection are required for mutations,
@@ -86,7 +86,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | RevokedResponse]
+        Response[ErrorModel | RevokedResponse]
      """
 
 
@@ -106,7 +106,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | RevokedResponse | None:
+) -> ErrorModel | RevokedResponse | None:
     """ Revoke an invitation
 
      A revoked link cannot be reused. Browser session and CSRF protection are required for mutations,
@@ -121,7 +121,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | RevokedResponse
+        ErrorModel | RevokedResponse
      """
 
 
@@ -136,7 +136,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | RevokedResponse]:
+) -> Response[ErrorModel | RevokedResponse]:
     """ Revoke an invitation
 
      A revoked link cannot be reused. Browser session and CSRF protection are required for mutations,
@@ -151,7 +151,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | RevokedResponse]
+        Response[ErrorModel | RevokedResponse]
      """
 
 
@@ -171,7 +171,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | RevokedResponse | None:
+) -> ErrorModel | RevokedResponse | None:
     """ Revoke an invitation
 
      A revoked link cannot be reused. Browser session and CSRF protection are required for mutations,
@@ -186,7 +186,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | RevokedResponse
+        ErrorModel | RevokedResponse
      """
 
 

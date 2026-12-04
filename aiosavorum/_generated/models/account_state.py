@@ -29,7 +29,7 @@ class AccountState:
             active_library_id (str):
             auth_enabled (bool):
             csrf_token (str):
-            libraries (list[Library] | None):
+            libraries (list[Library]):
             passkeys_available (bool):
             recovery_authenticated (bool):
             user (AccountStateUserType0 | None):
@@ -38,7 +38,7 @@ class AccountState:
     active_library_id: str
     auth_enabled: bool
     csrf_token: str
-    libraries: list[Library] | None
+    libraries: list[Library]
     passkeys_available: bool
     recovery_authenticated: bool
     user: AccountStateUserType0 | None
@@ -57,16 +57,12 @@ class AccountState:
 
         csrf_token = self.csrf_token
 
-        libraries: list[dict[str, Any]] | None
-        if isinstance(self.libraries, list):
-            libraries = []
-            for libraries_type_0_item_data in self.libraries:
-                libraries_type_0_item = libraries_type_0_item_data.to_dict()
-                libraries.append(libraries_type_0_item)
+        libraries = []
+        for libraries_item_data in self.libraries:
+            libraries_item = libraries_item_data.to_dict()
+            libraries.append(libraries_item)
 
 
-        else:
-            libraries = self.libraries
 
         passkeys_available = self.passkeys_available
 
@@ -106,27 +102,14 @@ class AccountState:
 
         csrf_token = d.pop("csrf_token")
 
-        def _parse_libraries(data: object) -> list[Library] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                libraries_type_0 = []
-                _libraries_type_0 = data
-                for libraries_type_0_item_data in (_libraries_type_0):
-                    libraries_type_0_item = Library.from_dict(libraries_type_0_item_data)
+        libraries = []
+        _libraries = d.pop("libraries")
+        for libraries_item_data in (_libraries):
+            libraries_item = Library.from_dict(libraries_item_data)
 
 
 
-                    libraries_type_0.append(libraries_type_0_item)
-
-                return libraries_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Library] | None, data)
-
-        libraries = _parse_libraries(d.pop("libraries"))
+            libraries.append(libraries_item)
 
 
         passkeys_available = d.pop("passkeys_available")

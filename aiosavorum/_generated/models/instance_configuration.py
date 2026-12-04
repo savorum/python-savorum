@@ -13,9 +13,9 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.instance_configuration_capabilities_struct import InstanceConfigurationCapabilitiesStruct
-  from ..models.instance_configuration_import_policy_struct import InstanceConfigurationImportPolicyStruct
-  from ..models.instance_configuration_print_defaults_struct import InstanceConfigurationPrintDefaultsStruct
+  from ..models.instance_configuration_capabilities import InstanceConfigurationCapabilities
+  from ..models.instance_configuration_import_policy import InstanceConfigurationImportPolicy
+  from ..models.instance_configuration_print_defaults import InstanceConfigurationPrintDefaults
 
 
 
@@ -29,21 +29,21 @@ T = TypeVar("T", bound="InstanceConfiguration")
 class InstanceConfiguration:
     """ 
         Attributes:
-            capabilities (InstanceConfigurationCapabilitiesStruct):
+            capabilities (InstanceConfigurationCapabilities):
             default_locale (str):
             default_measurement (InstanceConfigurationDefaultMeasurement):
             display_name (str):
-            import_policy (InstanceConfigurationImportPolicyStruct):
-            print_defaults (InstanceConfigurationPrintDefaultsStruct):
+            import_policy (InstanceConfigurationImportPolicy):
+            print_defaults (InstanceConfigurationPrintDefaults):
             public_url (str | Unset):
      """
 
-    capabilities: InstanceConfigurationCapabilitiesStruct
+    capabilities: InstanceConfigurationCapabilities
     default_locale: str
     default_measurement: InstanceConfigurationDefaultMeasurement
     display_name: str
-    import_policy: InstanceConfigurationImportPolicyStruct
-    print_defaults: InstanceConfigurationPrintDefaultsStruct
+    import_policy: InstanceConfigurationImportPolicy
+    print_defaults: InstanceConfigurationPrintDefaults
     public_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,9 +52,9 @@ class InstanceConfiguration:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.instance_configuration_capabilities_struct import InstanceConfigurationCapabilitiesStruct # noqa: PLC0415
-        from ..models.instance_configuration_import_policy_struct import InstanceConfigurationImportPolicyStruct # noqa: PLC0415
-        from ..models.instance_configuration_print_defaults_struct import InstanceConfigurationPrintDefaultsStruct # noqa: PLC0415
+        from ..models.instance_configuration_capabilities import InstanceConfigurationCapabilities # noqa: PLC0415
+        from ..models.instance_configuration_import_policy import InstanceConfigurationImportPolicy # noqa: PLC0415
+        from ..models.instance_configuration_print_defaults import InstanceConfigurationPrintDefaults # noqa: PLC0415
         capabilities = self.capabilities.to_dict()
 
         default_locale = self.default_locale
@@ -89,11 +89,11 @@ class InstanceConfiguration:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.instance_configuration_capabilities_struct import InstanceConfigurationCapabilitiesStruct # noqa: PLC0415
-        from ..models.instance_configuration_import_policy_struct import InstanceConfigurationImportPolicyStruct # noqa: PLC0415
-        from ..models.instance_configuration_print_defaults_struct import InstanceConfigurationPrintDefaultsStruct # noqa: PLC0415
+        from ..models.instance_configuration_capabilities import InstanceConfigurationCapabilities # noqa: PLC0415
+        from ..models.instance_configuration_import_policy import InstanceConfigurationImportPolicy # noqa: PLC0415
+        from ..models.instance_configuration_print_defaults import InstanceConfigurationPrintDefaults # noqa: PLC0415
         d = dict(src_dict)
-        capabilities = InstanceConfigurationCapabilitiesStruct.from_dict(d.pop("capabilities"))
+        capabilities = InstanceConfigurationCapabilities.from_dict(d.pop("capabilities"))
 
 
 
@@ -107,12 +107,12 @@ class InstanceConfiguration:
 
         display_name = d.pop("display_name")
 
-        import_policy = InstanceConfigurationImportPolicyStruct.from_dict(d.pop("import_policy"))
+        import_policy = InstanceConfigurationImportPolicy.from_dict(d.pop("import_policy"))
 
 
 
 
-        print_defaults = InstanceConfigurationPrintDefaultsStruct.from_dict(d.pop("print_defaults"))
+        print_defaults = InstanceConfigurationPrintDefaults.from_dict(d.pop("print_defaults"))
 
 
 

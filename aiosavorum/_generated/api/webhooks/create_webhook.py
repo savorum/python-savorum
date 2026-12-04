@@ -8,10 +8,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
-from ...models.grant import Grant
-from ...models.input_ import Input
+from ...models.webhook_grant import WebhookGrant
+from ...models.webhook_subscription_input import WebhookSubscriptionInput
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -19,7 +18,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
-    body: Input,
+    body: WebhookSubscriptionInput,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -47,9 +46,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | Grant:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | WebhookGrant:
     if response.status_code == 201:
-        response_201 = Grant.from_dict(response.json())
+        response_201 = WebhookGrant.from_dict(response.json())
 
 
 
@@ -63,7 +62,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -105,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | Grant]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | WebhookGrant]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -117,10 +116,10 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Grant]:
+) -> Response[ErrorModel | WebhookGrant]:
     """ Create library webhook
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -143,14 +142,14 @@ def sync_detailed(
 
     Args:
         idempotency_key (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Grant]
+        Response[ErrorModel | WebhookGrant]
      """
 
 
@@ -169,10 +168,10 @@ idempotency_key=idempotency_key,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Grant | None:
+) -> ErrorModel | WebhookGrant | None:
     """ Create library webhook
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -195,14 +194,14 @@ def sync(
 
     Args:
         idempotency_key (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Grant
+        ErrorModel | WebhookGrant
      """
 
 
@@ -216,10 +215,10 @@ idempotency_key=idempotency_key,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Grant]:
+) -> Response[ErrorModel | WebhookGrant]:
     """ Create library webhook
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -242,14 +241,14 @@ async def asyncio_detailed(
 
     Args:
         idempotency_key (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Grant]
+        Response[ErrorModel | WebhookGrant]
      """
 
 
@@ -268,10 +267,10 @@ idempotency_key=idempotency_key,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Grant | None:
+) -> ErrorModel | WebhookGrant | None:
     """ Create library webhook
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -294,14 +293,14 @@ async def asyncio(
 
     Args:
         idempotency_key (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Grant
+        ErrorModel | WebhookGrant
      """
 
 

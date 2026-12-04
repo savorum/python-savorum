@@ -28,12 +28,12 @@ class NutritionStatement:
     """ 
         Attributes:
             basis (NutritionBasis):
-            nutrients (list[Nutrient] | None):
+            nutrients (list[Nutrient]):
             note (str | Unset): Authored qualification of the whole statement
      """
 
     basis: NutritionBasis
-    nutrients: list[Nutrient] | None
+    nutrients: list[Nutrient]
     note: str | Unset = UNSET
 
 
@@ -45,16 +45,12 @@ class NutritionStatement:
         from ..models.nutrition_basis import NutritionBasis # noqa: PLC0415
         basis = self.basis.to_dict()
 
-        nutrients: list[dict[str, Any]] | None
-        if isinstance(self.nutrients, list):
-            nutrients = []
-            for nutrients_type_0_item_data in self.nutrients:
-                nutrients_type_0_item = nutrients_type_0_item_data.to_dict()
-                nutrients.append(nutrients_type_0_item)
+        nutrients = []
+        for nutrients_item_data in self.nutrients:
+            nutrients_item = nutrients_item_data.to_dict()
+            nutrients.append(nutrients_item)
 
 
-        else:
-            nutrients = self.nutrients
 
         note = self.note
 
@@ -82,27 +78,14 @@ class NutritionStatement:
 
 
 
-        def _parse_nutrients(data: object) -> list[Nutrient] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                nutrients_type_0 = []
-                _nutrients_type_0 = data
-                for nutrients_type_0_item_data in (_nutrients_type_0):
-                    nutrients_type_0_item = Nutrient.from_dict(nutrients_type_0_item_data)
+        nutrients = []
+        _nutrients = d.pop("nutrients")
+        for nutrients_item_data in (_nutrients):
+            nutrients_item = Nutrient.from_dict(nutrients_item_data)
 
 
 
-                    nutrients_type_0.append(nutrients_type_0_item)
-
-                return nutrients_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Nutrient] | None, data)
-
-        nutrients = _parse_nutrients(d.pop("nutrients"))
+            nutrients.append(nutrients_item)
 
 
         note = d.pop("note", UNSET)

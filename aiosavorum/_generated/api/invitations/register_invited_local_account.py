@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.invitation_register_request import InvitationRegisterRequest
 from ...models.login_response import LoginResponse
@@ -45,7 +44,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | LoginResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | LoginResponse:
     if response.status_code == 200:
         response_200 = LoginResponse.from_dict(response.json())
 
@@ -61,13 +60,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -75,7 +74,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | LoginResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | LoginResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -90,7 +89,7 @@ def sync_detailed(
     body: InvitationRegisterRequest,
     origin: str,
 
-) -> Response[AccountProblem | ErrorModel | LoginResponse]:
+) -> Response[ErrorModel | LoginResponse]:
     """ Register from an invitation
 
      Creates the account and consumes the invitation in one transaction. Browser session and CSRF
@@ -106,7 +105,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | LoginResponse]
+        Response[ErrorModel | LoginResponse]
      """
 
 
@@ -128,7 +127,7 @@ def sync(
     body: InvitationRegisterRequest,
     origin: str,
 
-) -> AccountProblem | ErrorModel | LoginResponse | None:
+) -> ErrorModel | LoginResponse | None:
     """ Register from an invitation
 
      Creates the account and consumes the invitation in one transaction. Browser session and CSRF
@@ -144,7 +143,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | LoginResponse
+        ErrorModel | LoginResponse
      """
 
 
@@ -161,7 +160,7 @@ async def asyncio_detailed(
     body: InvitationRegisterRequest,
     origin: str,
 
-) -> Response[AccountProblem | ErrorModel | LoginResponse]:
+) -> Response[ErrorModel | LoginResponse]:
     """ Register from an invitation
 
      Creates the account and consumes the invitation in one transaction. Browser session and CSRF
@@ -177,7 +176,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | LoginResponse]
+        Response[ErrorModel | LoginResponse]
      """
 
 
@@ -199,7 +198,7 @@ async def asyncio(
     body: InvitationRegisterRequest,
     origin: str,
 
-) -> AccountProblem | ErrorModel | LoginResponse | None:
+) -> ErrorModel | LoginResponse | None:
     """ Register from an invitation
 
      Creates the account and consumes the invitation in one transaction. Browser session and CSRF
@@ -215,7 +214,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | LoginResponse
+        ErrorModel | LoginResponse
      """
 
 

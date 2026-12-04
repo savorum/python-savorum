@@ -11,12 +11,7 @@ from ... import errors
 from ...models.begin_provider_login_body import BeginProviderLoginBody
 from ...models.begin_provider_login_response_200_type_0 import BeginProviderLoginResponse200Type0
 from ...models.begin_provider_login_response_200_type_1 import BeginProviderLoginResponse200Type1
-from ...models.begin_provider_login_response_400 import BeginProviderLoginResponse400
-from ...models.begin_provider_login_response_401 import BeginProviderLoginResponse401
-from ...models.begin_provider_login_response_403 import BeginProviderLoginResponse403
-from ...models.begin_provider_login_response_404 import BeginProviderLoginResponse404
-from ...models.begin_provider_login_response_429 import BeginProviderLoginResponse429
-from ...models.begin_provider_login_response_500 import BeginProviderLoginResponse500
+from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -56,7 +51,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel | None:
     if response.status_code == 200:
         def _parse_response_200(data: object) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1:
             try:
@@ -82,42 +77,42 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 400:
-        response_400 = BeginProviderLoginResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = BeginProviderLoginResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = BeginProviderLoginResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = BeginProviderLoginResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = BeginProviderLoginResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = BeginProviderLoginResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -129,7 +124,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -146,7 +141,7 @@ def sync_detailed(
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500]:
+) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -163,7 +158,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500]
+        Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]
      """
 
 
@@ -189,7 +184,7 @@ def sync(
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500 | None:
+) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel | None:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -206,7 +201,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500
+        BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel
      """
 
 
@@ -227,7 +222,7 @@ async def asyncio_detailed(
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500]:
+) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -244,7 +239,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500]
+        Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]
      """
 
 
@@ -270,7 +265,7 @@ async def asyncio(
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500 | None:
+) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel | None:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -287,7 +282,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | BeginProviderLoginResponse400 | BeginProviderLoginResponse401 | BeginProviderLoginResponse403 | BeginProviderLoginResponse404 | BeginProviderLoginResponse429 | BeginProviderLoginResponse500
+        BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel
      """
 
 

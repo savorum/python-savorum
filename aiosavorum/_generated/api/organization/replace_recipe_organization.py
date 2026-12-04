@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.organization_input import OrganizationInput
 from ...models.recipe_organization import RecipeOrganization
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | RecipeOrganization | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | RecipeOrganization | None:
     if response.status_code == 200:
         response_200 = RecipeOrganization.from_dict(response.json())
 
@@ -64,7 +63,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -118,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | RecipeOrganization]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | RecipeOrganization]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +133,7 @@ def sync_detailed(
     body: OrganizationInput,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | RecipeOrganization]:
+) -> Response[ErrorModel | RecipeOrganization]:
     """ Replace recipe organization
 
      Replaces tags, categories, personal state, and provenance, and applies any named book membership
@@ -150,7 +149,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | RecipeOrganization]
+        Response[ErrorModel | RecipeOrganization]
      """
 
 
@@ -174,7 +173,7 @@ def sync(
     body: OrganizationInput,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | RecipeOrganization | None:
+) -> ErrorModel | RecipeOrganization | None:
     """ Replace recipe organization
 
      Replaces tags, categories, personal state, and provenance, and applies any named book membership
@@ -190,7 +189,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | RecipeOrganization
+        ErrorModel | RecipeOrganization
      """
 
 
@@ -209,7 +208,7 @@ async def asyncio_detailed(
     body: OrganizationInput,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | RecipeOrganization]:
+) -> Response[ErrorModel | RecipeOrganization]:
     """ Replace recipe organization
 
      Replaces tags, categories, personal state, and provenance, and applies any named book membership
@@ -225,7 +224,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | RecipeOrganization]
+        Response[ErrorModel | RecipeOrganization]
      """
 
 
@@ -249,7 +248,7 @@ async def asyncio(
     body: OrganizationInput,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | RecipeOrganization | None:
+) -> ErrorModel | RecipeOrganization | None:
     """ Replace recipe organization
 
      Replaces tags, categories, personal state, and provenance, and applies any named book membership
@@ -265,7 +264,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | RecipeOrganization
+        ErrorModel | RecipeOrganization
      """
 
 

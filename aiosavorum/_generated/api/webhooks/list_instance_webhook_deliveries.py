@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
-from ...models.delivery import Delivery
 from ...models.error_model import ErrorModel
+from ...models.webhook_delivery import WebhookDelivery
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -48,9 +47,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | list[Delivery] | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | list[WebhookDelivery] | None:
     if response.status_code == 200:
-        def _parse_response_200(data: object) -> list[Delivery] | None:
+        def _parse_response_200(data: object) -> list[WebhookDelivery] | None:
             if data is None:
                 return data
             try:
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
                 response_200_type_0 = []
                 _response_200_type_0 = data
                 for response_200_type_0_item_data in (_response_200_type_0):
-                    response_200_type_0_item = Delivery.from_dict(response_200_type_0_item_data)
+                    response_200_type_0_item = WebhookDelivery.from_dict(response_200_type_0_item_data)
 
 
 
@@ -68,14 +67,14 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
                 return response_200_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[Delivery] | None, data)
+            return cast(list[WebhookDelivery] | None, data)
 
         response_200 = _parse_response_200(response.json())
 
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -89,7 +88,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | list[Delivery] | None]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | list[WebhookDelivery] | None]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,7 +104,7 @@ def sync_detailed(
     offset: int | Unset = 0,
     limit: int | Unset = 25,
 
-) -> Response[AccountProblem | ErrorModel | list[Delivery] | None]:
+) -> Response[ErrorModel | list[WebhookDelivery] | None]:
     """ List instance deliveries
 
     Args:
@@ -118,7 +117,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | list[Delivery] | None]
+        Response[ErrorModel | list[WebhookDelivery] | None]
      """
 
 
@@ -142,7 +141,7 @@ def sync(
     offset: int | Unset = 0,
     limit: int | Unset = 25,
 
-) -> AccountProblem | ErrorModel | list[Delivery] | None | None:
+) -> ErrorModel | list[WebhookDelivery] | None | None:
     """ List instance deliveries
 
     Args:
@@ -155,7 +154,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | list[Delivery] | None
+        ErrorModel | list[WebhookDelivery] | None
      """
 
 
@@ -174,7 +173,7 @@ async def asyncio_detailed(
     offset: int | Unset = 0,
     limit: int | Unset = 25,
 
-) -> Response[AccountProblem | ErrorModel | list[Delivery] | None]:
+) -> Response[ErrorModel | list[WebhookDelivery] | None]:
     """ List instance deliveries
 
     Args:
@@ -187,7 +186,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | list[Delivery] | None]
+        Response[ErrorModel | list[WebhookDelivery] | None]
      """
 
 
@@ -211,7 +210,7 @@ async def asyncio(
     offset: int | Unset = 0,
     limit: int | Unset = 25,
 
-) -> AccountProblem | ErrorModel | list[Delivery] | None | None:
+) -> ErrorModel | list[WebhookDelivery] | None | None:
     """ List instance deliveries
 
     Args:
@@ -224,7 +223,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | list[Delivery] | None
+        ErrorModel | list[WebhookDelivery] | None
      """
 
 

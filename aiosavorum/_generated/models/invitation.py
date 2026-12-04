@@ -8,7 +8,9 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.invitation_role import InvitationRole
 from typing import cast
+import datetime
 
 
 
@@ -23,26 +25,26 @@ T = TypeVar("T", bound="Invitation")
 class Invitation:
     """ 
         Attributes:
-            accepted_at (int | None):
-            created_at (int):
+            accepted_at (datetime.datetime | None):
+            created_at (datetime.datetime):
             creator (str):
-            expires_at (int):
+            expires_at (datetime.datetime):
             hint (str):
             id (str):
             library_id (str):
-            revoked_at (int | None):
-            role (str):
+            revoked_at (datetime.datetime | None):
+            role (InvitationRole):
      """
 
-    accepted_at: int | None
-    created_at: int
+    accepted_at: datetime.datetime | None
+    created_at: datetime.datetime
     creator: str
-    expires_at: int
+    expires_at: datetime.datetime
     hint: str
     id: str
     library_id: str
-    revoked_at: int | None
-    role: str
+    revoked_at: datetime.datetime | None
+    role: InvitationRole
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -50,14 +52,17 @@ class Invitation:
 
 
     def to_dict(self) -> dict[str, Any]:
-        accepted_at: int | None
-        accepted_at = self.accepted_at
+        accepted_at: None | str
+        if isinstance(self.accepted_at, datetime.datetime):
+            accepted_at = self.accepted_at.isoformat()
+        else:
+            accepted_at = self.accepted_at
 
-        created_at = self.created_at
+        created_at = self.created_at.isoformat()
 
         creator = self.creator
 
-        expires_at = self.expires_at
+        expires_at = self.expires_at.isoformat()
 
         hint = self.hint
 
@@ -65,10 +70,13 @@ class Invitation:
 
         library_id = self.library_id
 
-        revoked_at: int | None
-        revoked_at = self.revoked_at
+        revoked_at: None | str
+        if isinstance(self.revoked_at, datetime.datetime):
+            revoked_at = self.revoked_at.isoformat()
+        else:
+            revoked_at = self.revoked_at
 
-        role = self.role
+        role = self.role.value
 
 
         field_dict: dict[str, Any] = {}
@@ -92,19 +100,35 @@ class Invitation:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_accepted_at(data: object) -> int | None:
+        def _parse_accepted_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
-            return cast(int | None, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                accepted_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return accepted_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
 
         accepted_at = _parse_accepted_at(d.pop("accepted_at"))
 
 
-        created_at = d.pop("created_at")
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+
+
+
 
         creator = d.pop("creator")
 
-        expires_at = d.pop("expires_at")
+        expires_at = datetime.datetime.fromisoformat(d.pop("expires_at"))
+
+
+
 
         hint = d.pop("hint")
 
@@ -112,15 +136,28 @@ class Invitation:
 
         library_id = d.pop("library_id")
 
-        def _parse_revoked_at(data: object) -> int | None:
+        def _parse_revoked_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
-            return cast(int | None, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                revoked_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return revoked_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
 
         revoked_at = _parse_revoked_at(d.pop("revoked_at"))
 
 
-        role = d.pop("role")
+        role = InvitationRole(d.pop("role"))
+
+
+
 
         invitation = cls(
             accepted_at=accepted_at,

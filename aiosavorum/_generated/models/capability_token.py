@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
 from typing import cast
+import datetime
 
 
 
@@ -26,12 +27,12 @@ class CapabilityToken:
         Attributes:
             libraries (list[str] | None): Library IDs the token is limited to; empty means every library its owner can reach
             scopes (list[str] | None):
-            expires_at (int | Unset): Unix time the token expires; absent when it does not expire
+            expires_at (datetime.datetime | Unset): Expiry of the token; omitted when it does not expire
      """
 
     libraries: list[str] | None
     scopes: list[str] | None
-    expires_at: int | Unset = UNSET
+    expires_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -55,7 +56,9 @@ class CapabilityToken:
         else:
             scopes = self.scopes
 
-        expires_at = self.expires_at
+        expires_at: str | Unset = UNSET
+        if not isinstance(self.expires_at, Unset):
+            expires_at = self.expires_at.isoformat()
 
 
         field_dict: dict[str, Any] = {}
@@ -106,7 +109,15 @@ class CapabilityToken:
         scopes = _parse_scopes(d.pop("scopes"))
 
 
-        expires_at = d.pop("expires_at", UNSET)
+        _expires_at = d.pop("expires_at", UNSET)
+        expires_at: datetime.datetime | Unset
+        if isinstance(_expires_at,  Unset):
+            expires_at = UNSET
+        else:
+            expires_at = datetime.datetime.fromisoformat(_expires_at)
+
+
+
 
         capability_token = cls(
             libraries=libraries,

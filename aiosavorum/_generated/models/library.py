@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.library_role import LibraryRole
 
 
 
@@ -24,12 +25,12 @@ class Library:
         Attributes:
             id (str):
             name (str):
-            role (str):
+            role (LibraryRole):
      """
 
     id: str
     name: str
-    role: str
+    role: LibraryRole
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -41,7 +42,7 @@ class Library:
 
         name = self.name
 
-        role = self.role
+        role = self.role.value
 
 
         field_dict: dict[str, Any] = {}
@@ -63,7 +64,10 @@ class Library:
 
         name = d.pop("name")
 
-        role = d.pop("role")
+        role = LibraryRole(d.pop("role"))
+
+
+
 
         library = cls(
             id=id,

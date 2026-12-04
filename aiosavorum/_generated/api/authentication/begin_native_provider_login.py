@@ -9,12 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.begin_native_provider_login_code_challenge_method import BeginNativeProviderLoginCodeChallengeMethod
-from ...models.begin_native_provider_login_response_400 import BeginNativeProviderLoginResponse400
-from ...models.begin_native_provider_login_response_401 import BeginNativeProviderLoginResponse401
-from ...models.begin_native_provider_login_response_403 import BeginNativeProviderLoginResponse403
-from ...models.begin_native_provider_login_response_404 import BeginNativeProviderLoginResponse404
-from ...models.begin_native_provider_login_response_429 import BeginNativeProviderLoginResponse429
-from ...models.begin_native_provider_login_response_500 import BeginNativeProviderLoginResponse500
+from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -62,48 +57,48 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorModel | None:
     if response.status_code == 303:
         response_303 = cast(Any, None)
         return response_303
 
     if response.status_code == 400:
-        response_400 = BeginNativeProviderLoginResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = BeginNativeProviderLoginResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = BeginNativeProviderLoginResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = BeginNativeProviderLoginResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = BeginNativeProviderLoginResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = BeginNativeProviderLoginResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -115,7 +110,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +129,7 @@ def sync_detailed(
     code_challenge_method: BeginNativeProviderLoginCodeChallengeMethod,
     link_ticket: str | Unset = UNSET,
 
-) -> Response[Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500]:
+) -> Response[Any | ErrorModel]:
     """ Begin a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -153,7 +148,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500]
+        Response[Any | ErrorModel]
      """
 
 
@@ -183,7 +178,7 @@ def sync(
     code_challenge_method: BeginNativeProviderLoginCodeChallengeMethod,
     link_ticket: str | Unset = UNSET,
 
-) -> Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500 | None:
+) -> Any | ErrorModel | None:
     """ Begin a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -202,7 +197,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500
+        Any | ErrorModel
      """
 
 
@@ -227,7 +222,7 @@ async def asyncio_detailed(
     code_challenge_method: BeginNativeProviderLoginCodeChallengeMethod,
     link_ticket: str | Unset = UNSET,
 
-) -> Response[Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500]:
+) -> Response[Any | ErrorModel]:
     """ Begin a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -246,7 +241,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500]
+        Response[Any | ErrorModel]
      """
 
 
@@ -276,7 +271,7 @@ async def asyncio(
     code_challenge_method: BeginNativeProviderLoginCodeChallengeMethod,
     link_ticket: str | Unset = UNSET,
 
-) -> Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500 | None:
+) -> Any | ErrorModel | None:
     """ Begin a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -295,7 +290,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BeginNativeProviderLoginResponse400 | BeginNativeProviderLoginResponse401 | BeginNativeProviderLoginResponse403 | BeginNativeProviderLoginResponse404 | BeginNativeProviderLoginResponse429 | BeginNativeProviderLoginResponse500
+        Any | ErrorModel
      """
 
 

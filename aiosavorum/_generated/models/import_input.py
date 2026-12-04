@@ -12,6 +12,8 @@ from ..models.import_input_on_duplicate import ImportInputOnDuplicate
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.import_input_recipes_item import ImportInputRecipesItem
 
 
 
@@ -25,12 +27,12 @@ T = TypeVar("T", bound="ImportInput")
 class ImportInput:
     """ 
         Attributes:
-            recipes (list[Any] | None): SREF recipe documents, each carrying its own sref version member
+            recipes (list[ImportInputRecipesItem]): SREF recipe documents, each carrying its own sref version member
             on_duplicate (ImportInputOnDuplicate | Unset): Defaults to reject, which changes nothing and reports what was
                 already here
      """
 
-    recipes: list[Any] | None
+    recipes: list[ImportInputRecipesItem]
     on_duplicate: ImportInputOnDuplicate | Unset = UNSET
 
 
@@ -38,13 +40,13 @@ class ImportInput:
 
 
     def to_dict(self) -> dict[str, Any]:
-        recipes: list[Any] | None
-        if isinstance(self.recipes, list):
-            recipes = self.recipes
+        from ..models.import_input_recipes_item import ImportInputRecipesItem # noqa: PLC0415
+        recipes = []
+        for recipes_item_data in self.recipes:
+            recipes_item = recipes_item_data.to_dict()
+            recipes.append(recipes_item)
 
 
-        else:
-            recipes = self.recipes
 
         on_duplicate: str | Unset = UNSET
         if not isinstance(self.on_duplicate, Unset):
@@ -66,21 +68,16 @@ class ImportInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.import_input_recipes_item import ImportInputRecipesItem # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_recipes(data: object) -> list[Any] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                recipes_type_0 = cast(list[Any], data)
+        recipes = []
+        _recipes = d.pop("recipes")
+        for recipes_item_data in (_recipes):
+            recipes_item = ImportInputRecipesItem.from_dict(recipes_item_data)
 
-                return recipes_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Any] | None, data)
 
-        recipes = _parse_recipes(d.pop("recipes"))
+
+            recipes.append(recipes_item)
 
 
         _on_duplicate = d.pop("on_duplicate", UNSET)

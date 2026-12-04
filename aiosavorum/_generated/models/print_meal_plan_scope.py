@@ -9,6 +9,8 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
+from typing import cast
+import datetime
 
 
 
@@ -23,13 +25,13 @@ T = TypeVar("T", bound="PrintMealPlanScope")
 class PrintMealPlanScope:
     """ 
         Attributes:
-            from_ (str): Inclusive start date (YYYY-MM-DD)
-            to (str): Inclusive end date (YYYY-MM-DD)
+            from_ (datetime.date): Inclusive start date (YYYY-MM-DD)
+            to (datetime.date): Inclusive end date (YYYY-MM-DD)
             include_unscheduled (bool | Unset): Also include unscheduled meals
      """
 
-    from_: str
-    to: str
+    from_: datetime.date
+    to: datetime.date
     include_unscheduled: bool | Unset = UNSET
 
 
@@ -37,9 +39,9 @@ class PrintMealPlanScope:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from_ = self.from_
+        from_ = self.from_.isoformat()
 
-        to = self.to
+        to = self.to.isoformat()
 
         include_unscheduled = self.include_unscheduled
 
@@ -60,9 +62,15 @@ class PrintMealPlanScope:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        from_ = d.pop("from")
+        from_ = datetime.date.fromisoformat(d.pop("from"))
 
-        to = d.pop("to")
+
+
+
+        to = datetime.date.fromisoformat(d.pop("to"))
+
+
+
 
         include_unscheduled = d.pop("include_unscheduled", UNSET)
 

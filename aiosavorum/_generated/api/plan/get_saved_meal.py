@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.saved_meal import SavedMeal
 from typing import cast
@@ -35,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | SavedMeal | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | SavedMeal | None:
     if response.status_code == 200:
         response_200 = SavedMeal.from_dict(response.json())
 
@@ -44,7 +43,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -77,7 +76,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | SavedMeal]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | SavedMeal]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -91,7 +90,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | ErrorModel | SavedMeal]:
+) -> Response[ErrorModel | SavedMeal]:
     """ Get a reusable meal
 
     Args:
@@ -102,7 +101,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | SavedMeal]
+        Response[ErrorModel | SavedMeal]
      """
 
 
@@ -122,7 +121,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | ErrorModel | SavedMeal | None:
+) -> ErrorModel | SavedMeal | None:
     """ Get a reusable meal
 
     Args:
@@ -133,7 +132,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | SavedMeal
+        ErrorModel | SavedMeal
      """
 
 
@@ -148,7 +147,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | ErrorModel | SavedMeal]:
+) -> Response[ErrorModel | SavedMeal]:
     """ Get a reusable meal
 
     Args:
@@ -159,7 +158,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | SavedMeal]
+        Response[ErrorModel | SavedMeal]
      """
 
 
@@ -179,7 +178,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | ErrorModel | SavedMeal | None:
+) -> ErrorModel | SavedMeal | None:
     """ Get a reusable meal
 
     Args:
@@ -190,7 +189,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | SavedMeal
+        ErrorModel | SavedMeal
      """
 
 

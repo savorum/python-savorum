@@ -97,8 +97,8 @@ without a date.
 ## Shopping lists
 
 `create_grocery_items(list_id, body, idempotency_key=...)` accepts a
-`models.CreateGroceryItemsRequest` containing `models.Addition` items. Reuse
-the same key and item IDs when retrying an addition.
+`models.CreateGroceryItemsRequest` containing `models.GroceryAddition` items.
+Reuse the same key and item IDs when retrying an addition.
 
 `change_groceries(list_id, body)` accepts a `models.ShoppingChange`. To check
 off an item, use `models.ShoppingChangeKind.EDIT`, set `bought=True`, and

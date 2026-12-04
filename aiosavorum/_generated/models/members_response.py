@@ -25,10 +25,10 @@ T = TypeVar("T", bound="MembersResponse")
 class MembersResponse:
     """ 
         Attributes:
-            members (list[Member] | None):
+            members (list[Member]):
      """
 
-    members: list[Member] | None
+    members: list[Member]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class MembersResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.member import Member # noqa: PLC0415
-        members: list[dict[str, Any]] | None
-        if isinstance(self.members, list):
-            members = []
-            for members_type_0_item_data in self.members:
-                members_type_0_item = members_type_0_item_data.to_dict()
-                members.append(members_type_0_item)
+        members = []
+        for members_item_data in self.members:
+            members_item = members_item_data.to_dict()
+            members.append(members_item)
 
 
-        else:
-            members = self.members
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class MembersResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.member import Member # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_members(data: object) -> list[Member] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                members_type_0 = []
-                _members_type_0 = data
-                for members_type_0_item_data in (_members_type_0):
-                    members_type_0_item = Member.from_dict(members_type_0_item_data)
+        members = []
+        _members = d.pop("members")
+        for members_item_data in (_members):
+            members_item = Member.from_dict(members_item_data)
 
 
 
-                    members_type_0.append(members_type_0_item)
-
-                return members_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Member] | None, data)
-
-        members = _parse_members(d.pop("members"))
+            members.append(members_item)
 
 
         members_response = cls(

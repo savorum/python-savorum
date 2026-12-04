@@ -9,12 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.complete_saml_login_body import CompleteSamlLoginBody
-from ...models.complete_saml_login_response_400 import CompleteSamlLoginResponse400
-from ...models.complete_saml_login_response_401 import CompleteSamlLoginResponse401
-from ...models.complete_saml_login_response_403 import CompleteSamlLoginResponse403
-from ...models.complete_saml_login_response_404 import CompleteSamlLoginResponse404
-from ...models.complete_saml_login_response_429 import CompleteSamlLoginResponse429
-from ...models.complete_saml_login_response_500 import CompleteSamlLoginResponse500
+from ...models.error_model import ErrorModel
 from typing import cast
 
 
@@ -45,48 +40,48 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorModel | None:
     if response.status_code == 303:
         response_303 = cast(Any, None)
         return response_303
 
     if response.status_code == 400:
-        response_400 = CompleteSamlLoginResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = CompleteSamlLoginResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = CompleteSamlLoginResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = CompleteSamlLoginResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = CompleteSamlLoginResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = CompleteSamlLoginResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -98,7 +93,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -113,7 +108,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CompleteSamlLoginBody,
 
-) -> Response[Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500]:
+) -> Response[Any | ErrorModel]:
     """ Complete a SAML sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -128,7 +123,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500]
+        Response[Any | ErrorModel]
      """
 
 
@@ -150,7 +145,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CompleteSamlLoginBody,
 
-) -> Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500 | None:
+) -> Any | ErrorModel | None:
     """ Complete a SAML sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -165,7 +160,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500
+        Any | ErrorModel
      """
 
 
@@ -182,7 +177,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CompleteSamlLoginBody,
 
-) -> Response[Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500]:
+) -> Response[Any | ErrorModel]:
     """ Complete a SAML sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -197,7 +192,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500]
+        Response[Any | ErrorModel]
      """
 
 
@@ -219,7 +214,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CompleteSamlLoginBody,
 
-) -> Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500 | None:
+) -> Any | ErrorModel | None:
     """ Complete a SAML sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -234,7 +229,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | CompleteSamlLoginResponse400 | CompleteSamlLoginResponse401 | CompleteSamlLoginResponse403 | CompleteSamlLoginResponse404 | CompleteSamlLoginResponse429 | CompleteSamlLoginResponse500
+        Any | ErrorModel
      """
 
 

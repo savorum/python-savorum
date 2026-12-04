@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
-from ...models.detail import Detail
 from ...models.error_model import ErrorModel
+from ...models.webhook_delivery_detail import WebhookDeliveryDetail
 from typing import cast
 
 
@@ -36,16 +35,16 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | Detail | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | WebhookDeliveryDetail:
     if response.status_code == 200:
-        response_200 = Detail.from_dict(response.json())
+        response_200 = WebhookDeliveryDetail.from_dict(response.json())
 
 
 
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | Detail | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | WebhookDeliveryDetail]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +73,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | Detail | ErrorModel]:
+) -> Response[ErrorModel | WebhookDeliveryDetail]:
     """ Read instance delivery
 
     Args:
@@ -86,7 +85,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Detail | ErrorModel]
+        Response[ErrorModel | WebhookDeliveryDetail]
      """
 
 
@@ -108,7 +107,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | Detail | ErrorModel | None:
+) -> ErrorModel | WebhookDeliveryDetail | None:
     """ Read instance delivery
 
     Args:
@@ -120,7 +119,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Detail | ErrorModel
+        ErrorModel | WebhookDeliveryDetail
      """
 
 
@@ -137,7 +136,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | Detail | ErrorModel]:
+) -> Response[ErrorModel | WebhookDeliveryDetail]:
     """ Read instance delivery
 
     Args:
@@ -149,7 +148,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Detail | ErrorModel]
+        Response[ErrorModel | WebhookDeliveryDetail]
      """
 
 
@@ -171,7 +170,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | Detail | ErrorModel | None:
+) -> ErrorModel | WebhookDeliveryDetail | None:
     """ Read instance delivery
 
     Args:
@@ -183,7 +182,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Detail | ErrorModel
+        ErrorModel | WebhookDeliveryDetail
      """
 
 
