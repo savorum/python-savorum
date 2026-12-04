@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Give clients a finite default timeout, `DEFAULT_TIMEOUT`: 30 seconds, with 10 seconds to connect. Pass `timeout` to change it.
 - Fix revision parsing in API errors and event streams, connection callbacks, and `Retry-After` handling.
-- Accept a rational microwave power percent, such as `100/3`, from the pinned Savorum Core contract.
+- Accept a rational microwave power percent, such as `100/3`, from the Savorum Core 0.9.0 contract.
 
 ## 0.2.0
 
