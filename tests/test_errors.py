@@ -106,6 +106,17 @@ def test_rate_limit_without_header_has_no_retry_after() -> None:
     assert error.retry_after is None
 
 
+def test_rate_limit_ignores_retry_after_date_beyond_supported_years() -> None:
+    response = httpx2.Response(
+        429, headers={"retry-after": "Wed, 21 Oct 999999999999999999999 07:28:00 GMT"}
+    )
+
+    error = map_api_error(429, {"detail": "slow down"}, response=response)
+
+    assert isinstance(error, RateLimitError)
+    assert error.retry_after is None
+
+
 def test_rate_limit_ignores_invalid_retry_after() -> None:
     response = httpx2.Response(429, headers={"retry-after": "soon"})
 
