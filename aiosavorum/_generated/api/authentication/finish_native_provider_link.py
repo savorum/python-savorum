@@ -8,15 +8,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.error_model import ErrorModel
 from ...models.finish_native_provider_link_body import FinishNativeProviderLinkBody
 from ...models.finish_native_provider_link_response_200 import FinishNativeProviderLinkResponse200
-from ...models.finish_native_provider_link_response_400 import FinishNativeProviderLinkResponse400
-from ...models.finish_native_provider_link_response_401 import FinishNativeProviderLinkResponse401
-from ...models.finish_native_provider_link_response_403 import FinishNativeProviderLinkResponse403
-from ...models.finish_native_provider_link_response_404 import FinishNativeProviderLinkResponse404
-from ...models.finish_native_provider_link_response_409 import FinishNativeProviderLinkResponse409
-from ...models.finish_native_provider_link_response_429 import FinishNativeProviderLinkResponse429
-from ...models.finish_native_provider_link_response_500 import FinishNativeProviderLinkResponse500
 from typing import cast
 
 
@@ -53,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | FinishNativeProviderLinkResponse200 | None:
     if response.status_code == 200:
         response_200 = FinishNativeProviderLinkResponse200.from_dict(response.json())
 
@@ -62,49 +56,49 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 400:
-        response_400 = FinishNativeProviderLinkResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = FinishNativeProviderLinkResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = FinishNativeProviderLinkResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = FinishNativeProviderLinkResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 409:
-        response_409 = FinishNativeProviderLinkResponse409.from_dict(response.json())
+        response_409 = ErrorModel.from_dict(response.json())
 
 
 
         return response_409
 
     if response.status_code == 429:
-        response_429 = FinishNativeProviderLinkResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = FinishNativeProviderLinkResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -116,7 +110,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | FinishNativeProviderLinkResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -132,7 +126,7 @@ def sync_detailed(
     origin: str,
     x_csrf_token: str,
 
-) -> Response[FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500]:
+) -> Response[ErrorModel | FinishNativeProviderLinkResponse200]:
     """ Finish a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -148,7 +142,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500]
+        Response[ErrorModel | FinishNativeProviderLinkResponse200]
      """
 
 
@@ -172,7 +166,7 @@ def sync(
     origin: str,
     x_csrf_token: str,
 
-) -> FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500 | None:
+) -> ErrorModel | FinishNativeProviderLinkResponse200 | None:
     """ Finish a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -188,7 +182,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500
+        ErrorModel | FinishNativeProviderLinkResponse200
      """
 
 
@@ -207,7 +201,7 @@ async def asyncio_detailed(
     origin: str,
     x_csrf_token: str,
 
-) -> Response[FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500]:
+) -> Response[ErrorModel | FinishNativeProviderLinkResponse200]:
     """ Finish a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -223,7 +217,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500]
+        Response[ErrorModel | FinishNativeProviderLinkResponse200]
      """
 
 
@@ -247,7 +241,7 @@ async def asyncio(
     origin: str,
     x_csrf_token: str,
 
-) -> FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500 | None:
+) -> ErrorModel | FinishNativeProviderLinkResponse200 | None:
     """ Finish a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -263,7 +257,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        FinishNativeProviderLinkResponse200 | FinishNativeProviderLinkResponse400 | FinishNativeProviderLinkResponse401 | FinishNativeProviderLinkResponse403 | FinishNativeProviderLinkResponse404 | FinishNativeProviderLinkResponse409 | FinishNativeProviderLinkResponse429 | FinishNativeProviderLinkResponse500
+        ErrorModel | FinishNativeProviderLinkResponse200
      """
 
 

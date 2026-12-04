@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.export_input import ExportInput
 from ...models.job_resource import JobResource
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | JobResource | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | JobResource | None:
     if response.status_code == 202:
         response_202 = JobResource.from_dict(response.json())
 
@@ -63,7 +62,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -110,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | JobResource]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | JobResource]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -125,7 +124,7 @@ def sync_detailed(
     body: ExportInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | JobResource]:
+) -> Response[ErrorModel | JobResource]:
     """ Queue an export
 
      Uses the ordinary export service, with bounded background compression and an authenticated 24-hour
@@ -141,7 +140,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | JobResource]
+        Response[ErrorModel | JobResource]
      """
 
 
@@ -163,7 +162,7 @@ def sync(
     body: ExportInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | JobResource | None:
+) -> ErrorModel | JobResource | None:
     """ Queue an export
 
      Uses the ordinary export service, with bounded background compression and an authenticated 24-hour
@@ -179,7 +178,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | JobResource
+        ErrorModel | JobResource
      """
 
 
@@ -196,7 +195,7 @@ async def asyncio_detailed(
     body: ExportInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | JobResource]:
+) -> Response[ErrorModel | JobResource]:
     """ Queue an export
 
      Uses the ordinary export service, with bounded background compression and an authenticated 24-hour
@@ -212,7 +211,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | JobResource]
+        Response[ErrorModel | JobResource]
      """
 
 
@@ -234,7 +233,7 @@ async def asyncio(
     body: ExportInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | JobResource | None:
+) -> ErrorModel | JobResource | None:
     """ Queue an export
 
      Uses the ordinary export service, with bounded background compression and an authenticated 24-hour
@@ -250,7 +249,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | JobResource
+        ErrorModel | JobResource
      """
 
 

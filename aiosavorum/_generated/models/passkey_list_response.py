@@ -26,11 +26,11 @@ class PasskeyListResponse:
     """ 
         Attributes:
             available (bool): Whether the current origin can register or use a passkey
-            passkeys (list[Passkey] | None):
+            passkeys (list[Passkey]):
      """
 
     available: bool
-    passkeys: list[Passkey] | None
+    passkeys: list[Passkey]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -41,16 +41,12 @@ class PasskeyListResponse:
         from ..models.passkey import Passkey # noqa: PLC0415
         available = self.available
 
-        passkeys: list[dict[str, Any]] | None
-        if isinstance(self.passkeys, list):
-            passkeys = []
-            for passkeys_type_0_item_data in self.passkeys:
-                passkeys_type_0_item = passkeys_type_0_item_data.to_dict()
-                passkeys.append(passkeys_type_0_item)
+        passkeys = []
+        for passkeys_item_data in self.passkeys:
+            passkeys_item = passkeys_item_data.to_dict()
+            passkeys.append(passkeys_item)
 
 
-        else:
-            passkeys = self.passkeys
 
 
         field_dict: dict[str, Any] = {}
@@ -70,27 +66,14 @@ class PasskeyListResponse:
         d = dict(src_dict)
         available = d.pop("available")
 
-        def _parse_passkeys(data: object) -> list[Passkey] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                passkeys_type_0 = []
-                _passkeys_type_0 = data
-                for passkeys_type_0_item_data in (_passkeys_type_0):
-                    passkeys_type_0_item = Passkey.from_dict(passkeys_type_0_item_data)
+        passkeys = []
+        _passkeys = d.pop("passkeys")
+        for passkeys_item_data in (_passkeys):
+            passkeys_item = Passkey.from_dict(passkeys_item_data)
 
 
 
-                    passkeys_type_0.append(passkeys_type_0_item)
-
-                return passkeys_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Passkey] | None, data)
-
-        passkeys = _parse_passkeys(d.pop("passkeys"))
+            passkeys.append(passkeys_item)
 
 
         passkey_list_response = cls(

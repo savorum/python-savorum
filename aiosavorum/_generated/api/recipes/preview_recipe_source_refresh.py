@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
-from ...models.source_refresh_preview_wire import SourceRefreshPreviewWire
+from ...models.source_refresh_preview import SourceRefreshPreview
 from ...models.source_refresh_url_input_body import SourceRefreshURLInputBody
 from typing import cast
 
@@ -43,9 +42,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | SourceRefreshPreviewWire | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | SourceRefreshPreview | None:
     if response.status_code == 200:
-        response_200 = SourceRefreshPreviewWire.from_dict(response.json())
+        response_200 = SourceRefreshPreview.from_dict(response.json())
 
 
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -113,7 +112,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | SourceRefreshPreviewWire]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | SourceRefreshPreview]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -128,7 +127,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: SourceRefreshURLInputBody,
 
-) -> Response[AccountProblem | ErrorModel | SourceRefreshPreviewWire]:
+) -> Response[ErrorModel | SourceRefreshPreview]:
     """ Check a source URL
 
     Args:
@@ -140,7 +139,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | SourceRefreshPreviewWire]
+        Response[ErrorModel | SourceRefreshPreview]
      """
 
 
@@ -162,7 +161,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: SourceRefreshURLInputBody,
 
-) -> AccountProblem | ErrorModel | SourceRefreshPreviewWire | None:
+) -> ErrorModel | SourceRefreshPreview | None:
     """ Check a source URL
 
     Args:
@@ -174,7 +173,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | SourceRefreshPreviewWire
+        ErrorModel | SourceRefreshPreview
      """
 
 
@@ -191,7 +190,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: SourceRefreshURLInputBody,
 
-) -> Response[AccountProblem | ErrorModel | SourceRefreshPreviewWire]:
+) -> Response[ErrorModel | SourceRefreshPreview]:
     """ Check a source URL
 
     Args:
@@ -203,7 +202,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | SourceRefreshPreviewWire]
+        Response[ErrorModel | SourceRefreshPreview]
      """
 
 
@@ -225,7 +224,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: SourceRefreshURLInputBody,
 
-) -> AccountProblem | ErrorModel | SourceRefreshPreviewWire | None:
+) -> ErrorModel | SourceRefreshPreview | None:
     """ Check a source URL
 
     Args:
@@ -237,7 +236,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | SourceRefreshPreviewWire
+        ErrorModel | SourceRefreshPreview
      """
 
 

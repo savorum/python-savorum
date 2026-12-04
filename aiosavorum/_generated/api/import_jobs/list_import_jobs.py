@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.list_import_jobs_output_body import ListImportJobsOutputBody
 from ...models.list_import_jobs_state import ListImportJobsState
@@ -55,7 +54,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ListImportJobsOutputBody:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ListImportJobsOutputBody:
     if response.status_code == 200:
         response_200 = ListImportJobsOutputBody.from_dict(response.json())
 
@@ -64,7 +63,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -78,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ListImportJobsOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ListImportJobsOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,7 +93,7 @@ def sync_detailed(
     offset: int | Unset = 0,
     state: ListImportJobsState | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ListImportJobsOutputBody]:
+) -> Response[ErrorModel | ListImportJobsOutputBody]:
     """ List import jobs
 
      Newest first. Progress is counted from the recipes themselves on every read, so it cannot drift from
@@ -110,7 +109,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListImportJobsOutputBody]
+        Response[ErrorModel | ListImportJobsOutputBody]
      """
 
 
@@ -134,7 +133,7 @@ def sync(
     offset: int | Unset = 0,
     state: ListImportJobsState | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ListImportJobsOutputBody | None:
+) -> ErrorModel | ListImportJobsOutputBody | None:
     """ List import jobs
 
      Newest first. Progress is counted from the recipes themselves on every read, so it cannot drift from
@@ -150,7 +149,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListImportJobsOutputBody
+        ErrorModel | ListImportJobsOutputBody
      """
 
 
@@ -169,7 +168,7 @@ async def asyncio_detailed(
     offset: int | Unset = 0,
     state: ListImportJobsState | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ListImportJobsOutputBody]:
+) -> Response[ErrorModel | ListImportJobsOutputBody]:
     """ List import jobs
 
      Newest first. Progress is counted from the recipes themselves on every read, so it cannot drift from
@@ -185,7 +184,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListImportJobsOutputBody]
+        Response[ErrorModel | ListImportJobsOutputBody]
      """
 
 
@@ -209,7 +208,7 @@ async def asyncio(
     offset: int | Unset = 0,
     state: ListImportJobsState | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ListImportJobsOutputBody | None:
+) -> ErrorModel | ListImportJobsOutputBody | None:
     """ List import jobs
 
      Newest first. Progress is counted from the recipes themselves on every read, so it cannot drift from
@@ -225,7 +224,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListImportJobsOutputBody
+        ErrorModel | ListImportJobsOutputBody
      """
 
 

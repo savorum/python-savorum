@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.removed_response import RemovedResponse
 from typing import cast
 
@@ -35,7 +35,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | RemovedResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | RemovedResponse:
     if response.status_code == 200:
         response_200 = RemovedResponse.from_dict(response.json())
 
@@ -44,13 +44,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -58,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | RemovedResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | RemovedResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,7 +73,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | RemovedResponse]:
+) -> Response[ErrorModel | RemovedResponse]:
     """ Force-unlink a sign-in method
 
      Audited administrator action for a compromised identity. Browser session and CSRF protection are
@@ -89,7 +89,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | RemovedResponse]
+        Response[ErrorModel | RemovedResponse]
      """
 
 
@@ -111,7 +111,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | RemovedResponse | None:
+) -> ErrorModel | RemovedResponse | None:
     """ Force-unlink a sign-in method
 
      Audited administrator action for a compromised identity. Browser session and CSRF protection are
@@ -127,7 +127,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | RemovedResponse
+        ErrorModel | RemovedResponse
      """
 
 
@@ -144,7 +144,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | RemovedResponse]:
+) -> Response[ErrorModel | RemovedResponse]:
     """ Force-unlink a sign-in method
 
      Audited administrator action for a compromised identity. Browser session and CSRF protection are
@@ -160,7 +160,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | RemovedResponse]
+        Response[ErrorModel | RemovedResponse]
      """
 
 
@@ -182,7 +182,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | RemovedResponse | None:
+) -> ErrorModel | RemovedResponse | None:
     """ Force-unlink a sign-in method
 
      Audited administrator action for a compromised identity. Browser session and CSRF protection are
@@ -198,7 +198,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | RemovedResponse
+        ErrorModel | RemovedResponse
      """
 
 

@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 from ..models.meal_placement_input_meal_type import MealPlacementInputMealType
 from ..types import UNSET, Unset
+from typing import cast
+import datetime
 
 
 
@@ -24,11 +26,11 @@ T = TypeVar("T", bound="MealPlacementInput")
 class MealPlacementInput:
     """ 
         Attributes:
-            date (str | Unset):
+            date (datetime.date | Unset):
             meal_type (MealPlacementInputMealType | Unset):
      """
 
-    date: str | Unset = UNSET
+    date: datetime.date | Unset = UNSET
     meal_type: MealPlacementInputMealType | Unset = UNSET
 
 
@@ -36,7 +38,9 @@ class MealPlacementInput:
 
 
     def to_dict(self) -> dict[str, Any]:
-        date = self.date
+        date: str | Unset = UNSET
+        if not isinstance(self.date, Unset):
+            date = self.date.isoformat()
 
         meal_type: str | Unset = UNSET
         if not isinstance(self.meal_type, Unset):
@@ -60,7 +64,15 @@ class MealPlacementInput:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        date = d.pop("date", UNSET)
+        _date = d.pop("date", UNSET)
+        date: datetime.date | Unset
+        if isinstance(_date,  Unset):
+            date = UNSET
+        else:
+            date = datetime.date.fromisoformat(_date)
+
+
+
 
         _meal_type = d.pop("meal_type", UNSET)
         meal_type: MealPlacementInputMealType | Unset

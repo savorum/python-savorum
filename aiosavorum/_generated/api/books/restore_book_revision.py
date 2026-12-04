@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.book import Book
 from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
@@ -44,7 +43,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | Book | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Book | ErrorModel | None:
     if response.status_code == 200:
         response_200 = Book.from_dict(response.json())
 
@@ -60,7 +59,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -114,7 +113,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | Book | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Book | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -130,7 +129,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | Book | ErrorModel]:
+) -> Response[Book | ErrorModel]:
     """ Restore a book revision
 
     Args:
@@ -143,7 +142,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Book | ErrorModel]
+        Response[Book | ErrorModel]
      """
 
 
@@ -167,7 +166,7 @@ def sync(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | Book | ErrorModel | None:
+) -> Book | ErrorModel | None:
     """ Restore a book revision
 
     Args:
@@ -180,7 +179,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Book | ErrorModel
+        Book | ErrorModel
      """
 
 
@@ -199,7 +198,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | Book | ErrorModel]:
+) -> Response[Book | ErrorModel]:
     """ Restore a book revision
 
     Args:
@@ -212,7 +211,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Book | ErrorModel]
+        Response[Book | ErrorModel]
      """
 
 
@@ -236,7 +235,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | Book | ErrorModel | None:
+) -> Book | ErrorModel | None:
     """ Restore a book revision
 
     Args:
@@ -249,7 +248,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Book | ErrorModel
+        Book | ErrorModel
      """
 
 

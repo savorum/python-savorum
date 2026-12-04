@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.list_import_job_items_filter import ListImportJobItemsFilter
 from ...models.list_import_job_items_output_body import ListImportJobItemsOutputBody
@@ -56,7 +55,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ListImportJobItemsOutputBody | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ListImportJobItemsOutputBody | None:
     if response.status_code == 200:
         response_200 = ListImportJobItemsOutputBody.from_dict(response.json())
 
@@ -65,7 +64,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -98,7 +97,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ListImportJobItemsOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ListImportJobItemsOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -115,7 +114,7 @@ def sync_detailed(
     offset: int | Unset = 0,
     filter_: ListImportJobItemsFilter | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ListImportJobItemsOutputBody]:
+) -> Response[ErrorModel | ListImportJobItemsOutputBody]:
     """ List import job items
 
      One row per recipe the import was asked to bring in, in the order they were selected. Filtering is
@@ -133,7 +132,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListImportJobItemsOutputBody]
+        Response[ErrorModel | ListImportJobItemsOutputBody]
      """
 
 
@@ -159,7 +158,7 @@ def sync(
     offset: int | Unset = 0,
     filter_: ListImportJobItemsFilter | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ListImportJobItemsOutputBody | None:
+) -> ErrorModel | ListImportJobItemsOutputBody | None:
     """ List import job items
 
      One row per recipe the import was asked to bring in, in the order they were selected. Filtering is
@@ -177,7 +176,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListImportJobItemsOutputBody
+        ErrorModel | ListImportJobItemsOutputBody
      """
 
 
@@ -198,7 +197,7 @@ async def asyncio_detailed(
     offset: int | Unset = 0,
     filter_: ListImportJobItemsFilter | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ListImportJobItemsOutputBody]:
+) -> Response[ErrorModel | ListImportJobItemsOutputBody]:
     """ List import job items
 
      One row per recipe the import was asked to bring in, in the order they were selected. Filtering is
@@ -216,7 +215,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListImportJobItemsOutputBody]
+        Response[ErrorModel | ListImportJobItemsOutputBody]
      """
 
 
@@ -242,7 +241,7 @@ async def asyncio(
     offset: int | Unset = 0,
     filter_: ListImportJobItemsFilter | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ListImportJobItemsOutputBody | None:
+) -> ErrorModel | ListImportJobItemsOutputBody | None:
     """ List import job items
 
      One row per recipe the import was asked to bring in, in the order they were selected. Filtering is
@@ -260,7 +259,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListImportJobItemsOutputBody
+        ErrorModel | ListImportJobItemsOutputBody
      """
 
 

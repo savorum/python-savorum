@@ -8,14 +8,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.error_model import ErrorModel
 from ...models.finish_managed_native_login_body import FinishManagedNativeLoginBody
 from ...models.finish_managed_native_login_response_200 import FinishManagedNativeLoginResponse200
-from ...models.finish_managed_native_login_response_400 import FinishManagedNativeLoginResponse400
-from ...models.finish_managed_native_login_response_401 import FinishManagedNativeLoginResponse401
-from ...models.finish_managed_native_login_response_403 import FinishManagedNativeLoginResponse403
-from ...models.finish_managed_native_login_response_404 import FinishManagedNativeLoginResponse404
-from ...models.finish_managed_native_login_response_429 import FinishManagedNativeLoginResponse429
-from ...models.finish_managed_native_login_response_500 import FinishManagedNativeLoginResponse500
 from typing import cast
 
 
@@ -47,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | FinishManagedNativeLoginResponse200 | None:
     if response.status_code == 200:
         response_200 = FinishManagedNativeLoginResponse200.from_dict(response.json())
 
@@ -56,42 +51,42 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 400:
-        response_400 = FinishManagedNativeLoginResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = FinishManagedNativeLoginResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = FinishManagedNativeLoginResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = FinishManagedNativeLoginResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = FinishManagedNativeLoginResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = FinishManagedNativeLoginResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -103,7 +98,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | FinishManagedNativeLoginResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -118,7 +113,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: FinishManagedNativeLoginBody,
 
-) -> Response[FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500]:
+) -> Response[ErrorModel | FinishManagedNativeLoginResponse200]:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -133,7 +128,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500]
+        Response[ErrorModel | FinishManagedNativeLoginResponse200]
      """
 
 
@@ -155,7 +150,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: FinishManagedNativeLoginBody,
 
-) -> FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500 | None:
+) -> ErrorModel | FinishManagedNativeLoginResponse200 | None:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -170,7 +165,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500
+        ErrorModel | FinishManagedNativeLoginResponse200
      """
 
 
@@ -187,7 +182,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: FinishManagedNativeLoginBody,
 
-) -> Response[FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500]:
+) -> Response[ErrorModel | FinishManagedNativeLoginResponse200]:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -202,7 +197,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500]
+        Response[ErrorModel | FinishManagedNativeLoginResponse200]
      """
 
 
@@ -224,7 +219,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: FinishManagedNativeLoginBody,
 
-) -> FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500 | None:
+) -> ErrorModel | FinishManagedNativeLoginResponse200 | None:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -239,7 +234,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        FinishManagedNativeLoginResponse200 | FinishManagedNativeLoginResponse400 | FinishManagedNativeLoginResponse401 | FinishManagedNativeLoginResponse403 | FinishManagedNativeLoginResponse404 | FinishManagedNativeLoginResponse429 | FinishManagedNativeLoginResponse500
+        ErrorModel | FinishManagedNativeLoginResponse200
      """
 
 

@@ -25,10 +25,10 @@ T = TypeVar("T", bound="SessionsResponse")
 class SessionsResponse:
     """ 
         Attributes:
-            sessions (list[AccountSession] | None):
+            sessions (list[AccountSession]):
      """
 
-    sessions: list[AccountSession] | None
+    sessions: list[AccountSession]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class SessionsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.account_session import AccountSession # noqa: PLC0415
-        sessions: list[dict[str, Any]] | None
-        if isinstance(self.sessions, list):
-            sessions = []
-            for sessions_type_0_item_data in self.sessions:
-                sessions_type_0_item = sessions_type_0_item_data.to_dict()
-                sessions.append(sessions_type_0_item)
+        sessions = []
+        for sessions_item_data in self.sessions:
+            sessions_item = sessions_item_data.to_dict()
+            sessions.append(sessions_item)
 
 
-        else:
-            sessions = self.sessions
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class SessionsResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.account_session import AccountSession # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_sessions(data: object) -> list[AccountSession] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                sessions_type_0 = []
-                _sessions_type_0 = data
-                for sessions_type_0_item_data in (_sessions_type_0):
-                    sessions_type_0_item = AccountSession.from_dict(sessions_type_0_item_data)
+        sessions = []
+        _sessions = d.pop("sessions")
+        for sessions_item_data in (_sessions):
+            sessions_item = AccountSession.from_dict(sessions_item_data)
 
 
 
-                    sessions_type_0.append(sessions_type_0_item)
-
-                return sessions_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[AccountSession] | None, data)
-
-        sessions = _parse_sessions(d.pop("sessions"))
+            sessions.append(sessions_item)
 
 
         sessions_response = cls(

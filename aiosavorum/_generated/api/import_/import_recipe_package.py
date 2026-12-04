@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_recipe_package_on_duplicate import ImportRecipePackageOnDuplicate
 from ...models.import_recipe_package_response_200 import ImportRecipePackageResponse200
@@ -56,7 +55,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportRecipePackageResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportRecipePackageResponse200 | None:
     if response.status_code == 200:
         response_200 = ImportRecipePackageResponse200.from_dict(response.json())
 
@@ -65,7 +64,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -133,7 +132,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportRecipePackageResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportRecipePackageResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,7 +147,7 @@ def sync_detailed(
     body: File,
     on_duplicate: ImportRecipePackageOnDuplicate | Unset = ImportRecipePackageOnDuplicate.REJECT,
 
-) -> Response[AccountProblem | ErrorModel | ImportRecipePackageResponse200]:
+) -> Response[ErrorModel | ImportRecipePackageResponse200]:
     """ Import an SREF package
 
      The request body is the archive itself. `on_duplicate` chooses what happens to a recipe the library
@@ -164,7 +163,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportRecipePackageResponse200]
+        Response[ErrorModel | ImportRecipePackageResponse200]
      """
 
 
@@ -186,7 +185,7 @@ def sync(
     body: File,
     on_duplicate: ImportRecipePackageOnDuplicate | Unset = ImportRecipePackageOnDuplicate.REJECT,
 
-) -> AccountProblem | ErrorModel | ImportRecipePackageResponse200 | None:
+) -> ErrorModel | ImportRecipePackageResponse200 | None:
     """ Import an SREF package
 
      The request body is the archive itself. `on_duplicate` chooses what happens to a recipe the library
@@ -202,7 +201,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportRecipePackageResponse200
+        ErrorModel | ImportRecipePackageResponse200
      """
 
 
@@ -219,7 +218,7 @@ async def asyncio_detailed(
     body: File,
     on_duplicate: ImportRecipePackageOnDuplicate | Unset = ImportRecipePackageOnDuplicate.REJECT,
 
-) -> Response[AccountProblem | ErrorModel | ImportRecipePackageResponse200]:
+) -> Response[ErrorModel | ImportRecipePackageResponse200]:
     """ Import an SREF package
 
      The request body is the archive itself. `on_duplicate` chooses what happens to a recipe the library
@@ -235,7 +234,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportRecipePackageResponse200]
+        Response[ErrorModel | ImportRecipePackageResponse200]
      """
 
 
@@ -257,7 +256,7 @@ async def asyncio(
     body: File,
     on_duplicate: ImportRecipePackageOnDuplicate | Unset = ImportRecipePackageOnDuplicate.REJECT,
 
-) -> AccountProblem | ErrorModel | ImportRecipePackageResponse200 | None:
+) -> ErrorModel | ImportRecipePackageResponse200 | None:
     """ Import an SREF package
 
      The request body is the archive itself. `on_duplicate` chooses what happens to a recipe the library
@@ -273,7 +272,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportRecipePackageResponse200
+        ErrorModel | ImportRecipePackageResponse200
      """
 
 

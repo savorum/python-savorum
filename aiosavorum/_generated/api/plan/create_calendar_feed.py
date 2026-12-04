@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.calendar_feed_input_body import CalendarFeedInputBody
 from ...models.calendar_feed_secret import CalendarFeedSecret
 from ...models.error_model import ErrorModel
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | CalendarFeedSecret | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CalendarFeedSecret | ErrorModel | None:
     if response.status_code == 201:
         response_201 = CalendarFeedSecret.from_dict(response.json())
 
@@ -63,7 +62,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -117,7 +116,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | CalendarFeedSecret | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CalendarFeedSecret | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -132,7 +131,7 @@ def sync_detailed(
     body: CalendarFeedInputBody,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | CalendarFeedSecret | ErrorModel]:
+) -> Response[CalendarFeedSecret | ErrorModel]:
     """ Create a calendar feed
 
      Creates a read-only feed of the selected library's plan. The response is the only time its URL is
@@ -149,7 +148,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CalendarFeedSecret | ErrorModel]
+        Response[CalendarFeedSecret | ErrorModel]
      """
 
 
@@ -171,7 +170,7 @@ def sync(
     body: CalendarFeedInputBody,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | CalendarFeedSecret | ErrorModel | None:
+) -> CalendarFeedSecret | ErrorModel | None:
     """ Create a calendar feed
 
      Creates a read-only feed of the selected library's plan. The response is the only time its URL is
@@ -188,7 +187,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CalendarFeedSecret | ErrorModel
+        CalendarFeedSecret | ErrorModel
      """
 
 
@@ -205,7 +204,7 @@ async def asyncio_detailed(
     body: CalendarFeedInputBody,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | CalendarFeedSecret | ErrorModel]:
+) -> Response[CalendarFeedSecret | ErrorModel]:
     """ Create a calendar feed
 
      Creates a read-only feed of the selected library's plan. The response is the only time its URL is
@@ -222,7 +221,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CalendarFeedSecret | ErrorModel]
+        Response[CalendarFeedSecret | ErrorModel]
      """
 
 
@@ -244,7 +243,7 @@ async def asyncio(
     body: CalendarFeedInputBody,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | CalendarFeedSecret | ErrorModel | None:
+) -> CalendarFeedSecret | ErrorModel | None:
     """ Create a calendar feed
 
      Creates a read-only feed of the selected library's plan. The response is the only time its URL is
@@ -261,7 +260,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CalendarFeedSecret | ErrorModel
+        CalendarFeedSecret | ErrorModel
      """
 
 

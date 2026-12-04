@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
-from ...models.apply_bulk_restore_recipes_request import ApplyBulkRestoreRecipesRequest
 from ...models.bulk_output_body import BulkOutputBody
+from ...models.bulk_recipe_targets import BulkRecipeTargets
 from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
@@ -19,7 +18,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
-    body: ApplyBulkRestoreRecipesRequest,
+    body: BulkRecipeTargets,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | BulkOutputBody | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BulkOutputBody | ErrorModel | None:
     if response.status_code == 200:
         response_200 = BulkOutputBody.from_dict(response.json())
 
@@ -70,7 +69,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -117,7 +116,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | BulkOutputBody | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BulkOutputBody | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -129,10 +128,10 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: ApplyBulkRestoreRecipesRequest,
+    body: BulkRecipeTargets,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | BulkOutputBody | ErrorModel]:
+) -> Response[BulkOutputBody | ErrorModel]:
     """ Bulk restore recipes
 
      Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
@@ -143,14 +142,14 @@ def sync_detailed(
 
     Args:
         idempotency_key (str | Unset):
-        body (ApplyBulkRestoreRecipesRequest):
+        body (BulkRecipeTargets):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | BulkOutputBody | ErrorModel]
+        Response[BulkOutputBody | ErrorModel]
      """
 
 
@@ -169,10 +168,10 @@ idempotency_key=idempotency_key,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: ApplyBulkRestoreRecipesRequest,
+    body: BulkRecipeTargets,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | BulkOutputBody | ErrorModel | None:
+) -> BulkOutputBody | ErrorModel | None:
     """ Bulk restore recipes
 
      Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
@@ -183,14 +182,14 @@ def sync(
 
     Args:
         idempotency_key (str | Unset):
-        body (ApplyBulkRestoreRecipesRequest):
+        body (BulkRecipeTargets):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | BulkOutputBody | ErrorModel
+        BulkOutputBody | ErrorModel
      """
 
 
@@ -204,10 +203,10 @@ idempotency_key=idempotency_key,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: ApplyBulkRestoreRecipesRequest,
+    body: BulkRecipeTargets,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | BulkOutputBody | ErrorModel]:
+) -> Response[BulkOutputBody | ErrorModel]:
     """ Bulk restore recipes
 
      Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
@@ -218,14 +217,14 @@ async def asyncio_detailed(
 
     Args:
         idempotency_key (str | Unset):
-        body (ApplyBulkRestoreRecipesRequest):
+        body (BulkRecipeTargets):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | BulkOutputBody | ErrorModel]
+        Response[BulkOutputBody | ErrorModel]
      """
 
 
@@ -244,10 +243,10 @@ idempotency_key=idempotency_key,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: ApplyBulkRestoreRecipesRequest,
+    body: BulkRecipeTargets,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | BulkOutputBody | ErrorModel | None:
+) -> BulkOutputBody | ErrorModel | None:
     """ Bulk restore recipes
 
      Partial success: each item uses normal resource authorization and its own revision. Tags, facets,
@@ -258,14 +257,14 @@ async def asyncio(
 
     Args:
         idempotency_key (str | Unset):
-        body (ApplyBulkRestoreRecipesRequest):
+        body (BulkRecipeTargets):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | BulkOutputBody | ErrorModel
+        BulkOutputBody | ErrorModel
      """
 
 

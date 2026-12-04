@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.account_user import AccountUser
 from ...models.create_user_request import CreateUserRequest
 from ...models.error_model import ErrorModel
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AccountUser | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountUser | ErrorModel:
     if response.status_code == 200:
         response_200 = AccountUser.from_dict(response.json())
 
@@ -63,13 +62,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -77,7 +76,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AccountUser | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountUser | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,7 +91,7 @@ def sync_detailed(
     body: CreateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AccountUser | ErrorModel]:
+) -> Response[AccountUser | ErrorModel]:
     """ Create a user
 
      Creates an ordinary local account. Instance administration. Uses the persisted local-mode user when
@@ -109,7 +108,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AccountUser | ErrorModel]
+        Response[AccountUser | ErrorModel]
      """
 
 
@@ -131,7 +130,7 @@ def sync(
     body: CreateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | AccountUser | ErrorModel | None:
+) -> AccountUser | ErrorModel | None:
     """ Create a user
 
      Creates an ordinary local account. Instance administration. Uses the persisted local-mode user when
@@ -148,7 +147,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AccountUser | ErrorModel
+        AccountUser | ErrorModel
      """
 
 
@@ -165,7 +164,7 @@ async def asyncio_detailed(
     body: CreateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AccountUser | ErrorModel]:
+) -> Response[AccountUser | ErrorModel]:
     """ Create a user
 
      Creates an ordinary local account. Instance administration. Uses the persisted local-mode user when
@@ -182,7 +181,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AccountUser | ErrorModel]
+        Response[AccountUser | ErrorModel]
      """
 
 
@@ -204,7 +203,7 @@ async def asyncio(
     body: CreateUserRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | AccountUser | ErrorModel | None:
+) -> AccountUser | ErrorModel | None:
     """ Create a user
 
      Creates an ordinary local account. Instance administration. Uses the persisted local-mode user when
@@ -221,7 +220,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AccountUser | ErrorModel
+        AccountUser | ErrorModel
      """
 
 

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_history_output_body import ImportHistoryOutputBody
 from ...types import UNSET, Unset
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportHistoryOutputBody | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportHistoryOutputBody | None:
     if response.status_code == 200:
         response_200 = ImportHistoryOutputBody.from_dict(response.json())
 
@@ -57,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -90,7 +89,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportHistoryOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportHistoryOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -106,7 +105,7 @@ def sync_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> Response[AccountProblem | ErrorModel | ImportHistoryOutputBody]:
+) -> Response[ErrorModel | ImportHistoryOutputBody]:
     """ List import events
 
     Args:
@@ -119,7 +118,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportHistoryOutputBody]
+        Response[ErrorModel | ImportHistoryOutputBody]
      """
 
 
@@ -143,7 +142,7 @@ def sync(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> AccountProblem | ErrorModel | ImportHistoryOutputBody | None:
+) -> ErrorModel | ImportHistoryOutputBody | None:
     """ List import events
 
     Args:
@@ -156,7 +155,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportHistoryOutputBody
+        ErrorModel | ImportHistoryOutputBody
      """
 
 
@@ -175,7 +174,7 @@ async def asyncio_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> Response[AccountProblem | ErrorModel | ImportHistoryOutputBody]:
+) -> Response[ErrorModel | ImportHistoryOutputBody]:
     """ List import events
 
     Args:
@@ -188,7 +187,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportHistoryOutputBody]
+        Response[ErrorModel | ImportHistoryOutputBody]
      """
 
 
@@ -212,7 +211,7 @@ async def asyncio(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> AccountProblem | ErrorModel | ImportHistoryOutputBody | None:
+) -> ErrorModel | ImportHistoryOutputBody | None:
     """ List import events
 
     Args:
@@ -225,7 +224,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportHistoryOutputBody
+        ErrorModel | ImportHistoryOutputBody
      """
 
 

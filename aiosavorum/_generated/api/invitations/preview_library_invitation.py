@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.invitation_accept_request import InvitationAcceptRequest
 from ...models.invitation_preview import InvitationPreview
@@ -42,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | InvitationPreview:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | InvitationPreview:
     if response.status_code == 200:
         response_200 = InvitationPreview.from_dict(response.json())
 
@@ -58,13 +57,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -72,7 +71,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | InvitationPreview]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | InvitationPreview]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> Response[AccountProblem | ErrorModel | InvitationPreview]:
+) -> Response[ErrorModel | InvitationPreview]:
     """ Preview an invitation
 
      The bearer link exposes the library name and role. Accepted links require the accepting account and
@@ -102,7 +101,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | InvitationPreview]
+        Response[ErrorModel | InvitationPreview]
      """
 
 
@@ -122,7 +121,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> AccountProblem | ErrorModel | InvitationPreview | None:
+) -> ErrorModel | InvitationPreview | None:
     """ Preview an invitation
 
      The bearer link exposes the library name and role. Accepted links require the accepting account and
@@ -138,7 +137,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | InvitationPreview
+        ErrorModel | InvitationPreview
      """
 
 
@@ -153,7 +152,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> Response[AccountProblem | ErrorModel | InvitationPreview]:
+) -> Response[ErrorModel | InvitationPreview]:
     """ Preview an invitation
 
      The bearer link exposes the library name and role. Accepted links require the accepting account and
@@ -169,7 +168,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | InvitationPreview]
+        Response[ErrorModel | InvitationPreview]
      """
 
 
@@ -189,7 +188,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: InvitationAcceptRequest,
 
-) -> AccountProblem | ErrorModel | InvitationPreview | None:
+) -> ErrorModel | InvitationPreview | None:
     """ Preview an invitation
 
      The bearer link exposes the library name and role. Accepted links require the accepting account and
@@ -205,7 +204,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | InvitationPreview
+        ErrorModel | InvitationPreview
      """
 
 

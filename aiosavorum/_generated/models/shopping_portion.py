@@ -26,7 +26,7 @@ class ShoppingPortion:
             id (str):
             recipe_id (str):
             revision (int | Unset):
-            scale (str | Unset):
+            scale (str | Unset): Positive rational multiplier such as 1/2, 2, or 0.5; omitted uses 1
      """
 
     id: str

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.list_recipe_authors_output_body import ListRecipeAuthorsOutputBody
 from ...types import UNSET, Unset
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ListRecipeAuthorsOutputBody | None:
     if response.status_code == 200:
         response_200 = ListRecipeAuthorsOutputBody.from_dict(response.json())
 
@@ -56,7 +55,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -89,7 +88,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ListRecipeAuthorsOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -104,7 +103,7 @@ def sync_detailed(
     q: str,
     limit: int | Unset = 20,
 
-) -> Response[AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody]:
+) -> Response[ErrorModel | ListRecipeAuthorsOutputBody]:
     """ Find recipe authors
 
      Resolve a complete author name from active recipes in the selected library. Returns only the best
@@ -124,7 +123,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody]
+        Response[ErrorModel | ListRecipeAuthorsOutputBody]
      """
 
 
@@ -146,7 +145,7 @@ def sync(
     q: str,
     limit: int | Unset = 20,
 
-) -> AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody | None:
+) -> ErrorModel | ListRecipeAuthorsOutputBody | None:
     """ Find recipe authors
 
      Resolve a complete author name from active recipes in the selected library. Returns only the best
@@ -166,7 +165,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody
+        ErrorModel | ListRecipeAuthorsOutputBody
      """
 
 
@@ -183,7 +182,7 @@ async def asyncio_detailed(
     q: str,
     limit: int | Unset = 20,
 
-) -> Response[AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody]:
+) -> Response[ErrorModel | ListRecipeAuthorsOutputBody]:
     """ Find recipe authors
 
      Resolve a complete author name from active recipes in the selected library. Returns only the best
@@ -203,7 +202,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody]
+        Response[ErrorModel | ListRecipeAuthorsOutputBody]
      """
 
 
@@ -225,7 +224,7 @@ async def asyncio(
     q: str,
     limit: int | Unset = 20,
 
-) -> AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody | None:
+) -> ErrorModel | ListRecipeAuthorsOutputBody | None:
     """ Find recipe authors
 
      Resolve a complete author name from active recipes in the selected library. Returns only the best
@@ -245,7 +244,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListRecipeAuthorsOutputBody
+        ErrorModel | ListRecipeAuthorsOutputBody
      """
 
 

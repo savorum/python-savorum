@@ -23,10 +23,10 @@ T = TypeVar("T", bound="RecoveryCodesResponse")
 class RecoveryCodesResponse:
     """ 
         Attributes:
-            codes (list[str] | None): Shown once; only their hashes are stored
+            codes (list[str]): Shown once; only their hashes are stored
      """
 
-    codes: list[str] | None
+    codes: list[str]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -34,13 +34,9 @@ class RecoveryCodesResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        codes: list[str] | None
-        if isinstance(self.codes, list):
-            codes = self.codes
+        codes = self.codes
 
 
-        else:
-            codes = self.codes
 
 
         field_dict: dict[str, Any] = {}
@@ -56,20 +52,7 @@ class RecoveryCodesResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_codes(data: object) -> list[str] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                codes_type_0 = cast(list[str], data)
-
-                return codes_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None, data)
-
-        codes = _parse_codes(d.pop("codes"))
+        codes = cast(list[str], d.pop("codes"))
 
 
         recovery_codes_response = cls(

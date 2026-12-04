@@ -27,11 +27,11 @@ class TokenListResponse:
     """ 
         Attributes:
             policy (TokenPolicy):
-            tokens (list[PersonalToken] | None):
+            tokens (list[PersonalToken]):
      """
 
     policy: TokenPolicy
-    tokens: list[PersonalToken] | None
+    tokens: list[PersonalToken]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -43,16 +43,12 @@ class TokenListResponse:
         from ..models.token_policy import TokenPolicy # noqa: PLC0415
         policy = self.policy.to_dict()
 
-        tokens: list[dict[str, Any]] | None
-        if isinstance(self.tokens, list):
-            tokens = []
-            for tokens_type_0_item_data in self.tokens:
-                tokens_type_0_item = tokens_type_0_item_data.to_dict()
-                tokens.append(tokens_type_0_item)
+        tokens = []
+        for tokens_item_data in self.tokens:
+            tokens_item = tokens_item_data.to_dict()
+            tokens.append(tokens_item)
 
 
-        else:
-            tokens = self.tokens
 
 
         field_dict: dict[str, Any] = {}
@@ -76,27 +72,14 @@ class TokenListResponse:
 
 
 
-        def _parse_tokens(data: object) -> list[PersonalToken] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                tokens_type_0 = []
-                _tokens_type_0 = data
-                for tokens_type_0_item_data in (_tokens_type_0):
-                    tokens_type_0_item = PersonalToken.from_dict(tokens_type_0_item_data)
+        tokens = []
+        _tokens = d.pop("tokens")
+        for tokens_item_data in (_tokens):
+            tokens_item = PersonalToken.from_dict(tokens_item_data)
 
 
 
-                    tokens_type_0.append(tokens_type_0_item)
-
-                return tokens_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[PersonalToken] | None, data)
-
-        tokens = _parse_tokens(d.pop("tokens"))
+            tokens.append(tokens_item)
 
 
         token_list_response = cls(

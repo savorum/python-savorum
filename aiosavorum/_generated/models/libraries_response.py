@@ -25,10 +25,10 @@ T = TypeVar("T", bound="LibrariesResponse")
 class LibrariesResponse:
     """ 
         Attributes:
-            libraries (list[Library] | None):
+            libraries (list[Library]):
      """
 
-    libraries: list[Library] | None
+    libraries: list[Library]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class LibrariesResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.library import Library # noqa: PLC0415
-        libraries: list[dict[str, Any]] | None
-        if isinstance(self.libraries, list):
-            libraries = []
-            for libraries_type_0_item_data in self.libraries:
-                libraries_type_0_item = libraries_type_0_item_data.to_dict()
-                libraries.append(libraries_type_0_item)
+        libraries = []
+        for libraries_item_data in self.libraries:
+            libraries_item = libraries_item_data.to_dict()
+            libraries.append(libraries_item)
 
 
-        else:
-            libraries = self.libraries
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class LibrariesResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.library import Library # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_libraries(data: object) -> list[Library] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                libraries_type_0 = []
-                _libraries_type_0 = data
-                for libraries_type_0_item_data in (_libraries_type_0):
-                    libraries_type_0_item = Library.from_dict(libraries_type_0_item_data)
+        libraries = []
+        _libraries = d.pop("libraries")
+        for libraries_item_data in (_libraries):
+            libraries_item = Library.from_dict(libraries_item_data)
 
 
 
-                    libraries_type_0.append(libraries_type_0_item)
-
-                return libraries_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Library] | None, data)
-
-        libraries = _parse_libraries(d.pop("libraries"))
+            libraries.append(libraries_item)
 
 
         libraries_response = cls(

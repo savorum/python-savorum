@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.group_mappings_response import GroupMappingsResponse
 from typing import cast
 
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | GroupMappingsResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | GroupMappingsResponse:
     if response.status_code == 200:
         response_200 = GroupMappingsResponse.from_dict(response.json())
 
@@ -42,13 +42,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -56,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | GroupMappingsResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | GroupMappingsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | GroupMappingsResponse]:
+) -> Response[ErrorModel | GroupMappingsResponse]:
     """ List group mappings
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -81,7 +81,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | GroupMappingsResponse]
+        Response[ErrorModel | GroupMappingsResponse]
      """
 
 
@@ -99,7 +99,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | GroupMappingsResponse | None:
+) -> ErrorModel | GroupMappingsResponse | None:
     """ List group mappings
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -111,7 +111,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | GroupMappingsResponse
+        ErrorModel | GroupMappingsResponse
      """
 
 
@@ -124,7 +124,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | GroupMappingsResponse]:
+) -> Response[ErrorModel | GroupMappingsResponse]:
     """ List group mappings
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -136,7 +136,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | GroupMappingsResponse]
+        Response[ErrorModel | GroupMappingsResponse]
      """
 
 
@@ -154,7 +154,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | GroupMappingsResponse | None:
+) -> ErrorModel | GroupMappingsResponse | None:
     """ List group mappings
 
      Instance administration. Browser session and CSRF protection are required for mutations, except
@@ -166,7 +166,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | GroupMappingsResponse
+        ErrorModel | GroupMappingsResponse
      """
 
 

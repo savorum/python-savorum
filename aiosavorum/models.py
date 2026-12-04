@@ -12,9 +12,7 @@ from .events import (
     StreamEvent,
 )
 
-AccountProblem = generated_models.AccountProblem
 AccountState = generated_models.AccountState
-Addition = generated_models.Addition
 Book = generated_models.Book
 BookSummary = generated_models.BookSummary
 BooksOutputBody = generated_models.BooksOutputBody
@@ -22,6 +20,8 @@ Capabilities = generated_models.Capabilities
 CookingInput = generated_models.CookingInput
 CookingRecord = generated_models.CookingRecord
 CreateGroceryItemsRequest = generated_models.CreateGroceryItemsRequest
+ErrorModel = generated_models.ErrorModel
+GroceryAddition = generated_models.GroceryAddition
 HealthOutputBody = generated_models.HealthOutputBody
 LibrariesResponse = generated_models.LibrariesResponse
 Library = generated_models.Library
@@ -55,9 +55,7 @@ TokenListResponse = generated_models.TokenListResponse
 
 __all__ = [
     "UNSET",
-    "AccountProblem",
     "AccountState",
-    "Addition",
     "Book",
     "BookSummary",
     "BooksOutputBody",
@@ -67,7 +65,9 @@ __all__ = [
     "CookingRecord",
     "CreateGroceryItemsRequest",
     "CursorEvent",
+    "ErrorModel",
     "EventKind",
+    "GroceryAddition",
     "HealthOutputBody",
     "LibrariesResponse",
     "Library",

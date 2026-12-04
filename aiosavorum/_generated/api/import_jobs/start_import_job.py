@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_job_start_input import ImportJobStartInput
 from ...models.import_job_start_response import ImportJobStartResponse
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportJobStartResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportJobStartResponse | None:
     if response.status_code == 202:
         response_202 = ImportJobStartResponse.from_dict(response.json())
 
@@ -64,7 +63,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -118,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportJobStartResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportJobStartResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +133,7 @@ def sync_detailed(
     body: ImportJobStartInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ImportJobStartResponse]:
+) -> Response[ErrorModel | ImportJobStartResponse]:
     """ Start an import job
 
      Takes the selected recipes out of the review session and imports them as durable work. The response
@@ -152,7 +151,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportJobStartResponse]
+        Response[ErrorModel | ImportJobStartResponse]
      """
 
 
@@ -176,7 +175,7 @@ def sync(
     body: ImportJobStartInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ImportJobStartResponse | None:
+) -> ErrorModel | ImportJobStartResponse | None:
     """ Start an import job
 
      Takes the selected recipes out of the review session and imports them as durable work. The response
@@ -194,7 +193,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportJobStartResponse
+        ErrorModel | ImportJobStartResponse
      """
 
 
@@ -213,7 +212,7 @@ async def asyncio_detailed(
     body: ImportJobStartInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ImportJobStartResponse]:
+) -> Response[ErrorModel | ImportJobStartResponse]:
     """ Start an import job
 
      Takes the selected recipes out of the review session and imports them as durable work. The response
@@ -231,7 +230,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportJobStartResponse]
+        Response[ErrorModel | ImportJobStartResponse]
      """
 
 
@@ -255,7 +254,7 @@ async def asyncio(
     body: ImportJobStartInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ImportJobStartResponse | None:
+) -> ErrorModel | ImportJobStartResponse | None:
     """ Start an import job
 
      Takes the selected recipes out of the review session and imports them as durable work. The response
@@ -273,7 +272,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportJobStartResponse
+        ErrorModel | ImportJobStartResponse
      """
 
 

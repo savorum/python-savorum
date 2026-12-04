@@ -8,10 +8,11 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.audit_response import AuditResponse
+from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
+import datetime
 
 
 
@@ -21,9 +22,9 @@ def _get_kwargs(
     actor: str | Unset = UNSET,
     category: str | Unset = UNSET,
     target: str | Unset = UNSET,
-    since: str | Unset = UNSET,
-    until: str | Unset = UNSET,
-    before: str | Unset = UNSET,
+    since: datetime.datetime | Unset = UNSET,
+    until: datetime.datetime | Unset = UNSET,
+    before: int | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -40,9 +41,15 @@ def _get_kwargs(
 
     params["target"] = target
 
-    params["since"] = since
+    json_since: str | Unset = UNSET
+    if not isinstance(since, Unset):
+        json_since = since.isoformat()
+    params["since"] = json_since
 
-    params["until"] = until
+    json_until: str | Unset = UNSET
+    if not isinstance(until, Unset):
+        json_until = until.isoformat()
+    params["until"] = json_until
 
     params["before"] = before
 
@@ -61,7 +68,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AuditResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AuditResponse | ErrorModel:
     if response.status_code == 200:
         response_200 = AuditResponse.from_dict(response.json())
 
@@ -70,13 +77,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -84,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AuditResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AuditResponse | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -100,11 +107,11 @@ def sync_detailed(
     actor: str | Unset = UNSET,
     category: str | Unset = UNSET,
     target: str | Unset = UNSET,
-    since: str | Unset = UNSET,
-    until: str | Unset = UNSET,
-    before: str | Unset = UNSET,
+    since: datetime.datetime | Unset = UNSET,
+    until: datetime.datetime | Unset = UNSET,
+    before: int | Unset = UNSET,
 
-) -> Response[AccountProblem | AuditResponse]:
+) -> Response[AuditResponse | ErrorModel]:
     """ List audit events
 
      Instance history for an administrator, or owned-library history for a library owner. Uses the
@@ -117,16 +124,16 @@ def sync_detailed(
         actor (str | Unset):
         category (str | Unset):
         target (str | Unset):
-        since (str | Unset):
-        until (str | Unset):
-        before (str | Unset):
+        since (datetime.datetime | Unset):
+        until (datetime.datetime | Unset):
+        before (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AuditResponse]
+        Response[AuditResponse | ErrorModel]
      """
 
 
@@ -154,11 +161,11 @@ def sync(
     actor: str | Unset = UNSET,
     category: str | Unset = UNSET,
     target: str | Unset = UNSET,
-    since: str | Unset = UNSET,
-    until: str | Unset = UNSET,
-    before: str | Unset = UNSET,
+    since: datetime.datetime | Unset = UNSET,
+    until: datetime.datetime | Unset = UNSET,
+    before: int | Unset = UNSET,
 
-) -> AccountProblem | AuditResponse | None:
+) -> AuditResponse | ErrorModel | None:
     """ List audit events
 
      Instance history for an administrator, or owned-library history for a library owner. Uses the
@@ -171,16 +178,16 @@ def sync(
         actor (str | Unset):
         category (str | Unset):
         target (str | Unset):
-        since (str | Unset):
-        until (str | Unset):
-        before (str | Unset):
+        since (datetime.datetime | Unset):
+        until (datetime.datetime | Unset):
+        before (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AuditResponse
+        AuditResponse | ErrorModel
      """
 
 
@@ -203,11 +210,11 @@ async def asyncio_detailed(
     actor: str | Unset = UNSET,
     category: str | Unset = UNSET,
     target: str | Unset = UNSET,
-    since: str | Unset = UNSET,
-    until: str | Unset = UNSET,
-    before: str | Unset = UNSET,
+    since: datetime.datetime | Unset = UNSET,
+    until: datetime.datetime | Unset = UNSET,
+    before: int | Unset = UNSET,
 
-) -> Response[AccountProblem | AuditResponse]:
+) -> Response[AuditResponse | ErrorModel]:
     """ List audit events
 
      Instance history for an administrator, or owned-library history for a library owner. Uses the
@@ -220,16 +227,16 @@ async def asyncio_detailed(
         actor (str | Unset):
         category (str | Unset):
         target (str | Unset):
-        since (str | Unset):
-        until (str | Unset):
-        before (str | Unset):
+        since (datetime.datetime | Unset):
+        until (datetime.datetime | Unset):
+        before (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AuditResponse]
+        Response[AuditResponse | ErrorModel]
      """
 
 
@@ -257,11 +264,11 @@ async def asyncio(
     actor: str | Unset = UNSET,
     category: str | Unset = UNSET,
     target: str | Unset = UNSET,
-    since: str | Unset = UNSET,
-    until: str | Unset = UNSET,
-    before: str | Unset = UNSET,
+    since: datetime.datetime | Unset = UNSET,
+    until: datetime.datetime | Unset = UNSET,
+    before: int | Unset = UNSET,
 
-) -> AccountProblem | AuditResponse | None:
+) -> AuditResponse | ErrorModel | None:
     """ List audit events
 
      Instance history for an administrator, or owned-library history for a library owner. Uses the
@@ -274,16 +281,16 @@ async def asyncio(
         actor (str | Unset):
         category (str | Unset):
         target (str | Unset):
-        since (str | Unset):
-        until (str | Unset):
-        before (str | Unset):
+        since (datetime.datetime | Unset):
+        until (datetime.datetime | Unset):
+        before (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AuditResponse
+        AuditResponse | ErrorModel
      """
 
 

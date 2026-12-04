@@ -10,12 +10,7 @@ from ... import errors
 
 from ...models.complete_native_browser_login_body import CompleteNativeBrowserLoginBody
 from ...models.complete_native_browser_login_response_200 import CompleteNativeBrowserLoginResponse200
-from ...models.complete_native_browser_login_response_400 import CompleteNativeBrowserLoginResponse400
-from ...models.complete_native_browser_login_response_401 import CompleteNativeBrowserLoginResponse401
-from ...models.complete_native_browser_login_response_403 import CompleteNativeBrowserLoginResponse403
-from ...models.complete_native_browser_login_response_404 import CompleteNativeBrowserLoginResponse404
-from ...models.complete_native_browser_login_response_429 import CompleteNativeBrowserLoginResponse429
-from ...models.complete_native_browser_login_response_500 import CompleteNativeBrowserLoginResponse500
+from ...models.error_model import ErrorModel
 from typing import cast
 
 
@@ -52,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CompleteNativeBrowserLoginResponse200 | ErrorModel | None:
     if response.status_code == 200:
         response_200 = CompleteNativeBrowserLoginResponse200.from_dict(response.json())
 
@@ -61,42 +56,42 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 400:
-        response_400 = CompleteNativeBrowserLoginResponse400.from_dict(response.json())
+        response_400 = ErrorModel.from_dict(response.json())
 
 
 
         return response_400
 
     if response.status_code == 401:
-        response_401 = CompleteNativeBrowserLoginResponse401.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
     if response.status_code == 403:
-        response_403 = CompleteNativeBrowserLoginResponse403.from_dict(response.json())
+        response_403 = ErrorModel.from_dict(response.json())
 
 
 
         return response_403
 
     if response.status_code == 404:
-        response_404 = CompleteNativeBrowserLoginResponse404.from_dict(response.json())
+        response_404 = ErrorModel.from_dict(response.json())
 
 
 
         return response_404
 
     if response.status_code == 429:
-        response_429 = CompleteNativeBrowserLoginResponse429.from_dict(response.json())
+        response_429 = ErrorModel.from_dict(response.json())
 
 
 
         return response_429
 
     if response.status_code == 500:
-        response_500 = CompleteNativeBrowserLoginResponse500.from_dict(response.json())
+        response_500 = ErrorModel.from_dict(response.json())
 
 
 
@@ -108,7 +103,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -124,7 +119,7 @@ def sync_detailed(
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500]:
+) -> Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -140,7 +135,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500]
+        Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]
      """
 
 
@@ -164,7 +159,7 @@ def sync(
     origin: str,
     x_csrf_token: str,
 
-) -> CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500 | None:
+) -> CompleteNativeBrowserLoginResponse200 | ErrorModel | None:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -180,7 +175,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500
+        CompleteNativeBrowserLoginResponse200 | ErrorModel
      """
 
 
@@ -199,7 +194,7 @@ async def asyncio_detailed(
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500]:
+) -> Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -215,7 +210,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500]
+        Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]
      """
 
 
@@ -239,7 +234,7 @@ async def asyncio(
     origin: str,
     x_csrf_token: str,
 
-) -> CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500 | None:
+) -> CompleteNativeBrowserLoginResponse200 | ErrorModel | None:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -255,7 +250,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CompleteNativeBrowserLoginResponse200 | CompleteNativeBrowserLoginResponse400 | CompleteNativeBrowserLoginResponse401 | CompleteNativeBrowserLoginResponse403 | CompleteNativeBrowserLoginResponse404 | CompleteNativeBrowserLoginResponse429 | CompleteNativeBrowserLoginResponse500
+        CompleteNativeBrowserLoginResponse200 | ErrorModel
      """
 
 

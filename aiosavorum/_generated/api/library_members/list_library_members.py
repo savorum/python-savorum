@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.members_response import MembersResponse
 from typing import cast
 
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | MembersResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | MembersResponse:
     if response.status_code == 200:
         response_200 = MembersResponse.from_dict(response.json())
 
@@ -43,13 +43,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -57,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | MembersResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | MembersResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,7 +71,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | MembersResponse]:
+) -> Response[ErrorModel | MembersResponse]:
     """ List library members
 
      Library ownership required. Uses the persisted local-mode user when authentication is disabled.
@@ -87,7 +87,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | MembersResponse]
+        Response[ErrorModel | MembersResponse]
      """
 
 
@@ -107,7 +107,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | MembersResponse | None:
+) -> ErrorModel | MembersResponse | None:
     """ List library members
 
      Library ownership required. Uses the persisted local-mode user when authentication is disabled.
@@ -123,7 +123,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | MembersResponse
+        ErrorModel | MembersResponse
      """
 
 
@@ -138,7 +138,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | MembersResponse]:
+) -> Response[ErrorModel | MembersResponse]:
     """ List library members
 
      Library ownership required. Uses the persisted local-mode user when authentication is disabled.
@@ -154,7 +154,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | MembersResponse]
+        Response[ErrorModel | MembersResponse]
      """
 
 
@@ -174,7 +174,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | MembersResponse | None:
+) -> ErrorModel | MembersResponse | None:
     """ List library members
 
      Library ownership required. Uses the persisted local-mode user when authentication is disabled.
@@ -190,7 +190,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | MembersResponse
+        ErrorModel | MembersResponse
      """
 
 

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.create_import_preview_body import CreateImportPreviewBody
 from ...models.error_model import ErrorModel
 from ...models.import_preview_response import ImportPreviewResponse
@@ -41,7 +40,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportPreviewResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportPreviewResponse | None:
     if response.status_code == 200:
         response_200 = ImportPreviewResponse.from_dict(response.json())
 
@@ -57,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -118,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportPreviewResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportPreviewResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -132,7 +131,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CreateImportPreviewBody,
 
-) -> Response[AccountProblem | ErrorModel | ImportPreviewResponse]:
+) -> Response[ErrorModel | ImportPreviewResponse]:
     """ Create an import preview
 
      Accepts every format the exchange service understands: SREF documents, packages, bundles, saved
@@ -146,7 +145,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportPreviewResponse]
+        Response[ErrorModel | ImportPreviewResponse]
      """
 
 
@@ -166,7 +165,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CreateImportPreviewBody,
 
-) -> AccountProblem | ErrorModel | ImportPreviewResponse | None:
+) -> ErrorModel | ImportPreviewResponse | None:
     """ Create an import preview
 
      Accepts every format the exchange service understands: SREF documents, packages, bundles, saved
@@ -180,7 +179,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportPreviewResponse
+        ErrorModel | ImportPreviewResponse
      """
 
 
@@ -195,7 +194,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CreateImportPreviewBody,
 
-) -> Response[AccountProblem | ErrorModel | ImportPreviewResponse]:
+) -> Response[ErrorModel | ImportPreviewResponse]:
     """ Create an import preview
 
      Accepts every format the exchange service understands: SREF documents, packages, bundles, saved
@@ -209,7 +208,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportPreviewResponse]
+        Response[ErrorModel | ImportPreviewResponse]
      """
 
 
@@ -229,7 +228,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CreateImportPreviewBody,
 
-) -> AccountProblem | ErrorModel | ImportPreviewResponse | None:
+) -> ErrorModel | ImportPreviewResponse | None:
     """ Create an import preview
 
      Accepts every format the exchange service understands: SREF documents, packages, bundles, saved
@@ -243,7 +242,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportPreviewResponse
+        ErrorModel | ImportPreviewResponse
      """
 
 

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.user_preferences import UserPreferences
 from ...types import UNSET, Unset
@@ -42,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | UserPreferences:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | UserPreferences:
     if response.status_code == 200:
         response_200 = UserPreferences.from_dict(response.json())
 
@@ -51,7 +50,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -65,7 +64,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | UserPreferences]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | UserPreferences]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,7 +78,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     accept_language: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | UserPreferences]:
+) -> Response[ErrorModel | UserPreferences]:
     """ Get preferences
 
     Args:
@@ -90,7 +89,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | UserPreferences]
+        Response[ErrorModel | UserPreferences]
      """
 
 
@@ -110,7 +109,7 @@ def sync(
     client: AuthenticatedClient | Client,
     accept_language: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | UserPreferences | None:
+) -> ErrorModel | UserPreferences | None:
     """ Get preferences
 
     Args:
@@ -121,7 +120,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | UserPreferences
+        ErrorModel | UserPreferences
      """
 
 
@@ -136,7 +135,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     accept_language: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | UserPreferences]:
+) -> Response[ErrorModel | UserPreferences]:
     """ Get preferences
 
     Args:
@@ -147,7 +146,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | UserPreferences]
+        Response[ErrorModel | UserPreferences]
      """
 
 
@@ -167,7 +166,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     accept_language: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | UserPreferences | None:
+) -> ErrorModel | UserPreferences | None:
     """ Get preferences
 
     Args:
@@ -178,7 +177,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | UserPreferences
+        ErrorModel | UserPreferences
      """
 
 

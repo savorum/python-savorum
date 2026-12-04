@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.cooking_input import CookingInput
 from ...models.cooking_record import CookingRecord
 from ...models.error_model import ErrorModel
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | CookingRecord | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CookingRecord | ErrorModel | None:
     if response.status_code == 201:
         response_201 = CookingRecord.from_dict(response.json())
 
@@ -64,7 +63,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -118,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | CookingRecord | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CookingRecord | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +133,7 @@ def sync_detailed(
     body: CookingInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | CookingRecord | ErrorModel]:
+) -> Response[CookingRecord | ErrorModel]:
     """ Record a cooking
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -150,7 +149,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CookingRecord | ErrorModel]
+        Response[CookingRecord | ErrorModel]
      """
 
 
@@ -174,7 +173,7 @@ def sync(
     body: CookingInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | CookingRecord | ErrorModel | None:
+) -> CookingRecord | ErrorModel | None:
     """ Record a cooking
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -190,7 +189,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CookingRecord | ErrorModel
+        CookingRecord | ErrorModel
      """
 
 
@@ -209,7 +208,7 @@ async def asyncio_detailed(
     body: CookingInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[AccountProblem | CookingRecord | ErrorModel]:
+) -> Response[CookingRecord | ErrorModel]:
     """ Record a cooking
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -225,7 +224,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CookingRecord | ErrorModel]
+        Response[CookingRecord | ErrorModel]
      """
 
 
@@ -249,7 +248,7 @@ async def asyncio(
     body: CookingInput,
     idempotency_key: str | Unset = UNSET,
 
-) -> AccountProblem | CookingRecord | ErrorModel | None:
+) -> CookingRecord | ErrorModel | None:
     """ Record a cooking
 
       Creation accepts Idempotency-Key; reuse it only with the same request. Receipts last at least 24
@@ -265,7 +264,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CookingRecord | ErrorModel
+        CookingRecord | ErrorModel
      """
 
 

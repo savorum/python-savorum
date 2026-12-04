@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.book_selection_summary_kind import BookSelectionSummaryKind
 from ..types import UNSET, Unset
 
 
@@ -24,7 +25,7 @@ class BookSelectionSummary:
     """ 
         Attributes:
             id (str):
-            kind (str):
+            kind (BookSelectionSummaryKind):
             revision (int):
             title (str):
             author (str | Unset):
@@ -35,7 +36,7 @@ class BookSelectionSummary:
      """
 
     id: str
-    kind: str
+    kind: BookSelectionSummaryKind
     revision: int
     title: str
     author: str | Unset = UNSET
@@ -52,7 +53,7 @@ class BookSelectionSummary:
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        kind = self.kind
+        kind = self.kind.value
 
         revision = self.revision
 
@@ -97,7 +98,10 @@ class BookSelectionSummary:
         d = dict(src_dict)
         id = d.pop("id")
 
-        kind = d.pop("kind")
+        kind = BookSelectionSummaryKind(d.pop("kind"))
+
+
+
 
         revision = d.pop("revision")
 

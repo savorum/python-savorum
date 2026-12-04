@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.calendar_feeds_output_body import CalendarFeedsOutputBody
 from ...models.error_model import ErrorModel
 from typing import cast
@@ -34,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | CalendarFeedsOutputBody | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CalendarFeedsOutputBody | ErrorModel:
     if response.status_code == 200:
         response_200 = CalendarFeedsOutputBody.from_dict(response.json())
 
@@ -43,7 +42,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -57,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | CalendarFeedsOutputBody | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CalendarFeedsOutputBody | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -70,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | CalendarFeedsOutputBody | ErrorModel]:
+) -> Response[CalendarFeedsOutputBody | ErrorModel]:
     """ List calendar feeds
 
      Lists the feeds the reader created for the selected library. A library owner sees every feed
@@ -81,7 +80,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CalendarFeedsOutputBody | ErrorModel]
+        Response[CalendarFeedsOutputBody | ErrorModel]
      """
 
 
@@ -99,7 +98,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | CalendarFeedsOutputBody | ErrorModel | None:
+) -> CalendarFeedsOutputBody | ErrorModel | None:
     """ List calendar feeds
 
      Lists the feeds the reader created for the selected library. A library owner sees every feed
@@ -110,7 +109,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CalendarFeedsOutputBody | ErrorModel
+        CalendarFeedsOutputBody | ErrorModel
      """
 
 
@@ -123,7 +122,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | CalendarFeedsOutputBody | ErrorModel]:
+) -> Response[CalendarFeedsOutputBody | ErrorModel]:
     """ List calendar feeds
 
      Lists the feeds the reader created for the selected library. A library owner sees every feed
@@ -134,7 +133,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CalendarFeedsOutputBody | ErrorModel]
+        Response[CalendarFeedsOutputBody | ErrorModel]
      """
 
 
@@ -152,7 +151,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | CalendarFeedsOutputBody | ErrorModel | None:
+) -> CalendarFeedsOutputBody | ErrorModel | None:
     """ List calendar feeds
 
      Lists the feeds the reader created for the selected library. A library owner sees every feed
@@ -163,7 +162,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CalendarFeedsOutputBody | ErrorModel
+        CalendarFeedsOutputBody | ErrorModel
      """
 
 

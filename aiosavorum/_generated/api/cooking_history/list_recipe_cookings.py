@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.cooking_history import CookingHistory
 from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | CookingHistory | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CookingHistory | ErrorModel | None:
     if response.status_code == 200:
         response_200 = CookingHistory.from_dict(response.json())
 
@@ -57,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -90,7 +89,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | CookingHistory | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CookingHistory | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -106,7 +105,7 @@ def sync_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> Response[AccountProblem | CookingHistory | ErrorModel]:
+) -> Response[CookingHistory | ErrorModel]:
     """ List cookings
 
      Returns the remembered cookings, most recent first, with the count and most recent date derived from
@@ -122,7 +121,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CookingHistory | ErrorModel]
+        Response[CookingHistory | ErrorModel]
      """
 
 
@@ -146,7 +145,7 @@ def sync(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> AccountProblem | CookingHistory | ErrorModel | None:
+) -> CookingHistory | ErrorModel | None:
     """ List cookings
 
      Returns the remembered cookings, most recent first, with the count and most recent date derived from
@@ -162,7 +161,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CookingHistory | ErrorModel
+        CookingHistory | ErrorModel
      """
 
 
@@ -181,7 +180,7 @@ async def asyncio_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> Response[AccountProblem | CookingHistory | ErrorModel]:
+) -> Response[CookingHistory | ErrorModel]:
     """ List cookings
 
      Returns the remembered cookings, most recent first, with the count and most recent date derived from
@@ -197,7 +196,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | CookingHistory | ErrorModel]
+        Response[CookingHistory | ErrorModel]
      """
 
 
@@ -221,7 +220,7 @@ async def asyncio(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
 
-) -> AccountProblem | CookingHistory | ErrorModel | None:
+) -> CookingHistory | ErrorModel | None:
     """ List cookings
 
      Returns the remembered cookings, most recent first, with the count and most recent date derived from
@@ -237,7 +236,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | CookingHistory | ErrorModel
+        CookingHistory | ErrorModel
      """
 
 

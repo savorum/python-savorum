@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.users_response import UsersResponse
 from typing import cast
 
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | UsersResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | UsersResponse:
     if response.status_code == 200:
         response_200 = UsersResponse.from_dict(response.json())
 
@@ -42,13 +42,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -56,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | UsersResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | UsersResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | UsersResponse]:
+) -> Response[ErrorModel | UsersResponse]:
     """ List users
 
      Instance administration. Uses the persisted local-mode user when authentication is disabled.
@@ -82,7 +82,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | UsersResponse]
+        Response[ErrorModel | UsersResponse]
      """
 
 
@@ -100,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | UsersResponse | None:
+) -> ErrorModel | UsersResponse | None:
     """ List users
 
      Instance administration. Uses the persisted local-mode user when authentication is disabled.
@@ -113,7 +113,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | UsersResponse
+        ErrorModel | UsersResponse
      """
 
 
@@ -126,7 +126,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | UsersResponse]:
+) -> Response[ErrorModel | UsersResponse]:
     """ List users
 
      Instance administration. Uses the persisted local-mode user when authentication is disabled.
@@ -139,7 +139,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | UsersResponse]
+        Response[ErrorModel | UsersResponse]
      """
 
 
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | UsersResponse | None:
+) -> ErrorModel | UsersResponse | None:
     """ List users
 
      Instance administration. Uses the persisted local-mode user when authentication is disabled.
@@ -170,7 +170,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | UsersResponse
+        ErrorModel | UsersResponse
      """
 
 

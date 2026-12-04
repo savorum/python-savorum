@@ -8,10 +8,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
-from ...models.input_ import Input
-from ...models.subscription import Subscription
+from ...models.webhook_subscription import WebhookSubscription
+from ...models.webhook_subscription_input import WebhookSubscriptionInput
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -20,7 +19,7 @@ from typing import cast
 def _get_kwargs(
     id: str,
     *,
-    body: Input,
+    body: WebhookSubscriptionInput,
     if_match: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -48,9 +47,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | Subscription:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | WebhookSubscription:
     if response.status_code == 200:
-        response_200 = Subscription.from_dict(response.json())
+        response_200 = WebhookSubscription.from_dict(response.json())
 
 
 
@@ -64,7 +63,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -78,7 +77,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | Subscription]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | WebhookSubscription]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -91,23 +90,23 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Subscription]:
+) -> Response[ErrorModel | WebhookSubscription]:
     """ Update instance webhook
 
     Args:
         id (str):
         if_match (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Subscription]
+        Response[ErrorModel | WebhookSubscription]
      """
 
 
@@ -128,23 +127,23 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Subscription | None:
+) -> ErrorModel | WebhookSubscription | None:
     """ Update instance webhook
 
     Args:
         id (str):
         if_match (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Subscription
+        ErrorModel | WebhookSubscription
      """
 
 
@@ -160,23 +159,23 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Subscription]:
+) -> Response[ErrorModel | WebhookSubscription]:
     """ Update instance webhook
 
     Args:
         id (str):
         if_match (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Subscription]
+        Response[ErrorModel | WebhookSubscription]
      """
 
 
@@ -197,23 +196,23 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Input,
+    body: WebhookSubscriptionInput,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Subscription | None:
+) -> ErrorModel | WebhookSubscription | None:
     """ Update instance webhook
 
     Args:
         id (str):
         if_match (str | Unset):
-        body (Input):
+        body (WebhookSubscriptionInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Subscription
+        ErrorModel | WebhookSubscription
      """
 
 

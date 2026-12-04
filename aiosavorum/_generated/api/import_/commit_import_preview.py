@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.import_preview_commit_input import ImportPreviewCommitInput
 from ...models.import_preview_commit_response import ImportPreviewCommitResponse
@@ -43,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ImportPreviewCommitResponse | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ImportPreviewCommitResponse | None:
     if response.status_code == 200:
         response_200 = ImportPreviewCommitResponse.from_dict(response.json())
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -120,7 +119,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ImportPreviewCommitResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ImportPreviewCommitResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -135,7 +134,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ImportPreviewCommitInput,
 
-) -> Response[AccountProblem | ErrorModel | ImportPreviewCommitResponse]:
+) -> Response[ErrorModel | ImportPreviewCommitResponse]:
     """ Commit an import preview
 
      Either `item_ids` with an `on_duplicate` policy, or `resolutions` naming what to do with each item
@@ -152,7 +151,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportPreviewCommitResponse]
+        Response[ErrorModel | ImportPreviewCommitResponse]
      """
 
 
@@ -174,7 +173,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ImportPreviewCommitInput,
 
-) -> AccountProblem | ErrorModel | ImportPreviewCommitResponse | None:
+) -> ErrorModel | ImportPreviewCommitResponse | None:
     """ Commit an import preview
 
      Either `item_ids` with an `on_duplicate` policy, or `resolutions` naming what to do with each item
@@ -191,7 +190,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportPreviewCommitResponse
+        ErrorModel | ImportPreviewCommitResponse
      """
 
 
@@ -208,7 +207,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ImportPreviewCommitInput,
 
-) -> Response[AccountProblem | ErrorModel | ImportPreviewCommitResponse]:
+) -> Response[ErrorModel | ImportPreviewCommitResponse]:
     """ Commit an import preview
 
      Either `item_ids` with an `on_duplicate` policy, or `resolutions` naming what to do with each item
@@ -225,7 +224,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ImportPreviewCommitResponse]
+        Response[ErrorModel | ImportPreviewCommitResponse]
      """
 
 
@@ -247,7 +246,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ImportPreviewCommitInput,
 
-) -> AccountProblem | ErrorModel | ImportPreviewCommitResponse | None:
+) -> ErrorModel | ImportPreviewCommitResponse | None:
     """ Commit an import preview
 
      Either `item_ids` with an `on_duplicate` policy, or `resolutions` naming what to do with each item
@@ -264,7 +263,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ImportPreviewCommitResponse
+        ErrorModel | ImportPreviewCommitResponse
      """
 
 

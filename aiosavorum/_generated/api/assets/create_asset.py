@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.asset_blob import AssetBlob
 from ...models.error_model import ErrorModel
 from ...types import File, FileTypes
@@ -54,7 +53,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | AssetBlob | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AssetBlob | ErrorModel | None:
     if response.status_code == 201:
         response_201 = AssetBlob.from_dict(response.json())
 
@@ -70,7 +69,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -131,7 +130,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | AssetBlob | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AssetBlob | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,7 +147,7 @@ def sync_detailed(
     x_asset_sha256: str | Unset = UNSET,
     x_asset_size: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AssetBlob | ErrorModel]:
+) -> Response[AssetBlob | ErrorModel]:
     """ Upload an asset
 
     Args:
@@ -162,7 +161,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AssetBlob | ErrorModel]
+        Response[AssetBlob | ErrorModel]
      """
 
 
@@ -188,7 +187,7 @@ def sync(
     x_asset_sha256: str | Unset = UNSET,
     x_asset_size: str | Unset = UNSET,
 
-) -> AccountProblem | AssetBlob | ErrorModel | None:
+) -> AssetBlob | ErrorModel | None:
     """ Upload an asset
 
     Args:
@@ -202,7 +201,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AssetBlob | ErrorModel
+        AssetBlob | ErrorModel
      """
 
 
@@ -223,7 +222,7 @@ async def asyncio_detailed(
     x_asset_sha256: str | Unset = UNSET,
     x_asset_size: str | Unset = UNSET,
 
-) -> Response[AccountProblem | AssetBlob | ErrorModel]:
+) -> Response[AssetBlob | ErrorModel]:
     """ Upload an asset
 
     Args:
@@ -237,7 +236,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | AssetBlob | ErrorModel]
+        Response[AssetBlob | ErrorModel]
      """
 
 
@@ -263,7 +262,7 @@ async def asyncio(
     x_asset_sha256: str | Unset = UNSET,
     x_asset_size: str | Unset = UNSET,
 
-) -> AccountProblem | AssetBlob | ErrorModel | None:
+) -> AssetBlob | ErrorModel | None:
     """ Upload an asset
 
     Args:
@@ -277,7 +276,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | AssetBlob | ErrorModel
+        AssetBlob | ErrorModel
      """
 
 

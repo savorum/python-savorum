@@ -25,10 +25,10 @@ T = TypeVar("T", bound="AuditResponse")
 class AuditResponse:
     """ 
         Attributes:
-            events (list[AuditEvent] | None):
+            events (list[AuditEvent]):
      """
 
-    events: list[AuditEvent] | None
+    events: list[AuditEvent]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class AuditResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.audit_event import AuditEvent # noqa: PLC0415
-        events: list[dict[str, Any]] | None
-        if isinstance(self.events, list):
-            events = []
-            for events_type_0_item_data in self.events:
-                events_type_0_item = events_type_0_item_data.to_dict()
-                events.append(events_type_0_item)
+        events = []
+        for events_item_data in self.events:
+            events_item = events_item_data.to_dict()
+            events.append(events_item)
 
 
-        else:
-            events = self.events
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class AuditResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.audit_event import AuditEvent # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_events(data: object) -> list[AuditEvent] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                events_type_0 = []
-                _events_type_0 = data
-                for events_type_0_item_data in (_events_type_0):
-                    events_type_0_item = AuditEvent.from_dict(events_type_0_item_data)
+        events = []
+        _events = d.pop("events")
+        for events_item_data in (_events):
+            events_item = AuditEvent.from_dict(events_item_data)
 
 
 
-                    events_type_0.append(events_type_0_item)
-
-                return events_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[AuditEvent] | None, data)
-
-        events = _parse_events(d.pop("events"))
+            events.append(events_item)
 
 
         audit_response = cls(

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.token_grant import TokenGrant
 from ...models.token_request import TokenRequest
@@ -47,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | TokenGrant:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | TokenGrant:
     if response.status_code == 200:
         response_200 = TokenGrant.from_dict(response.json())
 
@@ -63,13 +62,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -77,7 +76,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | TokenGrant]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | TokenGrant]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,7 +91,7 @@ def sync_detailed(
     body: TokenRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | TokenGrant]:
+) -> Response[ErrorModel | TokenGrant]:
     """ Create an API token
 
      Requires authentication within the last five minutes. The secret appears once in this response and
@@ -110,7 +109,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | TokenGrant]
+        Response[ErrorModel | TokenGrant]
      """
 
 
@@ -132,7 +131,7 @@ def sync(
     body: TokenRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | TokenGrant | None:
+) -> ErrorModel | TokenGrant | None:
     """ Create an API token
 
      Requires authentication within the last five minutes. The secret appears once in this response and
@@ -150,7 +149,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | TokenGrant
+        ErrorModel | TokenGrant
      """
 
 
@@ -167,7 +166,7 @@ async def asyncio_detailed(
     body: TokenRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | TokenGrant]:
+) -> Response[ErrorModel | TokenGrant]:
     """ Create an API token
 
      Requires authentication within the last five minutes. The secret appears once in this response and
@@ -185,7 +184,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | TokenGrant]
+        Response[ErrorModel | TokenGrant]
      """
 
 
@@ -207,7 +206,7 @@ async def asyncio(
     body: TokenRequest,
     x_csrf_token: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | TokenGrant | None:
+) -> ErrorModel | TokenGrant | None:
     """ Create an API token
 
      Requires authentication within the last five minutes. The secret appears once in this response and
@@ -225,7 +224,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | TokenGrant
+        ErrorModel | TokenGrant
      """
 
 

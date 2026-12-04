@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.capabilities import Capabilities
 from ...models.error_model import ErrorModel
 from typing import cast
@@ -34,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | Capabilities | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Capabilities | ErrorModel:
     if response.status_code == 200:
         response_200 = Capabilities.from_dict(response.json())
 
@@ -43,7 +42,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -57,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | Capabilities | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Capabilities | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -70,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 
-) -> Response[AccountProblem | Capabilities | ErrorModel]:
+) -> Response[Capabilities | ErrorModel]:
     """ Discover capabilities
 
      Unauthenticated requests return product, API compatibility, interactive sign-in methods, and sign-in
@@ -97,7 +96,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Capabilities | ErrorModel]
+        Response[Capabilities | ErrorModel]
      """
 
 
@@ -115,7 +114,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 
-) -> AccountProblem | Capabilities | ErrorModel | None:
+) -> Capabilities | ErrorModel | None:
     """ Discover capabilities
 
      Unauthenticated requests return product, API compatibility, interactive sign-in methods, and sign-in
@@ -142,7 +141,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Capabilities | ErrorModel
+        Capabilities | ErrorModel
      """
 
 
@@ -155,7 +154,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 
-) -> Response[AccountProblem | Capabilities | ErrorModel]:
+) -> Response[Capabilities | ErrorModel]:
     """ Discover capabilities
 
      Unauthenticated requests return product, API compatibility, interactive sign-in methods, and sign-in
@@ -182,7 +181,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Capabilities | ErrorModel]
+        Response[Capabilities | ErrorModel]
      """
 
 
@@ -200,7 +199,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 
-) -> AccountProblem | Capabilities | ErrorModel | None:
+) -> Capabilities | ErrorModel | None:
     """ Discover capabilities
 
      Unauthenticated requests return product, API compatibility, interactive sign-in methods, and sign-in
@@ -227,7 +226,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Capabilities | ErrorModel
+        Capabilities | ErrorModel
      """
 
 

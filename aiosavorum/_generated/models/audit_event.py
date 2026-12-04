@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from typing import cast
+import datetime
 
 
 
@@ -25,7 +27,7 @@ class AuditEvent:
             action (str):
             actor_id (str):
             correlation_id (str):
-            created_at (int):
+            created_at (datetime.datetime):
             credential_id (str):
             id (int):
             library_id (str):
@@ -37,7 +39,7 @@ class AuditEvent:
     action: str
     actor_id: str
     correlation_id: str
-    created_at: int
+    created_at: datetime.datetime
     credential_id: str
     id: int
     library_id: str
@@ -57,7 +59,7 @@ class AuditEvent:
 
         correlation_id = self.correlation_id
 
-        created_at = self.created_at
+        created_at = self.created_at.isoformat()
 
         credential_id = self.credential_id
 
@@ -100,7 +102,10 @@ class AuditEvent:
 
         correlation_id = d.pop("correlation_id")
 
-        created_at = d.pop("created_at")
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+
+
+
 
         credential_id = d.pop("credential_id")
 

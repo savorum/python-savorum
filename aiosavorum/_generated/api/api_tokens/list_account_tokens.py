@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.token_list_response import TokenListResponse
 from typing import cast
 
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | TokenListResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | TokenListResponse:
     if response.status_code == 200:
         response_200 = TokenListResponse.from_dict(response.json())
 
@@ -42,13 +42,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -56,7 +56,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | TokenListResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | TokenListResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | TokenListResponse]:
+) -> Response[ErrorModel | TokenListResponse]:
     """ List API tokens
 
      Returns safe metadata and the instance token policy, never a token secret. Uses the persisted local-
@@ -82,7 +82,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | TokenListResponse]
+        Response[ErrorModel | TokenListResponse]
      """
 
 
@@ -100,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | TokenListResponse | None:
+) -> ErrorModel | TokenListResponse | None:
     """ List API tokens
 
      Returns safe metadata and the instance token policy, never a token secret. Uses the persisted local-
@@ -113,7 +113,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | TokenListResponse
+        ErrorModel | TokenListResponse
      """
 
 
@@ -126,7 +126,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | TokenListResponse]:
+) -> Response[ErrorModel | TokenListResponse]:
     """ List API tokens
 
      Returns safe metadata and the instance token policy, never a token secret. Uses the persisted local-
@@ -139,7 +139,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | TokenListResponse]
+        Response[ErrorModel | TokenListResponse]
      """
 
 
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | TokenListResponse | None:
+) -> ErrorModel | TokenListResponse | None:
     """ List API tokens
 
      Returns safe metadata and the instance token policy, never a token secret. Uses the persisted local-
@@ -170,7 +170,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | TokenListResponse
+        ErrorModel | TokenListResponse
      """
 
 

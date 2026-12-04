@@ -27,12 +27,12 @@ class InstructionSection:
     """ 
         Attributes:
             id (str):
-            steps (list[Step] | None):
+            steps (list[Step]):
             title (str | Unset):
      """
 
     id: str
-    steps: list[Step] | None
+    steps: list[Step]
     title: str | Unset = UNSET
 
 
@@ -43,16 +43,12 @@ class InstructionSection:
         from ..models.step import Step # noqa: PLC0415
         id = self.id
 
-        steps: list[dict[str, Any]] | None
-        if isinstance(self.steps, list):
-            steps = []
-            for steps_type_0_item_data in self.steps:
-                steps_type_0_item = steps_type_0_item_data.to_dict()
-                steps.append(steps_type_0_item)
+        steps = []
+        for steps_item_data in self.steps:
+            steps_item = steps_item_data.to_dict()
+            steps.append(steps_item)
 
 
-        else:
-            steps = self.steps
 
         title = self.title
 
@@ -76,27 +72,14 @@ class InstructionSection:
         d = dict(src_dict)
         id = d.pop("id")
 
-        def _parse_steps(data: object) -> list[Step] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                steps_type_0 = []
-                _steps_type_0 = data
-                for steps_type_0_item_data in (_steps_type_0):
-                    steps_type_0_item = Step.from_dict(steps_type_0_item_data)
+        steps = []
+        _steps = d.pop("steps")
+        for steps_item_data in (_steps):
+            steps_item = Step.from_dict(steps_item_data)
 
 
 
-                    steps_type_0.append(steps_type_0_item)
-
-                return steps_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Step] | None, data)
-
-        steps = _parse_steps(d.pop("steps"))
+            steps.append(steps_item)
 
 
         title = d.pop("title", UNSET)

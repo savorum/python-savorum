@@ -8,9 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
-from ...models.subscription import Subscription
+from ...models.webhook_subscription import WebhookSubscription
 from typing import cast
 
 
@@ -34,9 +33,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | list[Subscription] | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | list[WebhookSubscription] | None:
     if response.status_code == 200:
-        def _parse_response_200(data: object) -> list[Subscription] | None:
+        def _parse_response_200(data: object) -> list[WebhookSubscription] | None:
             if data is None:
                 return data
             try:
@@ -45,7 +44,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
                 response_200_type_0 = []
                 _response_200_type_0 = data
                 for response_200_type_0_item_data in (_response_200_type_0):
-                    response_200_type_0_item = Subscription.from_dict(response_200_type_0_item_data)
+                    response_200_type_0_item = WebhookSubscription.from_dict(response_200_type_0_item_data)
 
 
 
@@ -54,14 +53,14 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
                 return response_200_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[Subscription] | None, data)
+            return cast(list[WebhookSubscription] | None, data)
 
         response_200 = _parse_response_200(response.json())
 
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -75,7 +74,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | list[Subscription] | None]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | list[WebhookSubscription] | None]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -88,7 +87,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | ErrorModel | list[Subscription] | None]:
+) -> Response[ErrorModel | list[WebhookSubscription] | None]:
     """ List library webhooks
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -113,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | list[Subscription] | None]
+        Response[ErrorModel | list[WebhookSubscription] | None]
      """
 
 
@@ -131,7 +130,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | ErrorModel | list[Subscription] | None | None:
+) -> ErrorModel | list[WebhookSubscription] | None | None:
     """ List library webhooks
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -156,7 +155,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | list[Subscription] | None
+        ErrorModel | list[WebhookSubscription] | None
      """
 
 
@@ -169,7 +168,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | ErrorModel | list[Subscription] | None]:
+) -> Response[ErrorModel | list[WebhookSubscription] | None]:
     """ List library webhooks
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -194,7 +193,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | list[Subscription] | None]
+        Response[ErrorModel | list[WebhookSubscription] | None]
      """
 
 
@@ -212,7 +211,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | ErrorModel | list[Subscription] | None | None:
+) -> ErrorModel | list[WebhookSubscription] | None | None:
     """ List library webhooks
 
      Library owners manage this library's subscriptions. Instance administrators manage instance
@@ -237,7 +236,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | list[Subscription] | None
+        ErrorModel | list[WebhookSubscription] | None
      """
 
 

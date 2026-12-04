@@ -11,6 +11,7 @@ from ..types import UNSET, Unset
 from ..models.meal_input_meal_type import MealInputMealType
 from ..types import UNSET, Unset
 from typing import cast
+import datetime
 
 if TYPE_CHECKING:
   from ..models.meal_dish import MealDish
@@ -27,16 +28,16 @@ T = TypeVar("T", bound="MealInput")
 class MealInput:
     """ 
         Attributes:
-            dishes (list[MealDish] | None):
-            date (str | Unset):
+            dishes (list[MealDish]):
+            date (datetime.date | Unset):
             meal_type (MealInputMealType | Unset):
             name (str | Unset):
             notes (str | Unset):
             skipped (bool | Unset):
      """
 
-    dishes: list[MealDish] | None
-    date: str | Unset = UNSET
+    dishes: list[MealDish]
+    date: datetime.date | Unset = UNSET
     meal_type: MealInputMealType | Unset = UNSET
     name: str | Unset = UNSET
     notes: str | Unset = UNSET
@@ -48,18 +49,16 @@ class MealInput:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.meal_dish import MealDish # noqa: PLC0415
-        dishes: list[dict[str, Any]] | None
-        if isinstance(self.dishes, list):
-            dishes = []
-            for dishes_type_0_item_data in self.dishes:
-                dishes_type_0_item = dishes_type_0_item_data.to_dict()
-                dishes.append(dishes_type_0_item)
+        dishes = []
+        for dishes_item_data in self.dishes:
+            dishes_item = dishes_item_data.to_dict()
+            dishes.append(dishes_item)
 
 
-        else:
-            dishes = self.dishes
 
-        date = self.date
+        date: str | Unset = UNSET
+        if not isinstance(self.date, Unset):
+            date = self.date.isoformat()
 
         meal_type: str | Unset = UNSET
         if not isinstance(self.meal_type, Unset):
@@ -97,30 +96,25 @@ class MealInput:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.meal_dish import MealDish # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_dishes(data: object) -> list[MealDish] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                dishes_type_0 = []
-                _dishes_type_0 = data
-                for dishes_type_0_item_data in (_dishes_type_0):
-                    dishes_type_0_item = MealDish.from_dict(dishes_type_0_item_data)
+        dishes = []
+        _dishes = d.pop("dishes")
+        for dishes_item_data in (_dishes):
+            dishes_item = MealDish.from_dict(dishes_item_data)
 
 
 
-                    dishes_type_0.append(dishes_type_0_item)
-
-                return dishes_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[MealDish] | None, data)
-
-        dishes = _parse_dishes(d.pop("dishes"))
+            dishes.append(dishes_item)
 
 
-        date = d.pop("date", UNSET)
+        _date = d.pop("date", UNSET)
+        date: datetime.date | Unset
+        if isinstance(_date,  Unset):
+            date = UNSET
+        else:
+            date = datetime.date.fromisoformat(_date)
+
+
+
 
         _meal_type = d.pop("meal_type", UNSET)
         meal_type: MealInputMealType | Unset

@@ -9,15 +9,15 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error_model import ErrorModel
-from ...models.setup import Setup
-from ...models.status import Status
+from ...models.relay_setup import RelaySetup
+from ...models.relay_status import RelayStatus
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: Setup,
+    body: RelaySetup,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -41,9 +41,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | Status | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | RelayStatus | None:
     if response.status_code == 200:
-        response_200 = Status.from_dict(response.json())
+        response_200 = RelayStatus.from_dict(response.json())
 
 
 
@@ -97,7 +97,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | Status]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | RelayStatus]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -109,23 +109,23 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: Setup,
+    body: RelaySetup,
 
-) -> Response[ErrorModel | Status]:
+) -> Response[ErrorModel | RelayStatus]:
     """ Configure Connect
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
     Personal API tokens are not accepted. Enrollment secrets are never returned.
 
     Args:
-        body (Setup):
+        body (RelaySetup):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | Status]
+        Response[ErrorModel | RelayStatus]
      """
 
 
@@ -143,23 +143,23 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-    body: Setup,
+    body: RelaySetup,
 
-) -> ErrorModel | Status | None:
+) -> ErrorModel | RelayStatus | None:
     """ Configure Connect
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
     Personal API tokens are not accepted. Enrollment secrets are never returned.
 
     Args:
-        body (Setup):
+        body (RelaySetup):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | Status
+        ErrorModel | RelayStatus
      """
 
 
@@ -172,23 +172,23 @@ body=body,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: Setup,
+    body: RelaySetup,
 
-) -> Response[ErrorModel | Status]:
+) -> Response[ErrorModel | RelayStatus]:
     """ Configure Connect
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
     Personal API tokens are not accepted. Enrollment secrets are never returned.
 
     Args:
-        body (Setup):
+        body (RelaySetup):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | Status]
+        Response[ErrorModel | RelayStatus]
      """
 
 
@@ -206,23 +206,23 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: Setup,
+    body: RelaySetup,
 
-) -> ErrorModel | Status | None:
+) -> ErrorModel | RelayStatus | None:
     """ Configure Connect
 
      Requires an authenticated instance administrator browser session. Mutations require X-CSRF-Token.
     Personal API tokens are not accepted. Enrollment secrets are never returned.
 
     Args:
-        body (Setup):
+        body (RelaySetup):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | Status
+        ErrorModel | RelayStatus
      """
 
 

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.draft_translation_input_body import DraftTranslationInputBody
 from ...models.error_model import ErrorModel
 from ...models.recipe_document import RecipeDocument
@@ -43,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | RecipeDocument | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | RecipeDocument | None:
     if response.status_code == 200:
         response_200 = RecipeDocument.from_dict(response.json())
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -92,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | RecipeDocument]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | RecipeDocument]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -107,7 +106,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: DraftTranslationInputBody,
 
-) -> Response[AccountProblem | ErrorModel | RecipeDocument]:
+) -> Response[ErrorModel | RecipeDocument]:
     """ Start a translation
 
      Returns an unsaved document for a new rendition. Nothing is stored. The title is the source recipe's
@@ -122,7 +121,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | RecipeDocument]
+        Response[ErrorModel | RecipeDocument]
      """
 
 
@@ -144,7 +143,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: DraftTranslationInputBody,
 
-) -> AccountProblem | ErrorModel | RecipeDocument | None:
+) -> ErrorModel | RecipeDocument | None:
     """ Start a translation
 
      Returns an unsaved document for a new rendition. Nothing is stored. The title is the source recipe's
@@ -159,7 +158,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | RecipeDocument
+        ErrorModel | RecipeDocument
      """
 
 
@@ -176,7 +175,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: DraftTranslationInputBody,
 
-) -> Response[AccountProblem | ErrorModel | RecipeDocument]:
+) -> Response[ErrorModel | RecipeDocument]:
     """ Start a translation
 
      Returns an unsaved document for a new rendition. Nothing is stored. The title is the source recipe's
@@ -191,7 +190,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | RecipeDocument]
+        Response[ErrorModel | RecipeDocument]
      """
 
 
@@ -213,7 +212,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: DraftTranslationInputBody,
 
-) -> AccountProblem | ErrorModel | RecipeDocument | None:
+) -> ErrorModel | RecipeDocument | None:
     """ Start a translation
 
      Returns an unsaved document for a new rendition. Nothing is stored. The title is the source recipe's
@@ -228,7 +227,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | RecipeDocument
+        ErrorModel | RecipeDocument
      """
 
 

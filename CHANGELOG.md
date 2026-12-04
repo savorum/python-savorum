@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Require Savorum Core 0.10.0 or later. Account, token, invitation, and audit timestamps and the audit `since` and `until` filters are `datetime` values.
+- Rename `AccountProblem` to `ErrorModel` and `Addition` to `GroceryAddition`, matching the API.
+
 ## 0.3.0
 
 - Give clients a finite default timeout, `DEFAULT_TIMEOUT`: 30 seconds, with 10 seconds to connect. Pass `timeout` to change it.

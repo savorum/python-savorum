@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
+from ...models.error_model import ErrorModel
 from ...models.invitation_list_response import InvitationListResponse
 from typing import cast
 
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | InvitationListResponse:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | InvitationListResponse:
     if response.status_code == 200:
         response_200 = InvitationListResponse.from_dict(response.json())
 
@@ -43,13 +43,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
         return response_401
 
-    response_default = AccountProblem.from_dict(response.json())
+    response_default = ErrorModel.from_dict(response.json())
 
 
 
@@ -57,7 +57,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | InvitationListResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | InvitationListResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,7 +71,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | InvitationListResponse]:
+) -> Response[ErrorModel | InvitationListResponse]:
     """ List invitations
 
      Metadata and accepted or revoked state, never the secret. Browser session and CSRF protection are
@@ -86,7 +86,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | InvitationListResponse]
+        Response[ErrorModel | InvitationListResponse]
      """
 
 
@@ -106,7 +106,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | InvitationListResponse | None:
+) -> ErrorModel | InvitationListResponse | None:
     """ List invitations
 
      Metadata and accepted or revoked state, never the secret. Browser session and CSRF protection are
@@ -121,7 +121,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | InvitationListResponse
+        ErrorModel | InvitationListResponse
      """
 
 
@@ -136,7 +136,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[AccountProblem | InvitationListResponse]:
+) -> Response[ErrorModel | InvitationListResponse]:
     """ List invitations
 
      Metadata and accepted or revoked state, never the secret. Browser session and CSRF protection are
@@ -151,7 +151,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | InvitationListResponse]
+        Response[ErrorModel | InvitationListResponse]
      """
 
 
@@ -171,7 +171,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> AccountProblem | InvitationListResponse | None:
+) -> ErrorModel | InvitationListResponse | None:
     """ List invitations
 
      Metadata and accepted or revoked state, never the secret. Browser session and CSRF protection are
@@ -186,7 +186,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | InvitationListResponse
+        ErrorModel | InvitationListResponse
      """
 
 

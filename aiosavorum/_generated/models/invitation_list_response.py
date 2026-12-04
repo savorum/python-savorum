@@ -25,10 +25,10 @@ T = TypeVar("T", bound="InvitationListResponse")
 class InvitationListResponse:
     """ 
         Attributes:
-            invitations (list[Invitation] | None):
+            invitations (list[Invitation]):
      """
 
-    invitations: list[Invitation] | None
+    invitations: list[Invitation]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class InvitationListResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.invitation import Invitation # noqa: PLC0415
-        invitations: list[dict[str, Any]] | None
-        if isinstance(self.invitations, list):
-            invitations = []
-            for invitations_type_0_item_data in self.invitations:
-                invitations_type_0_item = invitations_type_0_item_data.to_dict()
-                invitations.append(invitations_type_0_item)
+        invitations = []
+        for invitations_item_data in self.invitations:
+            invitations_item = invitations_item_data.to_dict()
+            invitations.append(invitations_item)
 
 
-        else:
-            invitations = self.invitations
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class InvitationListResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.invitation import Invitation # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_invitations(data: object) -> list[Invitation] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                invitations_type_0 = []
-                _invitations_type_0 = data
-                for invitations_type_0_item_data in (_invitations_type_0):
-                    invitations_type_0_item = Invitation.from_dict(invitations_type_0_item_data)
+        invitations = []
+        _invitations = d.pop("invitations")
+        for invitations_item_data in (_invitations):
+            invitations_item = Invitation.from_dict(invitations_item_data)
 
 
 
-                    invitations_type_0.append(invitations_type_0_item)
-
-                return invitations_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Invitation] | None, data)
-
-        invitations = _parse_invitations(d.pop("invitations"))
+            invitations.append(invitations_item)
 
 
         invitation_list_response = cls(

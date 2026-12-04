@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...types import UNSET, Unset
 from typing import cast
@@ -46,13 +45,13 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | Any | ErrorModel:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorModel:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -66,7 +65,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | Any | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,7 +81,7 @@ def sync_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | Any | ErrorModel]:
+) -> Response[Any | ErrorModel]:
     """ Delete a named shopping list
 
      Removes the list, its items and its history. The household's Groceries list cannot be deleted.
@@ -97,7 +96,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Any | ErrorModel]
+        Response[Any | ErrorModel]
      """
 
 
@@ -121,7 +120,7 @@ def sync(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | Any | ErrorModel | None:
+) -> Any | ErrorModel | None:
     """ Delete a named shopping list
 
      Removes the list, its items and its history. The household's Groceries list cannot be deleted.
@@ -136,7 +135,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Any | ErrorModel
+        Any | ErrorModel
      """
 
 
@@ -155,7 +154,7 @@ async def asyncio_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | Any | ErrorModel]:
+) -> Response[Any | ErrorModel]:
     """ Delete a named shopping list
 
      Removes the list, its items and its history. The household's Groceries list cannot be deleted.
@@ -170,7 +169,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | Any | ErrorModel]
+        Response[Any | ErrorModel]
      """
 
 
@@ -194,7 +193,7 @@ async def asyncio(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | Any | ErrorModel | None:
+) -> Any | ErrorModel | None:
     """ Delete a named shopping list
 
      Removes the list, its items and its history. The household's Groceries list cannot be deleted.
@@ -209,7 +208,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | Any | ErrorModel
+        Any | ErrorModel
      """
 
 

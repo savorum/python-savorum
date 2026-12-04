@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.shopping_review import ShoppingReview
 from ...models.shopping_review_input import ShoppingReviewInput
@@ -52,7 +51,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ShoppingReview:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ShoppingReview:
     if response.status_code == 200:
         response_200 = ShoppingReview.from_dict(response.json())
 
@@ -68,7 +67,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -82,7 +81,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ShoppingReview]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ShoppingReview]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -99,7 +98,7 @@ def sync_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ShoppingReview]:
+) -> Response[ErrorModel | ShoppingReview]:
     """ Review grocery requirements
 
     Args:
@@ -113,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ShoppingReview]
+        Response[ErrorModel | ShoppingReview]
      """
 
 
@@ -139,7 +138,7 @@ def sync(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ShoppingReview | None:
+) -> ErrorModel | ShoppingReview | None:
     """ Review grocery requirements
 
     Args:
@@ -153,7 +152,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ShoppingReview
+        ErrorModel | ShoppingReview
      """
 
 
@@ -174,7 +173,7 @@ async def asyncio_detailed(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ShoppingReview]:
+) -> Response[ErrorModel | ShoppingReview]:
     """ Review grocery requirements
 
     Args:
@@ -188,7 +187,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ShoppingReview]
+        Response[ErrorModel | ShoppingReview]
      """
 
 
@@ -214,7 +213,7 @@ async def asyncio(
     x_savorum_library: str | Unset = UNSET,
     x_savorum_principal: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ShoppingReview | None:
+) -> ErrorModel | ShoppingReview | None:
     """ Review grocery requirements
 
     Args:
@@ -228,7 +227,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ShoppingReview
+        ErrorModel | ShoppingReview
      """
 
 

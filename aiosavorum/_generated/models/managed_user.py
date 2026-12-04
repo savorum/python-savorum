@@ -23,9 +23,15 @@ class ManagedUser:
     """ 
         Attributes:
             disabled (bool):
+            display_name (str):
+            id (str):
+            instance_admin (bool):
      """
 
     disabled: bool
+    display_name: str
+    id: str
+    instance_admin: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -35,11 +41,20 @@ class ManagedUser:
     def to_dict(self) -> dict[str, Any]:
         disabled = self.disabled
 
+        display_name = self.display_name
+
+        id = self.id
+
+        instance_admin = self.instance_admin
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
             "disabled": disabled,
+            "display_name": display_name,
+            "id": id,
+            "instance_admin": instance_admin,
         })
 
         return field_dict
@@ -51,8 +66,17 @@ class ManagedUser:
         d = dict(src_dict)
         disabled = d.pop("disabled")
 
+        display_name = d.pop("display_name")
+
+        id = d.pop("id")
+
+        instance_admin = d.pop("instance_admin")
+
         managed_user = cls(
             disabled=disabled,
+            display_name=display_name,
+            id=id,
+            instance_admin=instance_admin,
         )
 
 

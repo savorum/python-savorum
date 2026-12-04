@@ -23,23 +23,19 @@ T = TypeVar("T", bound="LookupInputBody")
 class LookupInputBody:
     """ 
         Attributes:
-            ids (list[str] | None):
+            ids (list[str]):
      """
 
-    ids: list[str] | None
+    ids: list[str]
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        ids: list[str] | None
-        if isinstance(self.ids, list):
-            ids = self.ids
+        ids = self.ids
 
 
-        else:
-            ids = self.ids
 
 
         field_dict: dict[str, Any] = {}
@@ -55,20 +51,7 @@ class LookupInputBody:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        def _parse_ids(data: object) -> list[str] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                ids_type_0 = cast(list[str], data)
-
-                return ids_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None, data)
-
-        ids = _parse_ids(d.pop("ids"))
+        ids = cast(list[str], d.pop("ids"))
 
 
         lookup_input_body = cls(

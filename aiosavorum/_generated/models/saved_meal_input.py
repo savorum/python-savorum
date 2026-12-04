@@ -26,12 +26,12 @@ T = TypeVar("T", bound="SavedMealInput")
 class SavedMealInput:
     """ 
         Attributes:
-            dishes (list[MealDish] | None):
+            dishes (list[MealDish]):
             name (str):
             notes (str | Unset):
      """
 
-    dishes: list[MealDish] | None
+    dishes: list[MealDish]
     name: str
     notes: str | Unset = UNSET
 
@@ -41,16 +41,12 @@ class SavedMealInput:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.meal_dish import MealDish # noqa: PLC0415
-        dishes: list[dict[str, Any]] | None
-        if isinstance(self.dishes, list):
-            dishes = []
-            for dishes_type_0_item_data in self.dishes:
-                dishes_type_0_item = dishes_type_0_item_data.to_dict()
-                dishes.append(dishes_type_0_item)
+        dishes = []
+        for dishes_item_data in self.dishes:
+            dishes_item = dishes_item_data.to_dict()
+            dishes.append(dishes_item)
 
 
-        else:
-            dishes = self.dishes
 
         name = self.name
 
@@ -74,27 +70,14 @@ class SavedMealInput:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.meal_dish import MealDish # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_dishes(data: object) -> list[MealDish] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                dishes_type_0 = []
-                _dishes_type_0 = data
-                for dishes_type_0_item_data in (_dishes_type_0):
-                    dishes_type_0_item = MealDish.from_dict(dishes_type_0_item_data)
+        dishes = []
+        _dishes = d.pop("dishes")
+        for dishes_item_data in (_dishes):
+            dishes_item = MealDish.from_dict(dishes_item_data)
 
 
 
-                    dishes_type_0.append(dishes_type_0_item)
-
-                return dishes_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[MealDish] | None, data)
-
-        dishes = _parse_dishes(d.pop("dishes"))
+            dishes.append(dishes_item)
 
 
         name = d.pop("name")

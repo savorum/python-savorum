@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.list_recipes_output_body import ListRecipesOutputBody
 from ...models.list_recipes_sort import ListRecipesSort
@@ -75,7 +74,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | ListRecipesOutputBody | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ListRecipesOutputBody | None:
     if response.status_code == 200:
         response_200 = ListRecipesOutputBody.from_dict(response.json())
 
@@ -84,7 +83,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -110,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | ListRecipesOutputBody]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ListRecipesOutputBody]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -131,7 +130,7 @@ def sync_detailed(
     group_translations: bool | Unset = UNSET,
     languages: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ListRecipesOutputBody]:
+) -> Response[ErrorModel | ListRecipesOutputBody]:
     """ List recipes
 
     Args:
@@ -160,7 +159,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListRecipesOutputBody]
+        Response[ErrorModel | ListRecipesOutputBody]
      """
 
 
@@ -194,7 +193,7 @@ def sync(
     group_translations: bool | Unset = UNSET,
     languages: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ListRecipesOutputBody | None:
+) -> ErrorModel | ListRecipesOutputBody | None:
     """ List recipes
 
     Args:
@@ -223,7 +222,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListRecipesOutputBody
+        ErrorModel | ListRecipesOutputBody
      """
 
 
@@ -252,7 +251,7 @@ async def asyncio_detailed(
     group_translations: bool | Unset = UNSET,
     languages: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | ListRecipesOutputBody]:
+) -> Response[ErrorModel | ListRecipesOutputBody]:
     """ List recipes
 
     Args:
@@ -281,7 +280,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | ListRecipesOutputBody]
+        Response[ErrorModel | ListRecipesOutputBody]
      """
 
 
@@ -315,7 +314,7 @@ async def asyncio(
     group_translations: bool | Unset = UNSET,
     languages: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | ListRecipesOutputBody | None:
+) -> ErrorModel | ListRecipesOutputBody | None:
     """ List recipes
 
     Args:
@@ -344,7 +343,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | ListRecipesOutputBody
+        ErrorModel | ListRecipesOutputBody
      """
 
 

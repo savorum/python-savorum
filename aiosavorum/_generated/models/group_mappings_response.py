@@ -25,10 +25,10 @@ T = TypeVar("T", bound="GroupMappingsResponse")
 class GroupMappingsResponse:
     """ 
         Attributes:
-            mappings (list[GroupMapping] | None):
+            mappings (list[GroupMapping]):
      """
 
-    mappings: list[GroupMapping] | None
+    mappings: list[GroupMapping]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -37,16 +37,12 @@ class GroupMappingsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.group_mapping import GroupMapping # noqa: PLC0415
-        mappings: list[dict[str, Any]] | None
-        if isinstance(self.mappings, list):
-            mappings = []
-            for mappings_type_0_item_data in self.mappings:
-                mappings_type_0_item = mappings_type_0_item_data.to_dict()
-                mappings.append(mappings_type_0_item)
+        mappings = []
+        for mappings_item_data in self.mappings:
+            mappings_item = mappings_item_data.to_dict()
+            mappings.append(mappings_item)
 
 
-        else:
-            mappings = self.mappings
 
 
         field_dict: dict[str, Any] = {}
@@ -63,27 +59,14 @@ class GroupMappingsResponse:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.group_mapping import GroupMapping # noqa: PLC0415
         d = dict(src_dict)
-        def _parse_mappings(data: object) -> list[GroupMapping] | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                mappings_type_0 = []
-                _mappings_type_0 = data
-                for mappings_type_0_item_data in (_mappings_type_0):
-                    mappings_type_0_item = GroupMapping.from_dict(mappings_type_0_item_data)
+        mappings = []
+        _mappings = d.pop("mappings")
+        for mappings_item_data in (_mappings):
+            mappings_item = GroupMapping.from_dict(mappings_item_data)
 
 
 
-                    mappings_type_0.append(mappings_type_0_item)
-
-                return mappings_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[GroupMapping] | None, data)
-
-        mappings = _parse_mappings(d.pop("mappings"))
+            mappings.append(mappings_item)
 
 
         group_mappings_response = cls(

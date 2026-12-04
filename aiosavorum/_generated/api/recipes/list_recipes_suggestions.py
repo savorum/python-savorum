@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.suggestion_page_recipe_summary import SuggestionPageRecipeSummary
 from ...types import UNSET, Unset
@@ -50,7 +49,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | SuggestionPageRecipeSummary:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | SuggestionPageRecipeSummary:
     if response.status_code == 200:
         response_200 = SuggestionPageRecipeSummary.from_dict(response.json())
 
@@ -59,7 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_200
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -73,7 +72,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | SuggestionPageRecipeSummary]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | SuggestionPageRecipeSummary]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +88,7 @@ def sync_detailed(
     limit: int | Unset = 10,
     offset: int | Unset = 0,
 
-) -> Response[AccountProblem | ErrorModel | SuggestionPageRecipeSummary]:
+) -> Response[ErrorModel | SuggestionPageRecipeSummary]:
     """ Suggest recipes
 
     Args:
@@ -102,7 +101,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | SuggestionPageRecipeSummary]
+        Response[ErrorModel | SuggestionPageRecipeSummary]
      """
 
 
@@ -126,7 +125,7 @@ def sync(
     limit: int | Unset = 10,
     offset: int | Unset = 0,
 
-) -> AccountProblem | ErrorModel | SuggestionPageRecipeSummary | None:
+) -> ErrorModel | SuggestionPageRecipeSummary | None:
     """ Suggest recipes
 
     Args:
@@ -139,7 +138,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | SuggestionPageRecipeSummary
+        ErrorModel | SuggestionPageRecipeSummary
      """
 
 
@@ -158,7 +157,7 @@ async def asyncio_detailed(
     limit: int | Unset = 10,
     offset: int | Unset = 0,
 
-) -> Response[AccountProblem | ErrorModel | SuggestionPageRecipeSummary]:
+) -> Response[ErrorModel | SuggestionPageRecipeSummary]:
     """ Suggest recipes
 
     Args:
@@ -171,7 +170,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | SuggestionPageRecipeSummary]
+        Response[ErrorModel | SuggestionPageRecipeSummary]
      """
 
 
@@ -195,7 +194,7 @@ async def asyncio(
     limit: int | Unset = 10,
     offset: int | Unset = 0,
 
-) -> AccountProblem | ErrorModel | SuggestionPageRecipeSummary | None:
+) -> ErrorModel | SuggestionPageRecipeSummary | None:
     """ Suggest recipes
 
     Args:
@@ -208,7 +207,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | SuggestionPageRecipeSummary
+        ErrorModel | SuggestionPageRecipeSummary
      """
 
 

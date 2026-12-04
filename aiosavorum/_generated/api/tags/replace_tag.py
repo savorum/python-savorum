@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.account_problem import AccountProblem
 from ...models.error_model import ErrorModel
 from ...models.tag import Tag
 from ...models.tag_input import TagInput
@@ -48,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AccountProblem | ErrorModel | Tag | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | Tag | None:
     if response.status_code == 200:
         response_200 = Tag.from_dict(response.json())
 
@@ -64,7 +63,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_400
 
     if response.status_code == 401:
-        response_401 = AccountProblem.from_dict(response.json())
+        response_401 = ErrorModel.from_dict(response.json())
 
 
 
@@ -118,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AccountProblem | ErrorModel | Tag]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | Tag]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +133,7 @@ def sync_detailed(
     body: TagInput,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Tag]:
+) -> Response[ErrorModel | Tag]:
     """ Replace a tag
 
     Args:
@@ -147,7 +146,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Tag]
+        Response[ErrorModel | Tag]
      """
 
 
@@ -171,7 +170,7 @@ def sync(
     body: TagInput,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Tag | None:
+) -> ErrorModel | Tag | None:
     """ Replace a tag
 
     Args:
@@ -184,7 +183,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Tag
+        ErrorModel | Tag
      """
 
 
@@ -203,7 +202,7 @@ async def asyncio_detailed(
     body: TagInput,
     if_match: str | Unset = UNSET,
 
-) -> Response[AccountProblem | ErrorModel | Tag]:
+) -> Response[ErrorModel | Tag]:
     """ Replace a tag
 
     Args:
@@ -216,7 +215,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AccountProblem | ErrorModel | Tag]
+        Response[ErrorModel | Tag]
      """
 
 
@@ -240,7 +239,7 @@ async def asyncio(
     body: TagInput,
     if_match: str | Unset = UNSET,
 
-) -> AccountProblem | ErrorModel | Tag | None:
+) -> ErrorModel | Tag | None:
     """ Replace a tag
 
     Args:
@@ -253,7 +252,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AccountProblem | ErrorModel | Tag
+        ErrorModel | Tag
      """
 
 
