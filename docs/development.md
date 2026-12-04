@@ -68,8 +68,9 @@ python3 /path/to/python-savorum/tools/installed.py
 
 ## Release
 
-Update `CHANGELOG.md` and the version in `pyproject.toml` and
-`aiosavorum/__init__.py`, then tag the commit as `vX.Y.Z`. The release workflow
+Update `CHANGELOG.md` and the version in `pyproject.toml`,
+`aiosavorum/__init__.py`, `DEFAULT_USER_AGENT` in `aiosavorum/client.py`, and
+`generator-config.yaml`, then tag the commit as `vX.Y.Z`. The release workflow
 checks lint, types, tests, and regeneration, builds both distributions, checks
 their metadata, and publishes them to PyPI with Trusted Publishing. The PyPI
 project must grant the `savorum/python-savorum` repository permission to publish
