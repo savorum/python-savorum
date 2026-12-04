@@ -166,8 +166,14 @@ def _untyped_fields(models: Path) -> list[str]:
                 field = item.target.id
                 if field == "additional_properties" or (node.name, field) in UNTYPED_FIELDS:
                     continue
+                parameterized = {
+                    id(part.value)
+                    for part in ast.walk(item.annotation)
+                    if isinstance(part, ast.Subscript)
+                }
                 if any(
-                    (isinstance(part, ast.Name) and part.id in {"Any", "dict"})
+                    isinstance(part, ast.Name)
+                    and (part.id == "Any" or (part.id == "dict" and id(part) not in parameterized))
                     for part in ast.walk(item.annotation)
                 ):
                     problems.append(f"{node.name}.{field}: {ast.unparse(item.annotation)}")
