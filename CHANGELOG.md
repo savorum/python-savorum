@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Require Savorum Core 0.10.0 or later. Account, token, invitation, and audit timestamps and the audit `since` and `until` filters are `datetime` values.
 - Rename `AccountProblem` to `ErrorModel` and `Addition` to `GroceryAddition`, matching the API.
