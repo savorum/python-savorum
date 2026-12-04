@@ -21,7 +21,8 @@ from aiosavorum import (
     if_match_for,
     models,
 )
-from aiosavorum.client import _page, _require
+from aiosavorum import __version__ as package_version
+from aiosavorum.client import DEFAULT_USER_AGENT, _page, _require
 from tests.conftest import (
     capture,
     library_entry,
@@ -583,3 +584,7 @@ async def test_invalid_instance_document(content: bytes) -> None:
     client = make_client(lambda _: httpx2.Response(200, content=content))
     with pytest.raises(ResponseDecodeError):
         await client.get_instance_id()
+
+
+def test_default_user_agent_names_the_package_version() -> None:
+    assert DEFAULT_USER_AGENT.removeprefix("aiosavorum/") == package_version

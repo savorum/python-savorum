@@ -87,7 +87,7 @@ if TYPE_CHECKING:
 T = TypeVar("T")
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080"
-DEFAULT_USER_AGENT = "aiosavorum/0.2.0"
+DEFAULT_USER_AGENT = "aiosavorum/0.3.0"
 #: The server ends a response it cannot write within 30 seconds.
 DEFAULT_TIMEOUT = httpx2.Timeout(30.0, connect=10.0)
 
