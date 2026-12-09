@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-class ListAuthenticationProvidersResponse200ProvidersItemKind(StrEnum):
+class ProviderSummaryKind(StrEnum):
     LDAP = "ldap"
     MANAGED = "managed"
     OIDC = "oidc"

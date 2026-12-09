@@ -14,12 +14,12 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="CompleteNativeBrowserLoginBody")
+T = TypeVar("T", bound="BrowserFinishRequest")
 
 
 
 @_attrs_define
-class CompleteNativeBrowserLoginBody:
+class BrowserFinishRequest:
     """ 
         Attributes:
             state (str):
@@ -50,9 +50,9 @@ class CompleteNativeBrowserLoginBody:
         d = dict(src_dict)
         state = d.pop("state")
 
-        complete_native_browser_login_body = cls(
+        browser_finish_request = cls(
             state=state,
         )
 
-        return complete_native_browser_login_body
+        return browser_finish_request
 

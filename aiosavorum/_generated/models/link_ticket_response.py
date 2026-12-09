@@ -14,18 +14,18 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="BeginProviderLoginResponse200Type0")
+T = TypeVar("T", bound="LinkTicketResponse")
 
 
 
 @_attrs_define
-class BeginProviderLoginResponse200Type0:
+class LinkTicketResponse:
     """ 
         Attributes:
-            authorization_url (str): Where to send the browser to continue with an OIDC, SAML or managed provider.
+            link_ticket (str):
      """
 
-    authorization_url: str
+    link_ticket: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -33,13 +33,13 @@ class BeginProviderLoginResponse200Type0:
 
 
     def to_dict(self) -> dict[str, Any]:
-        authorization_url = self.authorization_url
+        link_ticket = self.link_ticket
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "authorization_url": authorization_url,
+            "link_ticket": link_ticket,
         })
 
         return field_dict
@@ -49,15 +49,15 @@ class BeginProviderLoginResponse200Type0:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        authorization_url = d.pop("authorization_url")
+        link_ticket = d.pop("link_ticket")
 
-        begin_provider_login_response_200_type_0 = cls(
-            authorization_url=authorization_url,
+        link_ticket_response = cls(
+            link_ticket=link_ticket,
         )
 
 
-        begin_provider_login_response_200_type_0.additional_properties = d
-        return begin_provider_login_response_200_type_0
+        link_ticket_response.additional_properties = d
+        return link_ticket_response
 
     @property
     def additional_keys(self) -> list[str]:

@@ -26,15 +26,13 @@ from .audit_event import AuditEvent
 from .audit_response import AuditResponse
 from .author import Author
 from .author_kind import AuthorKind
+from .authorization_response import AuthorizationResponse
 from .begin_native_browser_login_code_challenge_method import BeginNativeBrowserLoginCodeChallengeMethod
 from .begin_native_provider_login_code_challenge_method import BeginNativeProviderLoginCodeChallengeMethod
 from .begin_passkey_login_response_200 import BeginPasskeyLoginResponse200
 from .begin_passkey_login_response_200_public_key import BeginPasskeyLoginResponse200PublicKey
 from .begin_passkey_registration_response_200 import BeginPasskeyRegistrationResponse200
 from .begin_passkey_registration_response_200_public_key import BeginPasskeyRegistrationResponse200PublicKey
-from .begin_provider_login_body import BeginProviderLoginBody
-from .begin_provider_login_response_200_type_0 import BeginProviderLoginResponse200Type0
-from .begin_provider_login_response_200_type_1 import BeginProviderLoginResponse200Type1
 from .book import Book
 from .book_entry import BookEntry
 from .book_entry_input import BookEntryInput
@@ -58,6 +56,8 @@ from .book_source_recipes_output_body import BookSourceRecipesOutputBody
 from .book_summary import BookSummary
 from .book_summary_kind import BookSummaryKind
 from .books_output_body import BooksOutputBody
+from .browser_finish_request import BrowserFinishRequest
+from .browser_return import BrowserReturn
 from .bulk_item_result import BulkItemResult
 from .bulk_item_result_status import BulkItemResultStatus
 from .bulk_output_body import BulkOutputBody
@@ -81,8 +81,6 @@ from .change_account_password_response_200 import ChangeAccountPasswordResponse2
 from .changed_entries_output_body import ChangedEntriesOutputBody
 from .commit_automation_import_request import CommitAutomationImportRequest
 from .commit_automation_import_request_policy import CommitAutomationImportRequestPolicy
-from .complete_native_browser_login_body import CompleteNativeBrowserLoginBody
-from .complete_native_browser_login_response_200 import CompleteNativeBrowserLoginResponse200
 from .complete_saml_login_body import CompleteSamlLoginBody
 from .connection import Connection
 from .cooking_history import CookingHistory
@@ -95,9 +93,6 @@ from .create_import_job_request_on_duplicate import CreateImportJobRequestOnDupl
 from .create_import_job_request_policy import CreateImportJobRequestPolicy
 from .create_import_preview_body import CreateImportPreviewBody
 from .create_library_request import CreateLibraryRequest
-from .create_native_link_ticket_body import CreateNativeLinkTicketBody
-from .create_native_link_ticket_body_code_challenge_method import CreateNativeLinkTicketBodyCodeChallengeMethod
-from .create_native_link_ticket_response_200 import CreateNativeLinkTicketResponse200
 from .create_user_request import CreateUserRequest
 from .create_user_request_role import CreateUserRequestRole
 from .credential_login_response import CredentialLoginResponse
@@ -131,12 +126,6 @@ from .facet_kind import FacetKind
 from .facet_summary import FacetSummary
 from .facet_summary_kind import FacetSummaryKind
 from .facets_output_body import FacetsOutputBody
-from .finish_managed_native_login_body import FinishManagedNativeLoginBody
-from .finish_managed_native_login_response_200 import FinishManagedNativeLoginResponse200
-from .finish_native_provider_link_body import FinishNativeProviderLinkBody
-from .finish_native_provider_link_response_200 import FinishNativeProviderLinkResponse200
-from .finish_native_provider_login_body import FinishNativeProviderLoginBody
-from .finish_native_provider_login_response_200 import FinishNativeProviderLoginResponse200
 from .finish_passkey_login_body import FinishPasskeyLoginBody
 from .finish_passkey_registration_body import FinishPasskeyRegistrationBody
 from .finish_passkey_registration_response_200 import FinishPasskeyRegistrationResponse200
@@ -232,12 +221,14 @@ from .library import Library
 from .library_book_summary import LibraryBookSummary
 from .library_book_summary_kind import LibraryBookSummaryKind
 from .library_entry import LibraryEntry
+from .library_entry_step_amounts import LibraryEntryStepAmounts
+from .library_entry_step_ingredients import LibraryEntryStepIngredients
 from .library_role import LibraryRole
+from .link_ticket_request import LinkTicketRequest
+from .link_ticket_request_code_challenge_method import LinkTicketRequestCodeChallengeMethod
+from .link_ticket_response import LinkTicketResponse
 from .link_translation_input_body import LinkTranslationInputBody
 from .link_translation_input_body_relation import LinkTranslationInputBodyRelation
-from .list_authentication_providers_response_200 import ListAuthenticationProvidersResponse200
-from .list_authentication_providers_response_200_providers_item import ListAuthenticationProvidersResponse200ProvidersItem
-from .list_authentication_providers_response_200_providers_item_kind import ListAuthenticationProvidersResponse200ProvidersItemKind
 from .list_books_state import ListBooksState
 from .list_facets_kind import ListFacetsKind
 from .list_import_job_items_filter import ListImportJobItemsFilter
@@ -251,13 +242,14 @@ from .list_recipes_output_body import ListRecipesOutputBody
 from .list_recipes_sort import ListRecipesSort
 from .list_recipes_state import ListRecipesState
 from .list_revisions_output_body import ListRevisionsOutputBody
-from .login_recovery_code_body import LoginRecoveryCodeBody
+from .login_input import LoginInput
 from .login_request import LoginRequest
 from .login_response import LoginResponse
 from .logout_account_response_200 import LogoutAccountResponse200
 from .lookup_input_body import LookupInputBody
 from .lookup_output_book_selection_summary_body import LookupOutputBookSelectionSummaryBody
 from .lookup_output_recipe_summary_body import LookupOutputRecipeSummaryBody
+from .managed_session_request import ManagedSessionRequest
 from .managed_user import ManagedUser
 from .meal import Meal
 from .meal_dish import MealDish
@@ -295,6 +287,7 @@ from .merge_taxonomy_input_body import MergeTaxonomyInputBody
 from .microwave_choice import MicrowaveChoice
 from .microwave_conditions import MicrowaveConditions
 from .microwave_power import MicrowavePower
+from .native_code_request import NativeCodeRequest
 from .normalization import Normalization
 from .normalization_method import NormalizationMethod
 from .normalization_review import NormalizationReview
@@ -340,6 +333,10 @@ from .print_options_size import PrintOptionsSize
 from .print_request_body import PrintRequestBody
 from .printed_recipe import PrintedRecipe
 from .provider_dependencies_response import ProviderDependenciesResponse
+from .provider_session import ProviderSession
+from .provider_summary import ProviderSummary
+from .provider_summary_kind import ProviderSummaryKind
+from .providers_response import ProvidersResponse
 from .quantity import Quantity
 from .quantity_kind import QuantityKind
 from .queued_response import QueuedResponse
@@ -365,6 +362,7 @@ from .recipe_translations import RecipeTranslations
 from .recover_library_owner_response_200 import RecoverLibraryOwnerResponse200
 from .recover_library_request import RecoverLibraryRequest
 from .recovery_codes_response import RecoveryCodesResponse
+from .recovery_login_request import RecoveryLoginRequest
 from .recovery_status_response import RecoveryStatusResponse
 from .refresh_resolution import RefreshResolution
 from .refresh_resolution_choice import RefreshResolutionChoice
@@ -373,7 +371,7 @@ from .relay_setup_version import RelaySetupVersion
 from .relay_status import RelayStatus
 from .remove_library_member_response_200 import RemoveLibraryMemberResponse200
 from .removed_response import RemovedResponse
-from .rename_passkey_body import RenamePasskeyBody
+from .rename_passkey_request import RenamePasskeyRequest
 from .rename_passkey_response_200 import RenamePasskeyResponse200
 from .revoke_account_session_response_200 import RevokeAccountSessionResponse200
 from .revoke_account_token_response_200 import RevokeAccountTokenResponse200
@@ -431,6 +429,7 @@ from .source_refresh_preview import SourceRefreshPreview
 from .source_refresh_preview_input_body import SourceRefreshPreviewInputBody
 from .source_refresh_url_input_body import SourceRefreshURLInputBody
 from .step import Step
+from .step_amount import StepAmount
 from .suggestion_page_book_selection_summary import SuggestionPageBookSelectionSummary
 from .suggestion_page_recipe_summary import SuggestionPageRecipeSummary
 from .suggestion_page_saved_meal_summary import SuggestionPageSavedMealSummary
@@ -499,6 +498,7 @@ __all__ = (
     "AuditEvent",
     "AuditResponse",
     "Author",
+    "AuthorizationResponse",
     "AuthorKind",
     "BeginNativeBrowserLoginCodeChallengeMethod",
     "BeginNativeProviderLoginCodeChallengeMethod",
@@ -506,9 +506,6 @@ __all__ = (
     "BeginPasskeyLoginResponse200PublicKey",
     "BeginPasskeyRegistrationResponse200",
     "BeginPasskeyRegistrationResponse200PublicKey",
-    "BeginProviderLoginBody",
-    "BeginProviderLoginResponse200Type0",
-    "BeginProviderLoginResponse200Type1",
     "Book",
     "BookEntry",
     "BookEntryInput",
@@ -532,6 +529,8 @@ __all__ = (
     "BooksOutputBody",
     "BookSummary",
     "BookSummaryKind",
+    "BrowserFinishRequest",
+    "BrowserReturn",
     "BulkItemResult",
     "BulkItemResultStatus",
     "BulkOutputBody",
@@ -555,8 +554,6 @@ __all__ = (
     "ChangedEntriesOutputBody",
     "CommitAutomationImportRequest",
     "CommitAutomationImportRequestPolicy",
-    "CompleteNativeBrowserLoginBody",
-    "CompleteNativeBrowserLoginResponse200",
     "CompleteSamlLoginBody",
     "Connection",
     "CookingHistory",
@@ -569,9 +566,6 @@ __all__ = (
     "CreateImportJobRequestPolicy",
     "CreateImportPreviewBody",
     "CreateLibraryRequest",
-    "CreateNativeLinkTicketBody",
-    "CreateNativeLinkTicketBodyCodeChallengeMethod",
-    "CreateNativeLinkTicketResponse200",
     "CreateUserRequest",
     "CreateUserRequestRole",
     "CredentialLoginResponse",
@@ -605,12 +599,6 @@ __all__ = (
     "FacetsOutputBody",
     "FacetSummary",
     "FacetSummaryKind",
-    "FinishManagedNativeLoginBody",
-    "FinishManagedNativeLoginResponse200",
-    "FinishNativeProviderLinkBody",
-    "FinishNativeProviderLinkResponse200",
-    "FinishNativeProviderLoginBody",
-    "FinishNativeProviderLoginResponse200",
     "FinishPasskeyLoginBody",
     "FinishPasskeyRegistrationBody",
     "FinishPasskeyRegistrationResponse200",
@@ -706,12 +694,14 @@ __all__ = (
     "LibraryBookSummary",
     "LibraryBookSummaryKind",
     "LibraryEntry",
+    "LibraryEntryStepAmounts",
+    "LibraryEntryStepIngredients",
     "LibraryRole",
+    "LinkTicketRequest",
+    "LinkTicketRequestCodeChallengeMethod",
+    "LinkTicketResponse",
     "LinkTranslationInputBody",
     "LinkTranslationInputBodyRelation",
-    "ListAuthenticationProvidersResponse200",
-    "ListAuthenticationProvidersResponse200ProvidersItem",
-    "ListAuthenticationProvidersResponse200ProvidersItemKind",
     "ListBooksState",
     "ListFacetsKind",
     "ListImportJobItemsFilter",
@@ -725,13 +715,14 @@ __all__ = (
     "ListRecipesSort",
     "ListRecipesState",
     "ListRevisionsOutputBody",
-    "LoginRecoveryCodeBody",
+    "LoginInput",
     "LoginRequest",
     "LoginResponse",
     "LogoutAccountResponse200",
     "LookupInputBody",
     "LookupOutputBookSelectionSummaryBody",
     "LookupOutputRecipeSummaryBody",
+    "ManagedSessionRequest",
     "ManagedUser",
     "Meal",
     "MealDish",
@@ -769,6 +760,7 @@ __all__ = (
     "MicrowaveChoice",
     "MicrowaveConditions",
     "MicrowavePower",
+    "NativeCodeRequest",
     "Normalization",
     "NormalizationMethod",
     "NormalizationReview",
@@ -814,6 +806,10 @@ __all__ = (
     "PrintOptionsSize",
     "PrintRequestBody",
     "ProviderDependenciesResponse",
+    "ProviderSession",
+    "ProvidersResponse",
+    "ProviderSummary",
+    "ProviderSummaryKind",
     "Quantity",
     "QuantityKind",
     "QueuedResponse",
@@ -839,6 +835,7 @@ __all__ = (
     "RecoverLibraryOwnerResponse200",
     "RecoverLibraryRequest",
     "RecoveryCodesResponse",
+    "RecoveryLoginRequest",
     "RecoveryStatusResponse",
     "RefreshResolution",
     "RefreshResolutionChoice",
@@ -847,7 +844,7 @@ __all__ = (
     "RelayStatus",
     "RemovedResponse",
     "RemoveLibraryMemberResponse200",
-    "RenamePasskeyBody",
+    "RenamePasskeyRequest",
     "RenamePasskeyResponse200",
     "RevokeAccountSessionResponse200",
     "RevokeAccountTokenResponse200",
@@ -905,6 +902,7 @@ __all__ = (
     "SourceRefreshPreviewInputBody",
     "SourceRefreshURLInputBody",
     "Step",
+    "StepAmount",
     "SuggestionPageBookSelectionSummary",
     "SuggestionPageRecipeSummary",
     "SuggestionPageSavedMealSummary",

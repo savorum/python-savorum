@@ -11,28 +11,24 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.account_user import AccountUser
+  from ..models.provider_summary import ProviderSummary
 
 
 
 
 
-T = TypeVar("T", bound="FinishNativeProviderLoginResponse200")
+T = TypeVar("T", bound="ProvidersResponse")
 
 
 
 @_attrs_define
-class FinishNativeProviderLoginResponse200:
+class ProvidersResponse:
     """ 
         Attributes:
-            csrf_token (str):
-            invitation_accepted (bool):
-            user (AccountUser):
+            providers (list[ProviderSummary]):
      """
 
-    csrf_token: str
-    invitation_accepted: bool
-    user: AccountUser
+    providers: list[ProviderSummary]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -40,20 +36,19 @@ class FinishNativeProviderLoginResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.account_user import AccountUser # noqa: PLC0415
-        csrf_token = self.csrf_token
+        from ..models.provider_summary import ProviderSummary # noqa: PLC0415
+        providers = []
+        for providers_item_data in self.providers:
+            providers_item = providers_item_data.to_dict()
+            providers.append(providers_item)
 
-        invitation_accepted = self.invitation_accepted
 
-        user = self.user.to_dict()
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "csrf_token": csrf_token,
-            "invitation_accepted": invitation_accepted,
-            "user": user,
+            "providers": providers,
         })
 
         return field_dict
@@ -62,26 +57,25 @@ class FinishNativeProviderLoginResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.account_user import AccountUser # noqa: PLC0415
+        from ..models.provider_summary import ProviderSummary # noqa: PLC0415
         d = dict(src_dict)
-        csrf_token = d.pop("csrf_token")
-
-        invitation_accepted = d.pop("invitation_accepted")
-
-        user = AccountUser.from_dict(d.pop("user"))
-
+        providers = []
+        _providers = d.pop("providers")
+        for providers_item_data in (_providers):
+            providers_item = ProviderSummary.from_dict(providers_item_data)
 
 
 
-        finish_native_provider_login_response_200 = cls(
-            csrf_token=csrf_token,
-            invitation_accepted=invitation_accepted,
-            user=user,
+            providers.append(providers_item)
+
+
+        providers_response = cls(
+            providers=providers,
         )
 
 
-        finish_native_provider_login_response_200.additional_properties = d
-        return finish_native_provider_login_response_200
+        providers_response.additional_properties = d
+        return providers_response
 
     @property
     def additional_keys(self) -> list[str]:

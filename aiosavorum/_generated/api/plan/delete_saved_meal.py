@@ -121,8 +121,8 @@ def sync_detailed(
 
     Args:
         id (str):
-        if_match (str | Unset): The current response body revision in double quotes, such as "4".
-            Do not use the GET response ETag or put revision in the body.
+        if_match (str | Unset): The current response ETag or the response body revision in double
+            quotes, such as "4".
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,8 +156,8 @@ def sync(
 
     Args:
         id (str):
-        if_match (str | Unset): The current response body revision in double quotes, such as "4".
-            Do not use the GET response ETag or put revision in the body.
+        if_match (str | Unset): The current response ETag or the response body revision in double
+            quotes, such as "4".
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,8 +186,8 @@ async def asyncio_detailed(
 
     Args:
         id (str):
-        if_match (str | Unset): The current response body revision in double quotes, such as "4".
-            Do not use the GET response ETag or put revision in the body.
+        if_match (str | Unset): The current response ETag or the response body revision in double
+            quotes, such as "4".
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -221,8 +221,8 @@ async def asyncio(
 
     Args:
         id (str):
-        if_match (str | Unset): The current response body revision in double quotes, such as "4".
-            Do not use the GET response ETag or put revision in the body.
+        if_match (str | Unset): The current response ETag or the response body revision in double
+            quotes, such as "4".
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

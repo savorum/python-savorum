@@ -15,16 +15,16 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="BeginProviderLoginBody")
+T = TypeVar("T", bound="LoginInput")
 
 
 
 @_attrs_define
-class BeginProviderLoginBody:
+class LoginInput:
     """ 
         Attributes:
             invitation_token (str | Unset):
-            link (bool | Unset): Requires a browser session authenticated within the last five minutes and CSRF proof;
+            link (bool | Unset): Requires a browser session authenticated within the last five minutes and CSRF proof. The
                 callback rechecks session validity and freshness.
             login (str | Unset):
             password (str | Unset):
@@ -77,12 +77,12 @@ class BeginProviderLoginBody:
 
         password = d.pop("password", UNSET)
 
-        begin_provider_login_body = cls(
+        login_input = cls(
             invitation_token=invitation_token,
             link=link,
             login=login,
             password=password,
         )
 
-        return begin_provider_login_body
+        return login_input
 

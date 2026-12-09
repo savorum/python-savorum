@@ -10,14 +10,14 @@ from ... import errors
 
 from ...models.credential_login_response import CredentialLoginResponse
 from ...models.error_model import ErrorModel
-from ...models.login_recovery_code_body import LoginRecoveryCodeBody
+from ...models.recovery_login_request import RecoveryLoginRequest
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: LoginRecoveryCodeBody,
+    body: RecoveryLoginRequest,
     origin: str,
 
 ) -> dict[str, Any]:
@@ -86,7 +86,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: LoginRecoveryCodeBody,
+    body: RecoveryLoginRequest,
     origin: str,
 
 ) -> Response[CredentialLoginResponse | ErrorModel]:
@@ -99,7 +99,7 @@ def sync_detailed(
 
     Args:
         origin (str):
-        body (LoginRecoveryCodeBody):
+        body (RecoveryLoginRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,7 +125,7 @@ origin=origin,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: LoginRecoveryCodeBody,
+    body: RecoveryLoginRequest,
     origin: str,
 
 ) -> CredentialLoginResponse | ErrorModel | None:
@@ -138,7 +138,7 @@ def sync(
 
     Args:
         origin (str):
-        body (LoginRecoveryCodeBody):
+        body (RecoveryLoginRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,7 +159,7 @@ origin=origin,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: LoginRecoveryCodeBody,
+    body: RecoveryLoginRequest,
     origin: str,
 
 ) -> Response[CredentialLoginResponse | ErrorModel]:
@@ -172,7 +172,7 @@ async def asyncio_detailed(
 
     Args:
         origin (str):
-        body (LoginRecoveryCodeBody):
+        body (RecoveryLoginRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,7 +198,7 @@ origin=origin,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: LoginRecoveryCodeBody,
+    body: RecoveryLoginRequest,
     origin: str,
 
 ) -> CredentialLoginResponse | ErrorModel | None:
@@ -211,7 +211,7 @@ async def asyncio(
 
     Args:
         origin (str):
-        body (LoginRecoveryCodeBody):
+        body (RecoveryLoginRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error_model import ErrorModel
-from ...models.rename_passkey_body import RenamePasskeyBody
+from ...models.rename_passkey_request import RenamePasskeyRequest
 from ...models.rename_passkey_response_200 import RenamePasskeyResponse200
 from typing import cast
 
@@ -18,7 +18,7 @@ from typing import cast
 def _get_kwargs(
     id: str,
     *,
-    body: RenamePasskeyBody,
+    body: RenamePasskeyRequest,
     x_csrf_token: str,
 
 ) -> dict[str, Any]:
@@ -88,7 +88,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: RenamePasskeyBody,
+    body: RenamePasskeyRequest,
     x_csrf_token: str,
 
 ) -> Response[ErrorModel | RenamePasskeyResponse200]:
@@ -102,7 +102,7 @@ def sync_detailed(
     Args:
         id (str):
         x_csrf_token (str):
-        body (RenamePasskeyBody):
+        body (RenamePasskeyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,7 +130,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: RenamePasskeyBody,
+    body: RenamePasskeyRequest,
     x_csrf_token: str,
 
 ) -> ErrorModel | RenamePasskeyResponse200 | None:
@@ -144,7 +144,7 @@ def sync(
     Args:
         id (str):
         x_csrf_token (str):
-        body (RenamePasskeyBody):
+        body (RenamePasskeyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,7 +167,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: RenamePasskeyBody,
+    body: RenamePasskeyRequest,
     x_csrf_token: str,
 
 ) -> Response[ErrorModel | RenamePasskeyResponse200]:
@@ -181,7 +181,7 @@ async def asyncio_detailed(
     Args:
         id (str):
         x_csrf_token (str):
-        body (RenamePasskeyBody):
+        body (RenamePasskeyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,7 +209,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: RenamePasskeyBody,
+    body: RenamePasskeyRequest,
     x_csrf_token: str,
 
 ) -> ErrorModel | RenamePasskeyResponse200 | None:
@@ -223,7 +223,7 @@ async def asyncio(
     Args:
         id (str):
         x_csrf_token (str):
-        body (RenamePasskeyBody):
+        body (RenamePasskeyRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

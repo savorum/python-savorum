@@ -83,10 +83,10 @@ def sync_detailed(
 ) -> Response[ErrorModel | JobResource]:
     """ Resume interrupted work
 
-     Send the job revision in If-Match. An import job has no revision and needs none. Completed item
-    results remain; an in-flight mutation whose result could not be checkpointed reports outcome-unknown
-    and is not repeated. Refetch that resource before deciding a new action. Original per-item resource
-    revisions continue to apply.
+     Send the job revision in If-Match. Direct import jobs also accept resume without If-Match. Completed
+    item results remain; an in-flight mutation whose result could not be checkpointed reports outcome-
+    unknown and is not repeated. Refetch that resource before deciding a new action. Original per-item
+    resource revisions continue to apply.
 
     Args:
         id (str):
@@ -122,10 +122,10 @@ def sync(
 ) -> ErrorModel | JobResource | None:
     """ Resume interrupted work
 
-     Send the job revision in If-Match. An import job has no revision and needs none. Completed item
-    results remain; an in-flight mutation whose result could not be checkpointed reports outcome-unknown
-    and is not repeated. Refetch that resource before deciding a new action. Original per-item resource
-    revisions continue to apply.
+     Send the job revision in If-Match. Direct import jobs also accept resume without If-Match. Completed
+    item results remain; an in-flight mutation whose result could not be checkpointed reports outcome-
+    unknown and is not repeated. Refetch that resource before deciding a new action. Original per-item
+    resource revisions continue to apply.
 
     Args:
         id (str):
@@ -156,10 +156,10 @@ async def asyncio_detailed(
 ) -> Response[ErrorModel | JobResource]:
     """ Resume interrupted work
 
-     Send the job revision in If-Match. An import job has no revision and needs none. Completed item
-    results remain; an in-flight mutation whose result could not be checkpointed reports outcome-unknown
-    and is not repeated. Refetch that resource before deciding a new action. Original per-item resource
-    revisions continue to apply.
+     Send the job revision in If-Match. Direct import jobs also accept resume without If-Match. Completed
+    item results remain; an in-flight mutation whose result could not be checkpointed reports outcome-
+    unknown and is not repeated. Refetch that resource before deciding a new action. Original per-item
+    resource revisions continue to apply.
 
     Args:
         id (str):
@@ -195,10 +195,10 @@ async def asyncio(
 ) -> ErrorModel | JobResource | None:
     """ Resume interrupted work
 
-     Send the job revision in If-Match. An import job has no revision and needs none. Completed item
-    results remain; an in-flight mutation whose result could not be checkpointed reports outcome-unknown
-    and is not repeated. Refetch that resource before deciding a new action. Original per-item resource
-    revisions continue to apply.
+     Send the job revision in If-Match. Direct import jobs also accept resume without If-Match. Completed
+    item results remain; an in-flight mutation whose result could not be checkpointed reports outcome-
+    unknown and is not repeated. Refetch that resource before deciding a new action. Original per-item
+    resource revisions continue to apply.
 
     Args:
         id (str):

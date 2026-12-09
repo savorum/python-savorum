@@ -8,24 +8,34 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.quantity import Quantity
 
 
 
 
 
-
-T = TypeVar("T", bound="CreateNativeLinkTicketResponse200")
+T = TypeVar("T", bound="StepAmount")
 
 
 
 @_attrs_define
-class CreateNativeLinkTicketResponse200:
+class StepAmount:
     """ 
         Attributes:
-            link_ticket (str):
+            end (int):
+            quantity (Quantity):
+            start (int):
+            ingredient_ref (str | Unset):
      """
 
-    link_ticket: str
+    end: int
+    quantity: Quantity
+    start: int
+    ingredient_ref: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -33,14 +43,25 @@ class CreateNativeLinkTicketResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
-        link_ticket = self.link_ticket
+        from ..models.quantity import Quantity # noqa: PLC0415
+        end = self.end
+
+        quantity = self.quantity.to_dict()
+
+        start = self.start
+
+        ingredient_ref = self.ingredient_ref
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "link_ticket": link_ticket,
+            "end": end,
+            "quantity": quantity,
+            "start": start,
         })
+        if ingredient_ref is not UNSET:
+            field_dict["ingredient_ref"] = ingredient_ref
 
         return field_dict
 
@@ -48,16 +69,29 @@ class CreateNativeLinkTicketResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.quantity import Quantity # noqa: PLC0415
         d = dict(src_dict)
-        link_ticket = d.pop("link_ticket")
+        end = d.pop("end")
 
-        create_native_link_ticket_response_200 = cls(
-            link_ticket=link_ticket,
+        quantity = Quantity.from_dict(d.pop("quantity"))
+
+
+
+
+        start = d.pop("start")
+
+        ingredient_ref = d.pop("ingredient_ref", UNSET)
+
+        step_amount = cls(
+            end=end,
+            quantity=quantity,
+            start=start,
+            ingredient_ref=ingredient_ref,
         )
 
 
-        create_native_link_ticket_response_200.additional_properties = d
-        return create_native_link_ticket_response_200
+        step_amount.additional_properties = d
+        return step_amount
 
     @property
     def additional_keys(self) -> list[str]:

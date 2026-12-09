@@ -14,12 +14,12 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="LoginRecoveryCodeBody")
+T = TypeVar("T", bound="RecoveryLoginRequest")
 
 
 
 @_attrs_define
-class LoginRecoveryCodeBody:
+class RecoveryLoginRequest:
     """ 
         Attributes:
             code (str):
@@ -57,10 +57,10 @@ class LoginRecoveryCodeBody:
 
         login = d.pop("login")
 
-        login_recovery_code_body = cls(
+        recovery_login_request = cls(
             code=code,
             login=login,
         )
 
-        return login_recovery_code_body
+        return recovery_login_request
 

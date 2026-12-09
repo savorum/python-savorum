@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Add typed `step_amounts` and `step_ingredients` to recipe library entries from Savorum Core 0.11.0.
+- Adopt Core's model names for generated authentication, recovery code, and passkey operations. Update imports such as `BeginProviderLoginBody` to `LoginInput` and `RenamePasskeyBody` to `RenamePasskeyRequest`.
+
 ## 0.4.0
 
 - Require Savorum Core 0.10.0 or later. Account, token, invitation, and audit timestamps and the audit `since` and `until` filters are `datetime` values.

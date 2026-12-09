@@ -8,10 +8,10 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.begin_provider_login_body import BeginProviderLoginBody
-from ...models.begin_provider_login_response_200_type_0 import BeginProviderLoginResponse200Type0
-from ...models.begin_provider_login_response_200_type_1 import BeginProviderLoginResponse200Type1
+from ...models.authorization_response import AuthorizationResponse
 from ...models.error_model import ErrorModel
+from ...models.login_input import LoginInput
+from ...models.provider_session import ProviderSession
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -20,7 +20,7 @@ from typing import cast
 def _get_kwargs(
     provider: str,
     *,
-    body: BeginProviderLoginBody,
+    body: LoginInput,
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
@@ -51,13 +51,13 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> AuthorizationResponse | ProviderSession | ErrorModel | None:
     if response.status_code == 200:
-        def _parse_response_200(data: object) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1:
+        def _parse_response_200(data: object) -> AuthorizationResponse | ProviderSession:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                response_200_type_0 = BeginProviderLoginResponse200Type0.from_dict(data)
+                response_200_type_0 = AuthorizationResponse.from_dict(data)
 
 
 
@@ -66,7 +66,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
-            response_200_type_1 = BeginProviderLoginResponse200Type1.from_dict(data)
+            response_200_type_1 = ProviderSession.from_dict(data)
 
 
 
@@ -124,7 +124,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[AuthorizationResponse | ProviderSession | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -137,11 +137,11 @@ def sync_detailed(
     provider: str,
     *,
     client: AuthenticatedClient,
-    body: BeginProviderLoginBody,
+    body: LoginInput,
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]:
+) -> Response[AuthorizationResponse | ProviderSession | ErrorModel]:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -151,14 +151,14 @@ def sync_detailed(
         provider (str):
         origin (str):
         x_csrf_token (str | Unset):
-        body (BeginProviderLoginBody):
+        body (LoginInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]
+        Response[AuthorizationResponse | ProviderSession | ErrorModel]
      """
 
 
@@ -180,11 +180,11 @@ def sync(
     provider: str,
     *,
     client: AuthenticatedClient,
-    body: BeginProviderLoginBody,
+    body: LoginInput,
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel | None:
+) -> AuthorizationResponse | ProviderSession | ErrorModel | None:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -194,14 +194,14 @@ def sync(
         provider (str):
         origin (str):
         x_csrf_token (str | Unset):
-        body (BeginProviderLoginBody):
+        body (LoginInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel
+        AuthorizationResponse | ProviderSession | ErrorModel
      """
 
 
@@ -218,11 +218,11 @@ async def asyncio_detailed(
     provider: str,
     *,
     client: AuthenticatedClient,
-    body: BeginProviderLoginBody,
+    body: LoginInput,
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]:
+) -> Response[AuthorizationResponse | ProviderSession | ErrorModel]:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -232,14 +232,14 @@ async def asyncio_detailed(
         provider (str):
         origin (str):
         x_csrf_token (str | Unset):
-        body (BeginProviderLoginBody):
+        body (LoginInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel]
+        Response[AuthorizationResponse | ProviderSession | ErrorModel]
      """
 
 
@@ -261,11 +261,11 @@ async def asyncio(
     provider: str,
     *,
     client: AuthenticatedClient,
-    body: BeginProviderLoginBody,
+    body: LoginInput,
     origin: str,
     x_csrf_token: str | Unset = UNSET,
 
-) -> BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel | None:
+) -> AuthorizationResponse | ProviderSession | ErrorModel | None:
     """ Begin a provider sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -275,14 +275,14 @@ async def asyncio(
         provider (str):
         origin (str):
         x_csrf_token (str | Unset):
-        body (BeginProviderLoginBody):
+        body (LoginInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BeginProviderLoginResponse200Type0 | BeginProviderLoginResponse200Type1 | ErrorModel
+        AuthorizationResponse | ProviderSession | ErrorModel
      """
 
 

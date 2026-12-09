@@ -100,7 +100,7 @@ def sync_detailed(
     authorization scope. Downloading and printing read the same document rather than generating it a
     second time. The identifier signs the renderer, effective title, source identity and revision,
     authorization scope, recipe revisions, preferences, and print options, so it can only ever name
-    these bytes.
+    these bytes. Personal tokens also need library:read to read a book, shopping list, or meal plan PDF.
 
     Args:
         id (str): Generated document identifier
@@ -140,7 +140,7 @@ def sync(
     authorization scope. Downloading and printing read the same document rather than generating it a
     second time. The identifier signs the renderer, effective title, source identity and revision,
     authorization scope, recipe revisions, preferences, and print options, so it can only ever name
-    these bytes.
+    these bytes. Personal tokens also need library:read to read a book, shopping list, or meal plan PDF.
 
     Args:
         id (str): Generated document identifier
@@ -175,7 +175,7 @@ async def asyncio_detailed(
     authorization scope. Downloading and printing read the same document rather than generating it a
     second time. The identifier signs the renderer, effective title, source identity and revision,
     authorization scope, recipe revisions, preferences, and print options, so it can only ever name
-    these bytes.
+    these bytes. Personal tokens also need library:read to read a book, shopping list, or meal plan PDF.
 
     Args:
         id (str): Generated document identifier
@@ -215,7 +215,7 @@ async def asyncio(
     authorization scope. Downloading and printing read the same document rather than generating it a
     second time. The identifier signs the renderer, effective title, source identity and revision,
     authorization scope, recipe revisions, preferences, and print options, so it can only ever name
-    these bytes.
+    these bytes. Personal tokens also need library:read to read a book, shopping list, or meal plan PDF.
 
     Args:
         id (str): Generated document identifier

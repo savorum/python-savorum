@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.complete_native_browser_login_body import CompleteNativeBrowserLoginBody
-from ...models.complete_native_browser_login_response_200 import CompleteNativeBrowserLoginResponse200
+from ...models.browser_finish_request import BrowserFinishRequest
+from ...models.browser_return import BrowserReturn
 from ...models.error_model import ErrorModel
 from typing import cast
 
@@ -17,7 +17,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
-    body: CompleteNativeBrowserLoginBody,
+    body: BrowserFinishRequest,
     origin: str,
     x_csrf_token: str,
 
@@ -47,9 +47,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CompleteNativeBrowserLoginResponse200 | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BrowserReturn | ErrorModel | None:
     if response.status_code == 200:
-        response_200 = CompleteNativeBrowserLoginResponse200.from_dict(response.json())
+        response_200 = BrowserReturn.from_dict(response.json())
 
 
 
@@ -103,7 +103,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BrowserReturn | ErrorModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -115,11 +115,11 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: CompleteNativeBrowserLoginBody,
+    body: BrowserFinishRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]:
+) -> Response[BrowserReturn | ErrorModel]:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -128,14 +128,14 @@ def sync_detailed(
     Args:
         origin (str):
         x_csrf_token (str):
-        body (CompleteNativeBrowserLoginBody):
+        body (BrowserFinishRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]
+        Response[BrowserReturn | ErrorModel]
      """
 
 
@@ -155,11 +155,11 @@ x_csrf_token=x_csrf_token,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: CompleteNativeBrowserLoginBody,
+    body: BrowserFinishRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> CompleteNativeBrowserLoginResponse200 | ErrorModel | None:
+) -> BrowserReturn | ErrorModel | None:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -168,14 +168,14 @@ def sync(
     Args:
         origin (str):
         x_csrf_token (str):
-        body (CompleteNativeBrowserLoginBody):
+        body (BrowserFinishRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CompleteNativeBrowserLoginResponse200 | ErrorModel
+        BrowserReturn | ErrorModel
      """
 
 
@@ -190,11 +190,11 @@ x_csrf_token=x_csrf_token,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: CompleteNativeBrowserLoginBody,
+    body: BrowserFinishRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]:
+) -> Response[BrowserReturn | ErrorModel]:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -203,14 +203,14 @@ async def asyncio_detailed(
     Args:
         origin (str):
         x_csrf_token (str):
-        body (CompleteNativeBrowserLoginBody):
+        body (BrowserFinishRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CompleteNativeBrowserLoginResponse200 | ErrorModel]
+        Response[BrowserReturn | ErrorModel]
      """
 
 
@@ -230,11 +230,11 @@ x_csrf_token=x_csrf_token,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: CompleteNativeBrowserLoginBody,
+    body: BrowserFinishRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> CompleteNativeBrowserLoginResponse200 | ErrorModel | None:
+) -> BrowserReturn | ErrorModel | None:
     """ Return sign-in to the app
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -243,14 +243,14 @@ async def asyncio(
     Args:
         origin (str):
         x_csrf_token (str):
-        body (CompleteNativeBrowserLoginBody):
+        body (BrowserFinishRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CompleteNativeBrowserLoginResponse200 | ErrorModel
+        BrowserReturn | ErrorModel
      """
 
 

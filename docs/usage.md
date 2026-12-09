@@ -188,3 +188,7 @@ data = response.content
 `from aiosavorum import generated` exposes the pinned generated client. Import
 endpoint modules from it when a wrapper does not cover an operation, and
 construct generated request models from `aiosavorum.models`.
+
+For provider login, import `generated_models` from `aiosavorum.models` and pass
+a `generated_models.LoginInput` to `begin_provider_login`. A successful response
+contains an `AuthorizationResponse` or a `ProviderSession`.
