@@ -9,7 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error_model import ErrorModel
-from ...models.list_authentication_providers_response_200 import ListAuthenticationProvidersResponse200
+from ...models.providers_response import ProvidersResponse
 from typing import cast
 
 
@@ -33,9 +33,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ListAuthenticationProvidersResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ProvidersResponse | None:
     if response.status_code == 200:
-        response_200 = ListAuthenticationProvidersResponse200.from_dict(response.json())
+        response_200 = ProvidersResponse.from_dict(response.json())
 
 
 
@@ -89,7 +89,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ListAuthenticationProvidersResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ProvidersResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -102,7 +102,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[ErrorModel | ListAuthenticationProvidersResponse200]:
+) -> Response[ErrorModel | ProvidersResponse]:
     """ List sign-in providers
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -113,7 +113,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | ListAuthenticationProvidersResponse200]
+        Response[ErrorModel | ProvidersResponse]
      """
 
 
@@ -131,7 +131,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> ErrorModel | ListAuthenticationProvidersResponse200 | None:
+) -> ErrorModel | ProvidersResponse | None:
     """ List sign-in providers
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -142,7 +142,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | ListAuthenticationProvidersResponse200
+        ErrorModel | ProvidersResponse
      """
 
 
@@ -155,7 +155,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[ErrorModel | ListAuthenticationProvidersResponse200]:
+) -> Response[ErrorModel | ProvidersResponse]:
     """ List sign-in providers
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -166,7 +166,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | ListAuthenticationProvidersResponse200]
+        Response[ErrorModel | ProvidersResponse]
      """
 
 
@@ -184,7 +184,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> ErrorModel | ListAuthenticationProvidersResponse200 | None:
+) -> ErrorModel | ProvidersResponse | None:
     """ List sign-in providers
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -195,7 +195,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | ListAuthenticationProvidersResponse200
+        ErrorModel | ProvidersResponse
      """
 
 

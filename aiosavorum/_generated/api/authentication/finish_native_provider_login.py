@@ -9,15 +9,15 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error_model import ErrorModel
-from ...models.finish_native_provider_login_body import FinishNativeProviderLoginBody
-from ...models.finish_native_provider_login_response_200 import FinishNativeProviderLoginResponse200
+from ...models.native_code_request import NativeCodeRequest
+from ...models.provider_session import ProviderSession
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: FinishNativeProviderLoginBody,
+    body: NativeCodeRequest,
     origin: str,
 
 ) -> dict[str, Any]:
@@ -44,9 +44,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | FinishNativeProviderLoginResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ProviderSession | None:
     if response.status_code == 200:
-        response_200 = FinishNativeProviderLoginResponse200.from_dict(response.json())
+        response_200 = ProviderSession.from_dict(response.json())
 
 
 
@@ -100,7 +100,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | FinishNativeProviderLoginResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ProviderSession]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -112,10 +112,10 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: FinishNativeProviderLoginBody,
+    body: NativeCodeRequest,
     origin: str,
 
-) -> Response[ErrorModel | FinishNativeProviderLoginResponse200]:
+) -> Response[ErrorModel | ProviderSession]:
     """ Finish a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -123,14 +123,14 @@ def sync_detailed(
 
     Args:
         origin (str):
-        body (FinishNativeProviderLoginBody):
+        body (NativeCodeRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | FinishNativeProviderLoginResponse200]
+        Response[ErrorModel | ProviderSession]
      """
 
 
@@ -149,10 +149,10 @@ origin=origin,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: FinishNativeProviderLoginBody,
+    body: NativeCodeRequest,
     origin: str,
 
-) -> ErrorModel | FinishNativeProviderLoginResponse200 | None:
+) -> ErrorModel | ProviderSession | None:
     """ Finish a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -160,14 +160,14 @@ def sync(
 
     Args:
         origin (str):
-        body (FinishNativeProviderLoginBody):
+        body (NativeCodeRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | FinishNativeProviderLoginResponse200
+        ErrorModel | ProviderSession
      """
 
 
@@ -181,10 +181,10 @@ origin=origin,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: FinishNativeProviderLoginBody,
+    body: NativeCodeRequest,
     origin: str,
 
-) -> Response[ErrorModel | FinishNativeProviderLoginResponse200]:
+) -> Response[ErrorModel | ProviderSession]:
     """ Finish a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -192,14 +192,14 @@ async def asyncio_detailed(
 
     Args:
         origin (str):
-        body (FinishNativeProviderLoginBody):
+        body (NativeCodeRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | FinishNativeProviderLoginResponse200]
+        Response[ErrorModel | ProviderSession]
      """
 
 
@@ -218,10 +218,10 @@ origin=origin,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: FinishNativeProviderLoginBody,
+    body: NativeCodeRequest,
     origin: str,
 
-) -> ErrorModel | FinishNativeProviderLoginResponse200 | None:
+) -> ErrorModel | ProviderSession | None:
     """ Finish a native sign-in
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -229,14 +229,14 @@ async def asyncio(
 
     Args:
         origin (str):
-        body (FinishNativeProviderLoginBody):
+        body (NativeCodeRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | FinishNativeProviderLoginResponse200
+        ErrorModel | ProviderSession
      """
 
 

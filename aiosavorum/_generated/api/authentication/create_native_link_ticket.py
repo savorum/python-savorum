@@ -8,9 +8,9 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.create_native_link_ticket_body import CreateNativeLinkTicketBody
-from ...models.create_native_link_ticket_response_200 import CreateNativeLinkTicketResponse200
 from ...models.error_model import ErrorModel
+from ...models.link_ticket_request import LinkTicketRequest
+from ...models.link_ticket_response import LinkTicketResponse
 from typing import cast
 
 
@@ -18,7 +18,7 @@ from typing import cast
 def _get_kwargs(
     provider: str,
     *,
-    body: CreateNativeLinkTicketBody,
+    body: LinkTicketRequest,
     origin: str,
     x_csrf_token: str,
 
@@ -48,9 +48,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateNativeLinkTicketResponse200 | ErrorModel | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | LinkTicketResponse | None:
     if response.status_code == 200:
-        response_200 = CreateNativeLinkTicketResponse200.from_dict(response.json())
+        response_200 = LinkTicketResponse.from_dict(response.json())
 
 
 
@@ -104,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateNativeLinkTicketResponse200 | ErrorModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | LinkTicketResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -117,11 +117,11 @@ def sync_detailed(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateNativeLinkTicketBody,
+    body: LinkTicketRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CreateNativeLinkTicketResponse200 | ErrorModel]:
+) -> Response[ErrorModel | LinkTicketResponse]:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -131,14 +131,14 @@ def sync_detailed(
         provider (str):
         origin (str):
         x_csrf_token (str):
-        body (CreateNativeLinkTicketBody):
+        body (LinkTicketRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateNativeLinkTicketResponse200 | ErrorModel]
+        Response[ErrorModel | LinkTicketResponse]
      """
 
 
@@ -160,11 +160,11 @@ def sync(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateNativeLinkTicketBody,
+    body: LinkTicketRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> CreateNativeLinkTicketResponse200 | ErrorModel | None:
+) -> ErrorModel | LinkTicketResponse | None:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -174,14 +174,14 @@ def sync(
         provider (str):
         origin (str):
         x_csrf_token (str):
-        body (CreateNativeLinkTicketBody):
+        body (LinkTicketRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateNativeLinkTicketResponse200 | ErrorModel
+        ErrorModel | LinkTicketResponse
      """
 
 
@@ -198,11 +198,11 @@ async def asyncio_detailed(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateNativeLinkTicketBody,
+    body: LinkTicketRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> Response[CreateNativeLinkTicketResponse200 | ErrorModel]:
+) -> Response[ErrorModel | LinkTicketResponse]:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -212,14 +212,14 @@ async def asyncio_detailed(
         provider (str):
         origin (str):
         x_csrf_token (str):
-        body (CreateNativeLinkTicketBody):
+        body (LinkTicketRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateNativeLinkTicketResponse200 | ErrorModel]
+        Response[ErrorModel | LinkTicketResponse]
      """
 
 
@@ -241,11 +241,11 @@ async def asyncio(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CreateNativeLinkTicketBody,
+    body: LinkTicketRequest,
     origin: str,
     x_csrf_token: str,
 
-) -> CreateNativeLinkTicketResponse200 | ErrorModel | None:
+) -> ErrorModel | LinkTicketResponse | None:
     """ Start a native link
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -255,14 +255,14 @@ async def asyncio(
         provider (str):
         origin (str):
         x_csrf_token (str):
-        body (CreateNativeLinkTicketBody):
+        body (LinkTicketRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateNativeLinkTicketResponse200 | ErrorModel
+        ErrorModel | LinkTicketResponse
      """
 
 

@@ -100,10 +100,9 @@ def sync_detailed(
 ) -> Response[ErrorModel | JobResource]:
     """ Read a bulk or transfer job
 
-     Creator-scoped and authorized at every read. Transfer jobs and temporary artifacts expire after 24
-    hours. Existing import job IDs use the same lifecycle projection here, for reads, cancel, and
-    resume; /import-jobs keeps its detailed compatible representation. An import job has no revision:
-    its revision is 0 and the response carries no ETag.
+     Bulk and transfer jobs require current creator access and expire after 24 hours. Direct import jobs
+    use library-scoped import access. The ETag tracks state and progress. Read /import-jobs/{id} for
+    detailed import history.
 
     Args:
         id (str):
@@ -136,10 +135,9 @@ def sync(
 ) -> ErrorModel | JobResource | None:
     """ Read a bulk or transfer job
 
-     Creator-scoped and authorized at every read. Transfer jobs and temporary artifacts expire after 24
-    hours. Existing import job IDs use the same lifecycle projection here, for reads, cancel, and
-    resume; /import-jobs keeps its detailed compatible representation. An import job has no revision:
-    its revision is 0 and the response carries no ETag.
+     Bulk and transfer jobs require current creator access and expire after 24 hours. Direct import jobs
+    use library-scoped import access. The ETag tracks state and progress. Read /import-jobs/{id} for
+    detailed import history.
 
     Args:
         id (str):
@@ -167,10 +165,9 @@ async def asyncio_detailed(
 ) -> Response[ErrorModel | JobResource]:
     """ Read a bulk or transfer job
 
-     Creator-scoped and authorized at every read. Transfer jobs and temporary artifacts expire after 24
-    hours. Existing import job IDs use the same lifecycle projection here, for reads, cancel, and
-    resume; /import-jobs keeps its detailed compatible representation. An import job has no revision:
-    its revision is 0 and the response carries no ETag.
+     Bulk and transfer jobs require current creator access and expire after 24 hours. Direct import jobs
+    use library-scoped import access. The ETag tracks state and progress. Read /import-jobs/{id} for
+    detailed import history.
 
     Args:
         id (str):
@@ -203,10 +200,9 @@ async def asyncio(
 ) -> ErrorModel | JobResource | None:
     """ Read a bulk or transfer job
 
-     Creator-scoped and authorized at every read. Transfer jobs and temporary artifacts expire after 24
-    hours. Existing import job IDs use the same lifecycle projection here, for reads, cancel, and
-    resume; /import-jobs keeps its detailed compatible representation. An import job has no revision:
-    its revision is 0 and the response carries no ETag.
+     Bulk and transfer jobs require current creator access and expire after 24 hours. Direct import jobs
+    use library-scoped import access. The ETag tracks state and progress. Read /import-jobs/{id} for
+    detailed import history.
 
     Args:
         id (str):

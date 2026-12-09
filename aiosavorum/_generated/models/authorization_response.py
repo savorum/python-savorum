@@ -8,31 +8,24 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from typing import cast
-
-if TYPE_CHECKING:
-  from ..models.account_user import AccountUser
 
 
 
 
 
-T = TypeVar("T", bound="FinishManagedNativeLoginResponse200")
+
+T = TypeVar("T", bound="AuthorizationResponse")
 
 
 
 @_attrs_define
-class FinishManagedNativeLoginResponse200:
+class AuthorizationResponse:
     """ 
         Attributes:
-            csrf_token (str):
-            invitation_accepted (bool):
-            user (AccountUser):
+            authorization_url (str): Where to send the browser to continue with an OIDC, SAML or managed provider.
      """
 
-    csrf_token: str
-    invitation_accepted: bool
-    user: AccountUser
+    authorization_url: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -40,20 +33,13 @@ class FinishManagedNativeLoginResponse200:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.account_user import AccountUser # noqa: PLC0415
-        csrf_token = self.csrf_token
-
-        invitation_accepted = self.invitation_accepted
-
-        user = self.user.to_dict()
+        authorization_url = self.authorization_url
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "csrf_token": csrf_token,
-            "invitation_accepted": invitation_accepted,
-            "user": user,
+            "authorization_url": authorization_url,
         })
 
         return field_dict
@@ -62,26 +48,16 @@ class FinishManagedNativeLoginResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.account_user import AccountUser # noqa: PLC0415
         d = dict(src_dict)
-        csrf_token = d.pop("csrf_token")
+        authorization_url = d.pop("authorization_url")
 
-        invitation_accepted = d.pop("invitation_accepted")
-
-        user = AccountUser.from_dict(d.pop("user"))
-
-
-
-
-        finish_managed_native_login_response_200 = cls(
-            csrf_token=csrf_token,
-            invitation_accepted=invitation_accepted,
-            user=user,
+        authorization_response = cls(
+            authorization_url=authorization_url,
         )
 
 
-        finish_managed_native_login_response_200.additional_properties = d
-        return finish_managed_native_login_response_200
+        authorization_response.additional_properties = d
+        return authorization_response
 
     @property
     def additional_keys(self) -> list[str]:

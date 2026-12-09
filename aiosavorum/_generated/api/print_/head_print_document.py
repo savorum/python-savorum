@@ -100,6 +100,8 @@ def sync_detailed(
 ) -> Response[Any | ErrorModel]:
     """ Head a print document
 
+     Returns headers under the same authorization rules as reading the PDF.
+
     Args:
         id (str): Generated document identifier
         download (bool | Unset): Offer the document as a download rather than for viewing
@@ -134,6 +136,8 @@ def sync(
 ) -> Any | ErrorModel | None:
     """ Head a print document
 
+     Returns headers under the same authorization rules as reading the PDF.
+
     Args:
         id (str): Generated document identifier
         download (bool | Unset): Offer the document as a download rather than for viewing
@@ -162,6 +166,8 @@ async def asyncio_detailed(
 
 ) -> Response[Any | ErrorModel]:
     """ Head a print document
+
+     Returns headers under the same authorization rules as reading the PDF.
 
     Args:
         id (str): Generated document identifier
@@ -196,6 +202,8 @@ async def asyncio(
 
 ) -> Any | ErrorModel | None:
     """ Head a print document
+
+     Returns headers under the same authorization rules as reading the PDF.
 
     Args:
         id (str): Generated document identifier

@@ -8,28 +8,27 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.create_native_link_ticket_body_code_challenge_method import CreateNativeLinkTicketBodyCodeChallengeMethod
+from ..models.link_ticket_request_code_challenge_method import LinkTicketRequestCodeChallengeMethod
 
 
 
 
 
 
-T = TypeVar("T", bound="CreateNativeLinkTicketBody")
+T = TypeVar("T", bound="LinkTicketRequest")
 
 
 
 @_attrs_define
-class CreateNativeLinkTicketBody:
+class LinkTicketRequest:
     """ 
         Attributes:
-            code_challenge (str): Base64url SHA-256 of the app's code verifier, without padding. The native entry must
-                present the same challenge.
-            code_challenge_method (CreateNativeLinkTicketBodyCodeChallengeMethod):
+            code_challenge (str): Base64url SHA-256 of the app’s code verifier, without padding.
+            code_challenge_method (LinkTicketRequestCodeChallengeMethod):
      """
 
     code_challenge: str
-    code_challenge_method: CreateNativeLinkTicketBodyCodeChallengeMethod
+    code_challenge_method: LinkTicketRequestCodeChallengeMethod
 
 
 
@@ -57,15 +56,15 @@ class CreateNativeLinkTicketBody:
         d = dict(src_dict)
         code_challenge = d.pop("code_challenge")
 
-        code_challenge_method = CreateNativeLinkTicketBodyCodeChallengeMethod(d.pop("code_challenge_method"))
+        code_challenge_method = LinkTicketRequestCodeChallengeMethod(d.pop("code_challenge_method"))
 
 
 
 
-        create_native_link_ticket_body = cls(
+        link_ticket_request = cls(
             code_challenge=code_challenge,
             code_challenge_method=code_challenge_method,
         )
 
-        return create_native_link_ticket_body
+        return link_ticket_request
 

@@ -130,7 +130,8 @@ def sync_detailed(
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
     batch and measures asked for, and typesets the result. The document is generated on demand and is
-    not stored as part of any recipe.
+    not stored as part of any recipe. Personal tokens also need library:read to print a book, shopping
+    list, or meal plan.
 
     Args:
         body (PrintRequestBody):
@@ -165,7 +166,8 @@ def sync(
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
     batch and measures asked for, and typesets the result. The document is generated on demand and is
-    not stored as part of any recipe.
+    not stored as part of any recipe. Personal tokens also need library:read to print a book, shopping
+    list, or meal plan.
 
     Args:
         body (PrintRequestBody):
@@ -195,7 +197,8 @@ async def asyncio_detailed(
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
     batch and measures asked for, and typesets the result. The document is generated on demand and is
-    not stored as part of any recipe.
+    not stored as part of any recipe. Personal tokens also need library:read to print a book, shopping
+    list, or meal plan.
 
     Args:
         body (PrintRequestBody):
@@ -230,7 +233,8 @@ async def asyncio(
 
      Freezes the revision of every named recipe, book, shopping list, or meal plan window, resolves the
     batch and measures asked for, and typesets the result. The document is generated on demand and is
-    not stored as part of any recipe.
+    not stored as part of any recipe. Personal tokens also need library:read to print a book, shopping
+    list, or meal plan.
 
     Args:
         body (PrintRequestBody):

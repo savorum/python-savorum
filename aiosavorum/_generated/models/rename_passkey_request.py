@@ -14,12 +14,12 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="RenamePasskeyBody")
+T = TypeVar("T", bound="RenamePasskeyRequest")
 
 
 
 @_attrs_define
-class RenamePasskeyBody:
+class RenamePasskeyRequest:
     """ 
         Attributes:
             name (str):
@@ -50,9 +50,9 @@ class RenamePasskeyBody:
         d = dict(src_dict)
         name = d.pop("name")
 
-        rename_passkey_body = cls(
+        rename_passkey_request = cls(
             name=name,
         )
 
-        return rename_passkey_body
+        return rename_passkey_request
 

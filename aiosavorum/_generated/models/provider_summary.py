@@ -8,7 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.list_authentication_providers_response_200_providers_item_kind import ListAuthenticationProvidersResponse200ProvidersItemKind
+from ..models.provider_summary_kind import ProviderSummaryKind
 from ..types import UNSET, Unset
 
 
@@ -16,24 +16,24 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="ListAuthenticationProvidersResponse200ProvidersItem")
+T = TypeVar("T", bound="ProviderSummary")
 
 
 
 @_attrs_define
-class ListAuthenticationProvidersResponse200ProvidersItem:
+class ProviderSummary:
     """ 
         Attributes:
             display_name (str):
             id (str):
-            kind (ListAuthenticationProvidersResponse200ProvidersItemKind):
+            kind (ProviderSummaryKind):
             account_origin (str | Unset): Managed provider account origin from trusted deployment configuration.
             tenant_id (str | Unset):
      """
 
     display_name: str
     id: str
-    kind: ListAuthenticationProvidersResponse200ProvidersItemKind
+    kind: ProviderSummaryKind
     account_origin: str | Unset = UNSET
     tenant_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -77,7 +77,7 @@ class ListAuthenticationProvidersResponse200ProvidersItem:
 
         id = d.pop("id")
 
-        kind = ListAuthenticationProvidersResponse200ProvidersItemKind(d.pop("kind"))
+        kind = ProviderSummaryKind(d.pop("kind"))
 
 
 
@@ -86,7 +86,7 @@ class ListAuthenticationProvidersResponse200ProvidersItem:
 
         tenant_id = d.pop("tenant_id", UNSET)
 
-        list_authentication_providers_response_200_providers_item = cls(
+        provider_summary = cls(
             display_name=display_name,
             id=id,
             kind=kind,
@@ -95,8 +95,8 @@ class ListAuthenticationProvidersResponse200ProvidersItem:
         )
 
 
-        list_authentication_providers_response_200_providers_item.additional_properties = d
-        return list_authentication_providers_response_200_providers_item
+        provider_summary.additional_properties = d
+        return provider_summary
 
     @property
     def additional_keys(self) -> list[str]:

@@ -9,8 +9,8 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error_model import ErrorModel
-from ...models.finish_managed_native_login_body import FinishManagedNativeLoginBody
-from ...models.finish_managed_native_login_response_200 import FinishManagedNativeLoginResponse200
+from ...models.managed_session_request import ManagedSessionRequest
+from ...models.provider_session import ProviderSession
 from typing import cast
 
 
@@ -18,7 +18,7 @@ from typing import cast
 def _get_kwargs(
     provider: str,
     *,
-    body: FinishManagedNativeLoginBody,
+    body: ManagedSessionRequest,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
@@ -42,9 +42,9 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | FinishManagedNativeLoginResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorModel | ProviderSession | None:
     if response.status_code == 200:
-        response_200 = FinishManagedNativeLoginResponse200.from_dict(response.json())
+        response_200 = ProviderSession.from_dict(response.json())
 
 
 
@@ -98,7 +98,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | FinishManagedNativeLoginResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorModel | ProviderSession]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -111,9 +111,9 @@ def sync_detailed(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FinishManagedNativeLoginBody,
+    body: ManagedSessionRequest,
 
-) -> Response[ErrorModel | FinishManagedNativeLoginResponse200]:
+) -> Response[ErrorModel | ProviderSession]:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -121,14 +121,14 @@ def sync_detailed(
 
     Args:
         provider (str):
-        body (FinishManagedNativeLoginBody):
+        body (ManagedSessionRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | FinishManagedNativeLoginResponse200]
+        Response[ErrorModel | ProviderSession]
      """
 
 
@@ -148,9 +148,9 @@ def sync(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FinishManagedNativeLoginBody,
+    body: ManagedSessionRequest,
 
-) -> ErrorModel | FinishManagedNativeLoginResponse200 | None:
+) -> ErrorModel | ProviderSession | None:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -158,14 +158,14 @@ def sync(
 
     Args:
         provider (str):
-        body (FinishManagedNativeLoginBody):
+        body (ManagedSessionRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | FinishManagedNativeLoginResponse200
+        ErrorModel | ProviderSession
      """
 
 
@@ -180,9 +180,9 @@ async def asyncio_detailed(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FinishManagedNativeLoginBody,
+    body: ManagedSessionRequest,
 
-) -> Response[ErrorModel | FinishManagedNativeLoginResponse200]:
+) -> Response[ErrorModel | ProviderSession]:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -190,14 +190,14 @@ async def asyncio_detailed(
 
     Args:
         provider (str):
-        body (FinishManagedNativeLoginBody):
+        body (ManagedSessionRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorModel | FinishManagedNativeLoginResponse200]
+        Response[ErrorModel | ProviderSession]
      """
 
 
@@ -217,9 +217,9 @@ async def asyncio(
     provider: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FinishManagedNativeLoginBody,
+    body: ManagedSessionRequest,
 
-) -> ErrorModel | FinishManagedNativeLoginResponse200 | None:
+) -> ErrorModel | ProviderSession | None:
     """ Redeem a managed session grant
 
      Available only when account authentication is enabled. Provider configuration is restart-bound.
@@ -227,14 +227,14 @@ async def asyncio(
 
     Args:
         provider (str):
-        body (FinishManagedNativeLoginBody):
+        body (ManagedSessionRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorModel | FinishManagedNativeLoginResponse200
+        ErrorModel | ProviderSession
      """
 
 

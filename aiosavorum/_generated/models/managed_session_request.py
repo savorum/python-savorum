@@ -14,42 +14,36 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="FinishNativeProviderLoginBody")
+T = TypeVar("T", bound="ManagedSessionRequest")
 
 
 
 @_attrs_define
-class FinishNativeProviderLoginBody:
+class ManagedSessionRequest:
     """ 
         Attributes:
-            code (str): The one-time code from the return target. It expires after one minute and is consumed by the first
-                attempt.
-            code_verifier (str): The PKCE verifier: 43 to 128 unreserved characters.
-            redirect_uri (str): The return target used to begin the sign-in.
+            code_verifier (str):
+            grant (str):
      """
 
-    code: str
     code_verifier: str
-    redirect_uri: str
+    grant: str
 
 
 
 
 
     def to_dict(self) -> dict[str, Any]:
-        code = self.code
-
         code_verifier = self.code_verifier
 
-        redirect_uri = self.redirect_uri
+        grant = self.grant
 
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({
-            "code": code,
             "code_verifier": code_verifier,
-            "redirect_uri": redirect_uri,
+            "grant": grant,
         })
 
         return field_dict
@@ -59,17 +53,14 @@ class FinishNativeProviderLoginBody:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        code = d.pop("code")
-
         code_verifier = d.pop("code_verifier")
 
-        redirect_uri = d.pop("redirect_uri")
+        grant = d.pop("grant")
 
-        finish_native_provider_login_body = cls(
-            code=code,
+        managed_session_request = cls(
             code_verifier=code_verifier,
-            redirect_uri=redirect_uri,
+            grant=grant,
         )
 
-        return finish_native_provider_login_body
+        return managed_session_request
 

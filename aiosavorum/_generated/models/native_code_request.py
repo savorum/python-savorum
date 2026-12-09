@@ -14,18 +14,17 @@ from ..types import UNSET, Unset
 
 
 
-T = TypeVar("T", bound="FinishNativeProviderLinkBody")
+T = TypeVar("T", bound="NativeCodeRequest")
 
 
 
 @_attrs_define
-class FinishNativeProviderLinkBody:
+class NativeCodeRequest:
     """ 
         Attributes:
-            code (str): The one-time link code from the return target. It expires after one minute and is consumed by the
-                first attempt with a valid session.
+            code (str):
             code_verifier (str): The PKCE verifier: 43 to 128 unreserved characters.
-            redirect_uri (str): The return target used to begin the link.
+            redirect_uri (str): The return target used to begin the transaction.
      """
 
     code: str
@@ -65,11 +64,11 @@ class FinishNativeProviderLinkBody:
 
         redirect_uri = d.pop("redirect_uri")
 
-        finish_native_provider_link_body = cls(
+        native_code_request = cls(
             code=code,
             code_verifier=code_verifier,
             redirect_uri=redirect_uri,
         )
 
-        return finish_native_provider_link_body
+        return native_code_request
 
