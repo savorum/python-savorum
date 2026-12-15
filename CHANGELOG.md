@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Add `client.api.import_.update_import_preview_step_ingredients` to link ingredients to a step before importing a recipe with Core 0.12.0.
+- Add typed step amount reviews to import previews and `step_amounts_as_written` to library entries for measures that remain unscaled.
+
 ## 0.5.0
 
 - Add typed `step_amounts` and `step_ingredients` to recipe library entries from Savorum Core 0.11.0.

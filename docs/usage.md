@@ -189,6 +189,22 @@ data = response.content
 endpoint modules from it when a wrapper does not cover an operation, and
 construct generated request models from `aiosavorum.models`.
 
+With Core 0.12.0 or later, use an item's `step_amount_reviews` to identify
+ambiguous amounts. Link the step to ingredients from the preview recipe
+and use the returned preview revision when committing the import.
+
+```python
+from aiosavorum.models import generated_models
+
+preview = await client.api.import_.update_import_preview_step_ingredients(
+    preview_id=preview.id,
+    item_id=item.id,
+    body=generated_models.ImportPreviewStepIngredientsInput(
+        step_id=step_id, ingredient_refs=ingredient_ids
+    ),
+)
+```
+
 For provider login, import `generated_models` from `aiosavorum.models` and pass
 a `generated_models.LoginInput` to `begin_provider_login`. A successful response
 contains an `AuthorizationResponse` or a `ProviderSession`.

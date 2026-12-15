@@ -18,6 +18,7 @@ if TYPE_CHECKING:
   from ..models.import_preview_recipe import ImportPreviewRecipe
   from ..models.import_preview_source import ImportPreviewSource
   from ..models.recipe_document import RecipeDocument
+  from ..models.step_amount_review import StepAmountReview
 
 
 
@@ -40,6 +41,7 @@ class ImportPreviewItem:
             recipe (ImportPreviewRecipe):
             source (ImportPreviewSource):
             document (RecipeDocument | Unset):
+            step_amount_reviews (list[StepAmountReview] | None | Unset):
      """
 
     already_here: bool
@@ -51,6 +53,7 @@ class ImportPreviewItem:
     recipe: ImportPreviewRecipe
     source: ImportPreviewSource
     document: RecipeDocument | Unset = UNSET
+    step_amount_reviews: list[StepAmountReview] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,6 +67,7 @@ class ImportPreviewItem:
         from ..models.import_preview_recipe import ImportPreviewRecipe # noqa: PLC0415
         from ..models.import_preview_source import ImportPreviewSource # noqa: PLC0415
         from ..models.recipe_document import RecipeDocument # noqa: PLC0415
+        from ..models.step_amount_review import StepAmountReview # noqa: PLC0415
         already_here = self.already_here
 
         analysis = self.analysis.to_dict()
@@ -93,6 +97,19 @@ class ImportPreviewItem:
         if not isinstance(self.document, Unset):
             document = self.document.to_dict()
 
+        step_amount_reviews: list[dict[str, Any]] | None | Unset
+        if isinstance(self.step_amount_reviews, Unset):
+            step_amount_reviews = UNSET
+        elif isinstance(self.step_amount_reviews, list):
+            step_amount_reviews = []
+            for step_amount_reviews_type_0_item_data in self.step_amount_reviews:
+                step_amount_reviews_type_0_item = step_amount_reviews_type_0_item_data.to_dict()
+                step_amount_reviews.append(step_amount_reviews_type_0_item)
+
+
+        else:
+            step_amount_reviews = self.step_amount_reviews
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -108,6 +125,8 @@ class ImportPreviewItem:
         })
         if document is not UNSET:
             field_dict["document"] = document
+        if step_amount_reviews is not UNSET:
+            field_dict["step_amount_reviews"] = step_amount_reviews
 
         return field_dict
 
@@ -121,6 +140,7 @@ class ImportPreviewItem:
         from ..models.import_preview_recipe import ImportPreviewRecipe # noqa: PLC0415
         from ..models.import_preview_source import ImportPreviewSource # noqa: PLC0415
         from ..models.recipe_document import RecipeDocument # noqa: PLC0415
+        from ..models.step_amount_review import StepAmountReview # noqa: PLC0415
         d = dict(src_dict)
         already_here = d.pop("already_here")
 
@@ -181,6 +201,31 @@ class ImportPreviewItem:
 
 
 
+        def _parse_step_amount_reviews(data: object) -> list[StepAmountReview] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                step_amount_reviews_type_0 = []
+                _step_amount_reviews_type_0 = data
+                for step_amount_reviews_type_0_item_data in (_step_amount_reviews_type_0):
+                    step_amount_reviews_type_0_item = StepAmountReview.from_dict(step_amount_reviews_type_0_item_data)
+
+
+
+                    step_amount_reviews_type_0.append(step_amount_reviews_type_0_item)
+
+                return step_amount_reviews_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[StepAmountReview] | None | Unset, data)
+
+        step_amount_reviews = _parse_step_amount_reviews(d.pop("step_amount_reviews", UNSET))
+
+
         import_preview_item = cls(
             already_here=already_here,
             analysis=analysis,
@@ -191,6 +236,7 @@ class ImportPreviewItem:
             recipe=recipe,
             source=source,
             document=document,
+            step_amount_reviews=step_amount_reviews,
         )
 
 
