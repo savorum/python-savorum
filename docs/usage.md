@@ -190,8 +190,8 @@ endpoint modules from it when a wrapper does not cover an operation, and
 construct generated request models from `aiosavorum.models`.
 
 With Core 0.12.0 or later, use an item's `step_amount_reviews` to identify
-ambiguous amounts. Link the step to ingredients from the preview recipe
-and use the returned preview revision when committing the import.
+ambiguous amounts. Link the step to ingredients from the preview recipe,
+then review the updated preview before committing the import.
 
 ```python
 from aiosavorum.models import generated_models
