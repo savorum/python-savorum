@@ -29,13 +29,19 @@ class StepAmount:
             end (int):
             quantity (Quantity):
             start (int):
+            group_size (int | Unset): On the first span of a compound measurement, the number of consecutive spans to
+                display together, including this one. Keep the original group if any member cannot be displayed.
             ingredient_ref (str | Unset):
+            preserve_wording (bool | Unset): When true, keep the original span and append the formatted quantity in
+                parentheses. Otherwise replace the span with the formatted quantity.
      """
 
     end: int
     quantity: Quantity
     start: int
+    group_size: int | Unset = UNSET
     ingredient_ref: str | Unset = UNSET
+    preserve_wording: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -50,7 +56,11 @@ class StepAmount:
 
         start = self.start
 
+        group_size = self.group_size
+
         ingredient_ref = self.ingredient_ref
+
+        preserve_wording = self.preserve_wording
 
 
         field_dict: dict[str, Any] = {}
@@ -60,8 +70,12 @@ class StepAmount:
             "quantity": quantity,
             "start": start,
         })
+        if group_size is not UNSET:
+            field_dict["group_size"] = group_size
         if ingredient_ref is not UNSET:
             field_dict["ingredient_ref"] = ingredient_ref
+        if preserve_wording is not UNSET:
+            field_dict["preserve_wording"] = preserve_wording
 
         return field_dict
 
@@ -80,13 +94,19 @@ class StepAmount:
 
         start = d.pop("start")
 
+        group_size = d.pop("group_size", UNSET)
+
         ingredient_ref = d.pop("ingredient_ref", UNSET)
+
+        preserve_wording = d.pop("preserve_wording", UNSET)
 
         step_amount = cls(
             end=end,
             quantity=quantity,
             start=start,
+            group_size=group_size,
             ingredient_ref=ingredient_ref,
+            preserve_wording=preserve_wording,
         )
 
 

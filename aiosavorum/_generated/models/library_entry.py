@@ -14,6 +14,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.library_entry_step_amounts import LibraryEntryStepAmounts
+  from ..models.library_entry_step_amounts_as_written import LibraryEntryStepAmountsAsWritten
   from ..models.library_entry_step_ingredients import LibraryEntryStepIngredients
   from ..models.recipe_document import RecipeDocument
   from ..models.time_summary import TimeSummary
@@ -39,6 +40,9 @@ class LibraryEntry:
             deleted_at (datetime.datetime | Unset):
             step_amounts (LibraryEntryStepAmounts | Unset): Explicit scalable mass and volume spans inside step prose, keyed
                 by step ID
+            step_amounts_as_written (LibraryEntryStepAmountsAsWritten | Unset): Recognized unresolved measures left as
+                written, by step ID. Each half-open range counts Unicode code points in the source text. Detection is not
+                exhaustive.
             step_ingredients (LibraryEntryStepIngredients | Unset): Derived ingredient references for steps without authored
                 ingredient_uses, keyed by step ID
      """
@@ -51,6 +55,7 @@ class LibraryEntry:
     updated_at: datetime.datetime
     deleted_at: datetime.datetime | Unset = UNSET
     step_amounts: LibraryEntryStepAmounts | Unset = UNSET
+    step_amounts_as_written: LibraryEntryStepAmountsAsWritten | Unset = UNSET
     step_ingredients: LibraryEntryStepIngredients | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -60,6 +65,7 @@ class LibraryEntry:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.library_entry_step_amounts import LibraryEntryStepAmounts # noqa: PLC0415
+        from ..models.library_entry_step_amounts_as_written import LibraryEntryStepAmountsAsWritten # noqa: PLC0415
         from ..models.library_entry_step_ingredients import LibraryEntryStepIngredients # noqa: PLC0415
         from ..models.recipe_document import RecipeDocument # noqa: PLC0415
         from ..models.time_summary import TimeSummary # noqa: PLC0415
@@ -83,6 +89,10 @@ class LibraryEntry:
         if not isinstance(self.step_amounts, Unset):
             step_amounts = self.step_amounts.to_dict()
 
+        step_amounts_as_written: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.step_amounts_as_written, Unset):
+            step_amounts_as_written = self.step_amounts_as_written.to_dict()
+
         step_ingredients: dict[str, Any] | Unset = UNSET
         if not isinstance(self.step_ingredients, Unset):
             step_ingredients = self.step_ingredients.to_dict()
@@ -102,6 +112,8 @@ class LibraryEntry:
             field_dict["deleted_at"] = deleted_at
         if step_amounts is not UNSET:
             field_dict["step_amounts"] = step_amounts
+        if step_amounts_as_written is not UNSET:
+            field_dict["step_amounts_as_written"] = step_amounts_as_written
         if step_ingredients is not UNSET:
             field_dict["step_ingredients"] = step_ingredients
 
@@ -112,6 +124,7 @@ class LibraryEntry:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.library_entry_step_amounts import LibraryEntryStepAmounts # noqa: PLC0415
+        from ..models.library_entry_step_amounts_as_written import LibraryEntryStepAmountsAsWritten # noqa: PLC0415
         from ..models.library_entry_step_ingredients import LibraryEntryStepIngredients # noqa: PLC0415
         from ..models.recipe_document import RecipeDocument # noqa: PLC0415
         from ..models.time_summary import TimeSummary # noqa: PLC0415
@@ -160,6 +173,16 @@ class LibraryEntry:
 
 
 
+        _step_amounts_as_written = d.pop("step_amounts_as_written", UNSET)
+        step_amounts_as_written: LibraryEntryStepAmountsAsWritten | Unset
+        if isinstance(_step_amounts_as_written,  Unset):
+            step_amounts_as_written = UNSET
+        else:
+            step_amounts_as_written = LibraryEntryStepAmountsAsWritten.from_dict(_step_amounts_as_written)
+
+
+
+
         _step_ingredients = d.pop("step_ingredients", UNSET)
         step_ingredients: LibraryEntryStepIngredients | Unset
         if isinstance(_step_ingredients,  Unset):
@@ -179,6 +202,7 @@ class LibraryEntry:
             updated_at=updated_at,
             deleted_at=deleted_at,
             step_amounts=step_amounts,
+            step_amounts_as_written=step_amounts_as_written,
             step_ingredients=step_ingredients,
         )
 

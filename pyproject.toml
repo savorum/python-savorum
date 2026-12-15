@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "aiosavorum"
-version = "0.5.0"
+version = "0.6.0"
 description = "Async Python client for the Savorum HTTP API"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,6 +21,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
@@ -38,7 +39,7 @@ Source = "https://github.com/savorum/python-savorum"
 [dependency-groups]
 dev = [
   "openapi-python-client==0.30.0",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
   "build>=1.2,<2",
   "mypy>=1.18,<3",
   "hypothesis>=6,<7",

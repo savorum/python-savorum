@@ -180,6 +180,7 @@ from .import_preview_resolution_input_action import ImportPreviewResolutionInput
 from .import_preview_response import ImportPreviewResponse
 from .import_preview_section import ImportPreviewSection
 from .import_preview_source import ImportPreviewSource
+from .import_preview_step_ingredients_input import ImportPreviewStepIngredientsInput
 from .import_preview_text_input import ImportPreviewTextInput
 from .import_recipe_package_on_duplicate import ImportRecipePackageOnDuplicate
 from .import_recipe_package_response_200 import ImportRecipePackageResponse200
@@ -222,6 +223,7 @@ from .library_book_summary import LibraryBookSummary
 from .library_book_summary_kind import LibraryBookSummaryKind
 from .library_entry import LibraryEntry
 from .library_entry_step_amounts import LibraryEntryStepAmounts
+from .library_entry_step_amounts_as_written import LibraryEntryStepAmountsAsWritten
 from .library_entry_step_ingredients import LibraryEntryStepIngredients
 from .library_role import LibraryRole
 from .link_ticket_request import LinkTicketRequest
@@ -430,6 +432,8 @@ from .source_refresh_preview_input_body import SourceRefreshPreviewInputBody
 from .source_refresh_url_input_body import SourceRefreshURLInputBody
 from .step import Step
 from .step_amount import StepAmount
+from .step_amount_range import StepAmountRange
+from .step_amount_review import StepAmountReview
 from .suggestion_page_book_selection_summary import SuggestionPageBookSelectionSummary
 from .suggestion_page_recipe_summary import SuggestionPageRecipeSummary
 from .suggestion_page_saved_meal_summary import SuggestionPageSavedMealSummary
@@ -656,6 +660,7 @@ __all__ = (
     "ImportPreviewResponse",
     "ImportPreviewSection",
     "ImportPreviewSource",
+    "ImportPreviewStepIngredientsInput",
     "ImportPreviewTextInput",
     "ImportRecipePackageOnDuplicate",
     "ImportRecipePackageResponse200",
@@ -695,6 +700,7 @@ __all__ = (
     "LibraryBookSummaryKind",
     "LibraryEntry",
     "LibraryEntryStepAmounts",
+    "LibraryEntryStepAmountsAsWritten",
     "LibraryEntryStepIngredients",
     "LibraryRole",
     "LinkTicketRequest",
@@ -903,6 +909,8 @@ __all__ = (
     "SourceRefreshURLInputBody",
     "Step",
     "StepAmount",
+    "StepAmountRange",
+    "StepAmountReview",
     "SuggestionPageBookSelectionSummary",
     "SuggestionPageRecipeSummary",
     "SuggestionPageSavedMealSummary",

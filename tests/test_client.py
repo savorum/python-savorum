@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 
 import httpx2
@@ -136,6 +137,40 @@ async def test_generated_proxy_executes_on_injected_client(
     assert health is not None
     assert str(health.status) == "ok"
     assert seen_requests[0].url.path == "/savorum/api/v1/health"
+    await client.aclose()
+
+
+async def test_link_preview_step_ingredients_returns_revised_preview(
+    seen_requests: list[httpx2.Request],
+) -> None:
+    response = httpx2.Response(
+        200,
+        json={
+            "id": "preview-1",
+            "expires_at": "2026-12-15T12:00:00Z",
+            "preview_revision": 3,
+            "items": [],
+            "resolution_decisions": [],
+            "resolution_groups": [],
+            "resolution_profiles": [],
+        },
+    )
+    client = make_client(capture(seen_requests, response))
+    preview = await client.api.import_.update_import_preview_step_ingredients(
+        preview_id="preview-1",
+        item_id="item-2",
+        body=models.generated_models.ImportPreviewStepIngredientsInput(
+            step_id="mix", ingredient_refs=["flour", "salt"]
+        ),
+    )
+    request = seen_requests[0]
+    assert request.method == "POST"
+    assert request.url.path == (
+        "/savorum/api/v1/recipes/import-previews/preview-1/items/item-2/step-ingredients"
+    )
+    assert json.loads(request.content) == {"step_id": "mix", "ingredient_refs": ["flour", "salt"]}
+    assert isinstance(preview, models.generated_models.ImportPreviewResponse)
+    assert preview.preview_revision == 3
     await client.aclose()
 
 
